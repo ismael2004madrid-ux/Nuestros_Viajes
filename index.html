@@ -19,8 +19,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const map=L.map('map',{scrollWheelZoom:false});
-const countryBounds=L.latLngBounds([[35.65,-9.45],[43.95,4.45]]);
-function showCountryView(){map.fitBounds(countryBounds,{padding:[28,28],maxZoom:5,animate:true});}
+const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
+function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const stops=[
@@ -41,7 +41,7 @@ function postcardHTML(){return '<button type="button" class="postcard-close" id=
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 function showCityDetail(){detailMode=true;cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#B94B43',weight:1.15,opacity:.88,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard();}
 function showPostcard(){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML();panel.classList.add('open');document.getElementById('postcard').addEventListener('click',openModal);document.getElementById('closePostcard').addEventListener('click',returnToCountry)}
-function returnToCountry(){detailMode=false;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);map.flyToBounds(countryBounds,{padding:[28,28],maxZoom:5,duration:.8});}
+function returnToCountry(){detailMode=false;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);map.flyToBounds(countryBounds,{padding:[18,18],maxZoom:6.2,duration:.8});}
 function iconMarkerClick(m){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));showPostcard()}
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map).bindTooltip('Cartagena · Nuestro origen');
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.bindTooltip(s.name,{direction:'top'});m.on('click',()=>iconMarkerClick(m));markers.push(m)});
