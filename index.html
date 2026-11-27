@@ -26,7 +26,7 @@ const map=L.map('map',{scrollWheelZoom:false,minZoom:1,maxBounds:[[-85,-180],[85
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
-maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);map.attributionControl.addAttribution('© OpenFreeMap · © OpenMapTiles · Datos de © OpenStreetMap');;
+const baseMap=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);const glMap=baseMap.getMaplibreMap();glMap.once('load',()=>{const backgroundLayer=glMap.getStyle().layers.find(layer=>layer.type==='background');if(backgroundLayer)glMap.setPaintProperty(backgroundLayer.id,'background-color','#24151D');});map.attributionControl.addAttribution('© OpenFreeMap · © OpenMapTiles · Datos de © OpenStreetMap');;
 const stops=[
 {name:'Templete de los Jardinillos',coords:[38.9971,-1.8665]},
 {name:'Catedral de Albacete',coords:[38.9943,-1.8558]},
