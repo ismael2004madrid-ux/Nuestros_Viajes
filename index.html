@@ -26,7 +26,7 @@ const map=L.map('map',{scrollWheelZoom:false,minZoom:1,maxBounds:[[-85,-180],[85
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
-const baseMap=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);const glMap=baseMap.getMaplibreMap();glMap.once('load',()=>{const backgroundLayer=glMap.getStyle().layers.find(layer=>layer.type==='background');if(backgroundLayer)glMap.setPaintProperty(backgroundLayer.id,'background-color','#24151D');});map.attributionControl.addAttribution('© OpenFreeMap · © OpenMapTiles · Datos de © OpenStreetMap');;
+const baseMap=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);const glMap=baseMap.getMaplibreMap();glMap.once('load',()=>{const layers=glMap.getStyle().layers||[];layers.forEach(layer=>{if(layer.type==='symbol'){glMap.setLayoutProperty(layer.id,'visibility','none');return;}const id=(layer.id||'').toLowerCase();const sourceLayer=(layer['source-layer']||'').toLowerCase();if((id.includes('water')||sourceLayer.includes('water'))&&layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color','#38232D');}if((id.includes('waterway')||sourceLayer.includes('waterway'))&&layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color','#38232D');}});const backgroundLayer=layers.find(layer=>layer.type==='background');if(backgroundLayer)glMap.setPaintProperty(backgroundLayer.id,'background-color','#24151D');});map.attributionControl.addAttribution('© OpenFreeMap · © OpenMapTiles · Datos de © OpenStreetMap');;
 const stops=[
 {name:'Templete de los Jardinillos',coords:[38.9971,-1.8665]},
 {name:'Catedral de Albacete',coords:[38.9943,-1.8558]},
@@ -47,8 +47,8 @@ function showCityDetail(){detailMode=true;cityMarker.setOpacity(0);homeMarker.se
 function showPostcard(){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML();panel.classList.add('open');document.getElementById('postcard').addEventListener('click',openModal);document.getElementById('closePostcard').addEventListener('click',returnToCountry)}
 function returnToCountry(){detailMode=false;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);map.flyToBounds(countryBounds,{padding:[18,18],maxZoom:6.2,duration:.8});}
 function iconMarkerClick(m){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));showPostcard()}
-const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map).bindTooltip('Cartagena · Nuestro origen');
-stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.bindTooltip(s.name,{direction:'top'});m.on('click',()=>iconMarkerClick(m));markers.push(m)});
+const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
+stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m));markers.push(m)});
 function openModal(){document.getElementById('modalBack').classList.add('open');map.closePopup()}
 function closeModal(){document.getElementById('modalBack').classList.remove('open')}
 
@@ -56,6 +56,6 @@ document.getElementById('closeModal').addEventListener('click',closeModal);
 document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('playSong').addEventListener('click',()=>{document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'});});
-async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();L.geoJSON(data,{style:f=>{const props=Object.values(f.properties||{}).join(' ').toLowerCase();const alb=props.includes('albacete'),mur=props.includes('murcia');return{color:'#76505F',weight:.65,fillColor:mur?'#8A4058':alb?'#6B3D50':'#24151D',fillOpacity:mur||alb?.42:.02}},onEachFeature:(f,l)=>{const props=Object.values(f.properties||{}).join(' ');if(/albacete|murcia/i.test(props))l.bindTooltip(/albacete/i.test(props)?'Albacete · Visitada':'Murcia · Nuestra casa')}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
+async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();L.geoJSON(data,{style:f=>{const props=Object.values(f.properties||{}).join(' ').toLowerCase();const alb=props.includes('albacete'),mur=props.includes('murcia');return{color:'#76505F',weight:.65,fillColor:mur?'#8A4058':alb?'#6B3D50':'#24151D',fillOpacity:mur||alb?.42:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
 loadProvinces();setTimeout(()=>{map.invalidateSize();showCountryView()},250);window.addEventListener('resize',()=>{map.invalidateSize();if(!detailMode)showCountryView()});
 </script></body></html>
