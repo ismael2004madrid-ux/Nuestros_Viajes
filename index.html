@@ -33,7 +33,7 @@ const stops=[
 {name:'Catedral de Albacete',coords:[38.9943,-1.8558],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_San_Juan_de_Albacete.jpg'},
 {name:'Museo de la Cuchillería',coords:[38.9941,-1.8564],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Municipal_de_la_Cuchiller%C3%ADa_de_Albacete.jpg'},
 {name:'Casco antiguo',coords:[38.9947,-1.8580],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_del_Altozano_de_Albacete.JPG'},
-{name:'Bowling Pleno',coords:[38.9956,-1.8553],photo:'https://bolerapleno.com/wp-content/uploads/2023/08/galeria1.jpg'},
+{name:'Bowling Pleno',coords:[38.9956,-1.8553],photo:'https://bolerapleno.com/wp-content/uploads/2023/08/galeria1-1536x1152.png'},
 {name:'Parque Abelardo Sánchez',coords:[38.9914,-1.8627],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_Abelardo_S%C3%A1nchez_%2877996%29.jpg'}
 ];
 const home=[37.6257,-0.9966], cityCenter=[stops.reduce((a,s)=>a+s.coords[0],0)/stops.length,stops.reduce((a,s)=>a+s.coords[1],0)/stops.length];
@@ -44,13 +44,15 @@ const cityIcon=L.divIcon({className:'',html:'<div class="city-label">Albacete</d
 const cityMarker=L.marker(cityCenter,{icon:cityIcon,zIndexOffset:600}).addTo(map).on('click',showCityDetail);
 function postcardHTML(stop=null){
 const isCity=!stop,title=isCity?'Albacete':stop.name,image=isCity?photo:stop.photo,alt=isCity?'Templete de los Jardinillos de Albacete':stop.name;
-return '<button type="button" class="postcard-close" id="closePostcard" aria-label="'+(isCity?'Volver al mapa de España':'Cerrar información del lugar')+'">×</button><div class="postcard"><img src="'+image+'" alt="'+alt+'" loading="lazy" onerror="this.onerror=null;this.src=\''+photo+'\'"><div class="post-meta"><div><h3>'+title+'</h3><p>'+(isCity?'14 NOVIEMBRE 2026 · UN DÍA':'ALBACETE · NUESTRO VIAJE')+'</p></div>'+(isCity?'<div class="stamp"><small>POSTAL · ESPAÑA</small>ALBACETE<b>14</b><small>NOV · 2026</small></div>':'')+'</div>'+(isCity?'<div class="post-hint">Abrir recuerdo del viaje ↗</div>':'')+'</div>'
+return '<button type="button" class="postcard-close" id="closePostcard" aria-label="'+(isCity?'Volver al mapa de España':'Cerrar información del lugar')+'">×</button><div class="postcard"><img src="'+image+'" alt="'+alt+'" loading="lazy"><div class="post-meta"><div><h3>'+title+'</h3><p>'+(isCity?'14 NOVIEMBRE 2026 · UN DÍA':'ALBACETE · NUESTRO VIAJE')+'</p></div>'+(isCity?'<div class="stamp"><small>POSTAL · ESPAÑA</small>ALBACETE<b>14</b><small>NOV · 2026</small></div>':'')+'</div>'+(isCity?'<div class="post-hint">Abrir recuerdo del viaje ↗</div>':'')+'</div>'
 }
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 function showCityDetail(){detailMode=true;cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#D58AA2',weight:1.15,opacity:.9,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard(null)}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');if(!stop)panel.querySelector('.postcard').addEventListener('click',openModal);document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
 function returnToCountry(){detailMode=false;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);map.flyToBounds(countryBounds,{padding:[18,18],maxZoom:6.2,duration:.8})}
 function iconMarkerClick(m,stop){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));showPostcard(stop)}
+const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
+stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
 function openModal(){document.getElementById('modalBack').classList.add('open');map.closePopup()}
 function closeModal(){document.getElementById('modalBack').classList.remove('open')}
 
