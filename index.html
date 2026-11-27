@@ -20,6 +20,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const map=L.map('map',{scrollWheelZoom:false,zoomControl:false,attributionControl:false,minZoom:1,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:1});
+map.setView([39,-3],5);
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.flyToBounds(countryBounds,{padding:[18,18],maxZoom:6.2,duration:1.35,easeLinearity:.18});}
 const baseMap=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© CARTO · © OpenStreetMap'}).addTo(map);const attribution=L.control.attribution({prefix:false,position:'bottomright'}).addTo(map);
