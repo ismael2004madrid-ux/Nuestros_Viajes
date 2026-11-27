@@ -23,7 +23,7 @@
 <script type="module">
 import * as L from 'leaflet';
 import { maplibreGL } from 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs';
-const map=L.map('map',{scrollWheelZoom:false,zoomControl:false,attributionControl:false,minZoom:1,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:1});
+const map=L.map('map',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false,minZoom:1,maxBounds: L.latLngBounds([[35.9,-9.35],[43.85,3.35]]),maxBoundsViscosity:1});
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
