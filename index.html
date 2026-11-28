@@ -16,18 +16,16 @@
 
 .trip-section{margin:22px 0 24px;padding:0 0 20px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-section-title{margin:0 0 12px;text-align:center;color:#D6A4B3;font-size:12px;font-weight:400;font-style:italic;letter-spacing:.02em}
-.trip-gallery{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px}
+.trip-gallery{display:flex;align-items:center;justify-content:center;min-height:40px;position:relative}
 .trip-gallery[hidden],.trip-photo-count[hidden],.villablanca-image[hidden]{display:none}
 .trip-gallery img{display:block;width:min(100%,360px);height:min(58vh,430px);aspect-ratio:3/4;object-fit:contain;background:#24151D;border-radius:8px}
-.gallery-arrow{flex:none;width:30px;height:36px;border:1px solid rgba(216,193,197,.24);border-radius:20px;background:#432A37;color:#F4E9EC;font:22px/1 Georgia}
-.gallery-arrow:disabled{opacity:.35}
 .trip-photo-count{display:flex;justify-content:center;align-items:center;height:20px;margin-top:10px}
 .trip-photo-progress{position:relative;display:flex;align-items:center;gap:8px;height:20px}
 .trip-photo-dot{display:block;width:5px;height:5px;border-radius:50%;background:rgba(214,164,179,.58)}
 .trip-photo-heart{position:absolute;left:calc(var(--index,0) * 13px + 2.5px);top:50%;transform:translate(-50%,-50%);color:#D6A4B3;font-size:14px;line-height:1;transition:left .35s ease;pointer-events:none}
 .trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .trip-route-pair .trip-section{min-width:0;margin:22px 0 24px}
-.villablanca-image{display:block;width:100%;height:174px;aspect-ratio:auto;object-fit:cover;margin:0 auto;border-radius:8px;background:#24151D}
+.villablanca-place{margin:-5px 0 9px;text-align:center;color:#E8DCE1;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:174px;aspect-ratio:auto;object-fit:cover;margin:0 auto;border-radius:8px;background:#24151D}
 .route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(216,193,197,.16);border-radius:8px;background:#24151D}
 .route-map .leaflet-container{background:#24151D}
 .route-map .leaflet-control-attribution{font-size:7px!important}
@@ -55,7 +53,7 @@
 .trip-ratings{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-rating-heading{margin:0 0 11px;text-align:center;color:#D6A4B3;font:13px/1.4 'Domine',Georgia,serif;font-style:italic}
 .trip-rating-list{display:grid;gap:10px}
-.trip-rating-row{display:grid;grid-template-columns:16px 108px minmax(0,1fr) 55px;align-items:center;gap:7px}
+.trip-rating-row{display:grid;grid-template-columns:16px 108px minmax(0,1fr) 24px;align-items:center;gap:7px}
 .trip-rating-person{color:#D6A4B3;font:12px/1 Arial,sans-serif;text-align:center}
 .trip-rating-stars{display:flex;align-items:center;gap:0}
 .trip-rating-star{width:21px;height:28px;padding:0;border:0;background:transparent;color:#927986;font:21px/1 Georgia,serif}
@@ -63,10 +61,8 @@
 .trip-rating-reason{display:block;width:100%;height:39px;min-height:39px;max-height:39px;resize:none;overflow-y:auto;padding:5px 7px;border:1px solid rgba(216,193,197,.25);border-radius:6px;background:#24151D;color:#F4E9EC;font:10px/1.35 'Domine',Georgia,serif;outline:none}
 .trip-rating-reason:focus{border-color:#C17B91;box-shadow:0 0 0 2px rgba(193,123,145,.12)}
 .trip-rating-reason::placeholder{color:#927986}
-.trip-rating-save{border:1px solid rgba(216,193,197,.25);border-radius:16px;background:#432A37;color:#F4E9EC;padding:6px 7px;font:10px Arial,sans-serif}
-.trip-rating-save:disabled{opacity:.35;cursor:default}
-.trip-rating-status{grid-column:3/5;min-height:11px;color:#BDA0AB;font:9px/1.2 Arial,sans-serif}
-@media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 52px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-save{font-size:9px;padding:6px 5px}.trip-rating-heading{font-size:12px}}
+.trip-rating-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#C7AEB7;font:17px/1 Georgia,serif;opacity:.8}.trip-rating-edit:hover{color:#F4E9EC;opacity:1}.trip-rating-readonly{grid-column:3/4;min-width:0;color:#E8DCE1;font:italic 10px/1.35 Domine,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.trip-rating-status{grid-column:3/5;min-height:11px;color:#BDA0AB;font:9px/1.2 Arial,sans-serif}
+@media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 52px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
 
 @media(max-width:600px){.trip-memory-heading{font-size:12px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
 \n</style></head>
@@ -81,42 +77,19 @@
   <div class="trip-memory-row" data-person="B"><span class="trip-memory-person">B</span><div class="trip-memory-content" id="memoryContentB"></div><button class="trip-memory-edit" type="button" aria-label="Editar su recuerdo" hidden>✎</button></div>
  </div>
 </section>
-<section class="trip-ratings" aria-label="Valoraciones de Albacete">
- <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
- <div class="trip-rating-list">
-  <div class="trip-rating-row" data-person="I">
-   <span class="trip-rating-person">I</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
-   </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="¿Por qué? (máximo 2 líneas)" aria-label="Motivo de la valoración de I"></textarea>
-   <button class="trip-rating-save" type="button" disabled>Guardar</button>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
-  <div class="trip-rating-row" data-person="B">
-   <span class="trip-rating-person">B</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
-   </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="¿Por qué? (máximo 2 líneas)" aria-label="Motivo de la valoración de B"></textarea>
-   <button class="trip-rating-save" type="button" disabled>Guardar</button>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
- </div>
-</section>
+
 <section class="trip-section gallery-section">
  <h3 class="trip-section-title">Álbum de nuestro viaje</h3>
  <div class="trip-gallery" id="tripGallery" hidden>
-  <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Fotografía anterior">‹</button>
   <img id="tripGalleryImage" alt="">
-  <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Fotografía siguiente">›</button>
  </div>
  <div class="trip-photo-count" id="tripPhotoCount" hidden aria-live="polite"></div>
 </section>
 <div class="trip-route-pair">
  <section class="trip-section villablanca-section">
   <h3 class="trip-section-title">Villablanca</h3>
-  <img id="villablancaImage" class="villablanca-image" alt="Villablanca" hidden>
+  <h4 class="villablanca-place" id="villablancaPlace" hidden>Templete del parque de los Jardinillos</h4>
+  <img id="villablancaImage" class="villablanca-image" alt="Templete del parque de los Jardinillos" hidden>
  </section>
  <section class="trip-section route-section">
   <h3 class="trip-section-title">Nuestro recorrido</h3>
@@ -127,6 +100,29 @@
 <section class="trip-section music-section">
  <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
  <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</section>
+<section class="trip-ratings" aria-label="Valoraciones de Albacete">
+ <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
+ <div class="trip-rating-list">
+  <div class="trip-rating-row" data-person="I">
+   <span class="trip-rating-person">I</span>
+   <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
+    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+   </div>
+   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="¿Por qué? (máximo 2 líneas)" aria-label="Motivo de la valoración de I"></textarea>
+   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
+   <span class="trip-rating-status" aria-live="polite"></span>
+  </div>
+  <div class="trip-rating-row" data-person="B">
+   <span class="trip-rating-person">B</span>
+   <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
+    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+   </div>
+   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="¿Por qué? (máximo 2 líneas)" aria-label="Motivo de la valoración de B"></textarea>
+   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
+   <span class="trip-rating-status" aria-live="polite"></span>
+  </div>
+ </div>
 </section>
 </div></article></div>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
@@ -146,43 +142,41 @@ const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-
 let tripPhotos=[],tripPhotoIndex=0,routeMap=null;
 const TRIP_MEMORY_ID='albacete-2026-11-14';
 const TRIP_RATING_ID='albacete-2026-11-14';
-const ratingState={I:{stars:0,reason:''},B:{stars:0,reason:''}};
+const ratingState={I:{stars:0,reason:'',editing:true},B:{stars:0,reason:'',editing:true}};
 function renderRating(person){
- const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person];
+ const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person],area=row.querySelector('.trip-rating-reason'),readonly=row.querySelector('.trip-rating-readonly'),edit=row.querySelector('.trip-rating-edit');
  row.querySelectorAll('.trip-rating-star').forEach(button=>{
   const active=Number(button.dataset.stars)<=state.stars;
-  button.textContent=active?'★':'☆';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(Number(button.dataset.stars)===state.stars));
+  button.textContent=active?'★':'☆';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(Number(button.dataset.stars)===state.stars));button.disabled=!state.editing;
  });
- row.querySelector('.trip-rating-reason').value=state.reason;
- row.querySelector('.trip-rating-save').disabled=state.stars<1;
+ area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;
+ row.querySelector('.trip-rating-status').textContent='';
 }
 document.querySelectorAll('.trip-rating-row').forEach(row=>{
- const person=row.dataset.person;
- row.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',()=>{
-  ratingState[person].stars=Number(button.dataset.stars);row.querySelector('.trip-rating-status').textContent='';renderRating(person);
- }));
- const area=row.querySelector('.trip-rating-reason');
- area.addEventListener('input',()=>{
-  const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');
-  ratingState[person].reason=area.value;row.querySelector('.trip-rating-status').textContent='';
+ const person=row.dataset.person,area=row.querySelector('.trip-rating-reason');
+ row.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',()=>{ratingState[person].stars=Number(button.dataset.stars);renderRating(person);}));
+ area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');ratingState[person].reason=area.value;});
+ area.addEventListener('keydown',async event=>{
+  if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}
+  if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2)event.preventDefault();
  });
- row.querySelector('.trip-rating-save').addEventListener('click',()=>saveRating(person));
+ row.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
 async function loadTripRatings(){
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars,reason').eq('trip_id',TRIP_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones:',error);return;}
- ratingState.I={stars:0,reason:''};ratingState.B={stars:0,reason:''};
- (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')ratingState[item.person_id]={stars:item.stars,reason:item.reason||''};});
+ ratingState.I={stars:0,reason:'',editing:true};ratingState.B={stars:0,reason:'',editing:true};
+ (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')ratingState[item.person_id]={stars:item.stars,reason:item.reason||'',editing:false};});
  renderRating('I');renderRating('B');
 }
 async function saveRating(person){
- const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person],button=row.querySelector('.trip-rating-save'),status=row.querySelector('.trip-rating-status');
- if(state.stars<1)return;
- button.disabled=true;status.textContent='Guardando…';
+ const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person],status=row.querySelector('.trip-rating-status');
+ if(state.stars<1){status.textContent='Elige primero las estrellas';return;}
+ if(state.reason.length>150||state.reason.split('\n').length>2)return;
+ status.textContent='Guardando…';
  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:state.stars,reason:state.reason.trim(),updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
- button.disabled=false;
  if(error){console.error('No se pudo guardar la valoración:',error);status.textContent='No se pudo guardar';return;}
- status.textContent='Guardado ♥';
+ ratingState[person]={...state,reason:state.reason.trim(),editing:false};renderRating(person);status.textContent='Guardado ♥';
 }
 
 const memoryState={I:{text:'',editing:true},B:{text:'',editing:true}};
@@ -224,26 +218,25 @@ async function loadTripGallery(){
  try{
   const {data,error}=await calendarDb.from('calendar_albums').select('album_date,calendar_photos(id,storage_path,alt_text,sort_order)').gte('album_date',currentTrip.startDate).lte('album_date',currentTrip.endDate).order('album_date',{ascending:true});
   if(error)throw error;
-  tripPhotos=(data||[]).flatMap(album=>(album.calendar_photos||[]).map(photo=>({...photo,album_date:album.album_date}))).sort((a,b)=>a.album_date.localeCompare(b.album_date)||a.sort_order-b.sort_order);
-  tripPhotoIndex=0;
-  if(!tripPhotos.length){gallery.hidden=true;count.hidden=true;villa.hidden=true;villa.removeAttribute('src');return;}
-  gallery.hidden=false;count.hidden=false;villa.hidden=false;
-  villa.src=calendarPhotoUrl(tripPhotos[0].storage_path);
-  renderTripPhoto();
+  const allTripPhotos=(data||[]).flatMap(album=>(album.calendar_photos||[]).map(photo=>({...photo,album_date:album.album_date}))).sort((a,b)=>a.album_date.localeCompare(b.album_date)||a.sort_order-b.sort_order);
+  const villaPlace=document.getElementById('villablancaPlace');
+  if(!allTripPhotos.length){tripPhotos=[];gallery.hidden=true;count.hidden=true;villa.hidden=true;villaPlace.hidden=true;villa.removeAttribute('src');return;}
+  villa.hidden=false;villaPlace.hidden=false;villa.src=calendarPhotoUrl(allTripPhotos[0].storage_path);
+  tripPhotos=allTripPhotos.slice(1);tripPhotoIndex=0;
+  if(!tripPhotos.length){gallery.hidden=true;count.hidden=true;return;}
+  gallery.hidden=false;count.hidden=false;renderTripPhoto();
  }catch(error){console.warn('No se pudo cargar la galería del calendario:',error);gallery.hidden=true;count.hidden=true;villa.hidden=true;villa.removeAttribute('src');}
 }
 function renderTripPhoto(){
  if(!tripPhotos.length)return;
  const photo=tripPhotos[tripPhotoIndex],image=document.getElementById('tripGalleryImage'),count=document.getElementById('tripPhotoCount');
  image.src=calendarPhotoUrl(photo.storage_path);image.alt=photo.alt_text||'Recuerdo del '+photo.album_date;
- document.getElementById('galleryPrev').disabled=tripPhotos.length<2;document.getElementById('galleryNext').disabled=tripPhotos.length<2;
  count.innerHTML='<div class="trip-photo-progress">'+tripPhotos.map(()=>'<span class="trip-photo-dot" aria-hidden="true"></span>').join('')+'<span class="trip-photo-heart" aria-hidden="true">♥</span></div>';
  count.firstElementChild.style.setProperty('--index',tripPhotoIndex);
  count.setAttribute('aria-label','Fotografía '+(tripPhotoIndex+1)+' de '+tripPhotos.length);
 }
 function moveTripPhoto(direction){if(!tripPhotos.length)return;tripPhotoIndex=(tripPhotoIndex+direction+tripPhotos.length)%tripPhotos.length;renderTripPhoto();}
-document.getElementById('galleryPrev').addEventListener('click',()=>moveTripPhoto(-1));
-document.getElementById('galleryNext').addEventListener('click',()=>moveTripPhoto(1));
+document.getElementById('tripGalleryImage').addEventListener('click',event=>{if(tripPhotos.length<2)return;const rect=event.currentTarget.getBoundingClientRect();moveTripPhoto(event.clientX<rect.left+rect.width/2?-1:1);});
 let galleryTouchX=null;
 document.getElementById('tripGallery').addEventListener('touchstart',event=>{if(event.touches.length===1)galleryTouchX=event.touches[0].clientX;},{passive:true});
 document.getElementById('tripGallery').addEventListener('touchend',event=>{if(galleryTouchX===null||!event.changedTouches.length)return;const dx=event.changedTouches[0].clientX-galleryTouchX;if(Math.abs(dx)>40)moveTripPhoto(dx<0?1:-1);galleryTouchX=null;},{passive:true});
