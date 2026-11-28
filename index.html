@@ -13,18 +13,127 @@
 .leaflet-control-attribution{background:rgba(36,21,29,.78)!important;color:#C7AEB7!important;border:1px solid rgba(216,193,197,.16);border-radius:7px 0 0 0;padding:3px 6px!important;font-size:8px!important;line-height:1.35!important;backdrop-filter:blur(5px)}.leaflet-control-attribution a{color:#D8C1C5!important}
 
 .leaflet-popup-content-wrapper{border-radius:10px;background:#34202B;color:#F4E9EC;border:1px solid rgba(216,193,197,.28);box-shadow:0 8px 26px #0009}.leaflet-popup-tip{background:#34202B}.leaflet-popup-content{margin:6px 7px;width:126px!important}.place-popup{width:126px}.place-popup img{display:block;width:100%;height:68px;object-fit:cover;border-radius:5px;margin-bottom:5px}.place-popup strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:11px/1.3 'Domine',Georgia,serif;color:#F4E9EC}
+
+.trip-section{margin:22px 0 24px;padding:0 0 20px;border-bottom:1px solid rgba(216,193,197,.18)}
+.trip-section-title{margin:0 0 12px;text-align:center;color:#D6A4B3;font-size:14px;font-weight:400;font-style:italic;letter-spacing:.02em}
+.trip-gallery{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px}
+.trip-gallery[hidden],.trip-photo-count[hidden],.villablanca-image[hidden]{display:none}
+.trip-gallery img{display:block;width:min(100%,360px);height:min(58vh,430px);aspect-ratio:3/4;object-fit:contain;background:#24151D;border-radius:8px}
+.gallery-arrow{flex:none;width:30px;height:36px;border:1px solid rgba(216,193,197,.24);border-radius:20px;background:#432A37;color:#F4E9EC;font:22px/1 Georgia}
+.gallery-arrow:disabled{opacity:.35}
+.trip-photo-count{display:flex;justify-content:center;align-items:center;height:20px;margin-top:10px}
+.trip-photo-progress{position:relative;display:flex;align-items:center;gap:8px;height:20px}
+.trip-photo-dot{display:block;width:5px;height:5px;border-radius:50%;background:rgba(214,164,179,.58)}
+.trip-photo-heart{position:absolute;left:calc(var(--index,0) * 13px + 2.5px);top:50%;transform:translate(-50%,-50%);color:#D6A4B3;font-size:14px;line-height:1;transition:left .35s ease;pointer-events:none}
+.villablanca-image{display:block;width:min(100%,430px);max-height:230px;aspect-ratio:16/9;object-fit:cover;margin:0 auto;border-radius:7px}
+.route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(216,193,197,.16);border-radius:8px;background:#24151D}
+.route-map .leaflet-container{background:#24151D}
+.route-map .leaflet-control-attribution{font-size:7px!important}
+.route-caption{display:flex;align-items:center;gap:10px;margin:9px auto 0;width:min(100%,430px);color:#C7AEB7;font:11px Arial,sans-serif}
+.route-caption-line{height:1px;flex:1;background:linear-gradient(90deg,#D6A4B3,#8A4058)}
+.music-section{border:0;padding:0;margin:20px 0 0}
+.trip-spotify{display:block;width:min(100%,700px);height:80px;margin:0 auto;border:0;border-radius:14px;overflow:hidden}
+@media(max-width:600px){.modal-body{padding:20px 16px 24px}.trip-gallery{gap:5px}.trip-gallery img{height:min(54vh,390px)}.gallery-arrow{width:26px;height:32px}.route-map{height:155px}}
+
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
 <main class="layout"><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
-<div class="modal-back" id="modalBack"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Cerrar">×</button><header class="modal-head"><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026 · Cartagena — Albacete</p></header><div class="modal-body"><blockquote class="memory">«Bailar en el templete al ritmo de nuestra propia música»</blockquote><section class="music"><div class="music-icon">♫</div><div class="music-info"><b>La promesa · Melendi</b><small>La banda sonora de este viaje · Spotify</small></div><button id="playSong">Preview</button></section><div class="player show" id="player"><iframe id="spotify" title="Preview de La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><p class="credits">La fotografía del templete es una imagen de Angel Aroca Escámez, publicada en Wikimedia Commons con licencia CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Templete_de_los_jardinillos_Albacete.JPG" target="_blank" rel="noopener">Ver fuente y licencia</a>.</p></div></article></div>
+<div class="modal-back" id="modalBack"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Cerrar">×</button><header class="modal-head"><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026 · Cartagena — Albacete</p></header><div class="modal-body">
+<blockquote class="memory">«Bailar en el templete al ritmo de nuestra propia música»</blockquote>
+<section class="trip-section gallery-section">
+ <h3 class="trip-section-title">Galería del viaje</h3>
+ <div class="trip-gallery" id="tripGallery" hidden>
+  <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Fotografía anterior">‹</button>
+  <img id="tripGalleryImage" alt="">
+  <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Fotografía siguiente">›</button>
+ </div>
+ <div class="trip-photo-count" id="tripPhotoCount" hidden aria-live="polite"></div>
+</section>
+<section class="trip-section villablanca-section">
+ <h3 class="trip-section-title">Villablanca</h3>
+ <img id="villablancaImage" class="villablanca-image" alt="Villablanca" hidden>
+</section>
+<section class="trip-section route-section">
+ <h3 class="trip-section-title">Nuestro recorrido</h3>
+ <div id="routeMap" class="route-map" aria-label="Ruta desde Cartagena hasta Albacete"></div>
+ <div class="route-caption"><span>Cartagena</span><span class="route-caption-line"></span><span>Albacete</span></div>
+</section>
+<section class="trip-section music-section">
+ <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</section>
+</div></article></div>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"leaflet":"https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js","maplibre-gl":"https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs"}}
 </script>
 <script type="module">
 import * as L from 'leaflet';
 import { maplibreGL } from 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs';
+
+const SUPABASE_URL='https://wpimucwbsjipwowckvpv.supabase.co';
+const SUPABASE_KEY='sb_publishable_xP9Wp_eBQlVaRijr-oZ4Ug_WyFhwoCa';
+const calendarDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const CALENDAR_BUCKET='calendar-photos';
+const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-0.9966],destination:[38.9947,-1.8580]};
+let tripPhotos=[],tripPhotoIndex=0,routeMap=null;
+function calendarPhotoUrl(path){return calendarDb.storage.from(CALENDAR_BUCKET).getPublicUrl(path).data.publicUrl;}
+async function loadTripGallery(){
+ const gallery=document.getElementById('tripGallery'),count=document.getElementById('tripPhotoCount'),villa=document.getElementById('villablancaImage');
+ try{
+  const {data,error}=await calendarDb.from('calendar_albums').select('album_date,calendar_photos(id,storage_path,alt_text,sort_order)').gte('album_date',currentTrip.startDate).lte('album_date',currentTrip.endDate).order('album_date',{ascending:true});
+  if(error)throw error;
+  tripPhotos=(data||[]).flatMap(album=>(album.calendar_photos||[]).map(photo=>({...photo,album_date:album.album_date}))).sort((a,b)=>a.album_date.localeCompare(b.album_date)||a.sort_order-b.sort_order);
+  tripPhotoIndex=0;
+  if(!tripPhotos.length){gallery.hidden=true;count.hidden=true;villa.hidden=true;villa.removeAttribute('src');return;}
+  gallery.hidden=false;count.hidden=false;villa.hidden=false;
+  villa.src=calendarPhotoUrl(tripPhotos[0].storage_path);
+  renderTripPhoto();
+ }catch(error){console.warn('No se pudo cargar la galería del calendario:',error);gallery.hidden=true;count.hidden=true;villa.hidden=true;villa.removeAttribute('src');}
+}
+function renderTripPhoto(){
+ if(!tripPhotos.length)return;
+ const photo=tripPhotos[tripPhotoIndex],image=document.getElementById('tripGalleryImage'),count=document.getElementById('tripPhotoCount');
+ image.src=calendarPhotoUrl(photo.storage_path);image.alt=photo.alt_text||'Recuerdo del '+photo.album_date;
+ document.getElementById('galleryPrev').disabled=tripPhotos.length<2;document.getElementById('galleryNext').disabled=tripPhotos.length<2;
+ count.innerHTML='<div class="trip-photo-progress">'+tripPhotos.map(()=>'<span class="trip-photo-dot" aria-hidden="true"></span>').join('')+'<span class="trip-photo-heart" aria-hidden="true">♥</span></div>';
+ count.firstElementChild.style.setProperty('--index',tripPhotoIndex);
+ count.setAttribute('aria-label','Fotografía '+(tripPhotoIndex+1)+' de '+tripPhotos.length);
+}
+function moveTripPhoto(direction){if(!tripPhotos.length)return;tripPhotoIndex=(tripPhotoIndex+direction+tripPhotos.length)%tripPhotos.length;renderTripPhoto();}
+document.getElementById('galleryPrev').addEventListener('click',()=>moveTripPhoto(-1));
+document.getElementById('galleryNext').addEventListener('click',()=>moveTripPhoto(1));
+let galleryTouchX=null;
+document.getElementById('tripGallery').addEventListener('touchstart',event=>{if(event.touches.length===1)galleryTouchX=event.touches[0].clientX;},{passive:true});
+document.getElementById('tripGallery').addEventListener('touchend',event=>{if(galleryTouchX===null||!event.changedTouches.length)return;const dx=event.changedTouches[0].clientX-galleryTouchX;if(Math.abs(dx)>40)moveTripPhoto(dx<0?1:-1);galleryTouchX=null;},{passive:true});
+function initRouteMap(){
+ if(routeMap){setTimeout(()=>routeMap.invalidateSize(),120);return;}
+ routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
+ const bounds=L.latLngBounds([currentTrip.origin,currentTrip.destination]);
+ routeMap.fitBounds(bounds,{padding:[25,25]});
+ const routeBase=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(routeMap);
+ const routeGL=routeBase.getMaplibreMap();
+ routeGL.once('load',()=>{
+  const layers=routeGL.getStyle().layers||[];
+  layers.forEach(layer=>{
+   if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
+   const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
+   if((id.includes('water')||source.includes('water'))&&layer.type==='fill')routeGL.setPaintProperty(layer.id,'fill-color','#24151D');
+   if(['landcover','landuse','park','pedestrian'].some(k=>id.includes(k)||source.includes(k))&&layer.type==='fill')routeGL.setPaintProperty(layer.id,'fill-color','#38232D');
+   if(['road','transportation','highway','street'].some(k=>id.includes(k)||source.includes(k))&&(layer.type==='line'||layer.type==='fill'))routeGL.setPaintProperty(layer.id,layer.type==='line'?'line-color':'fill-color','#38232D');
+   if((id.includes('building')||source.includes('building'))&&layer.type==='fill')routeGL.setPaintProperty(layer.id,'fill-color','#24151D');
+   if((id.includes('building')||source.includes('building'))&&layer.type==='line')routeGL.setPaintProperty(layer.id,'line-color','#24151D');
+  });
+  const bg=layers.find(layer=>layer.type==='background');if(bg)routeGL.setPaintProperty(bg.id,'background-color','#38232D');
+ });
+ L.polyline([currentTrip.origin,currentTrip.destination],{color:'#D6A4B3',weight:2.2,opacity:.95,lineCap:'round'}).addTo(routeMap);
+ L.circleMarker(currentTrip.origin,{radius:5,color:'#F4E9EC',weight:1.5,fillColor:'#8A4058',fillOpacity:1}).addTo(routeMap);
+ L.circleMarker(currentTrip.destination,{radius:5,color:'#F4E9EC',weight:1.5,fillColor:'#D6A4B3',fillOpacity:1}).addTo(routeMap);
+ L.control.attribution({prefix:false,position:'bottomright'}).addTo(routeMap).addAttribution('© OpenStreetMap');
+ setTimeout(()=>routeMap.invalidateSize(),180);
+}
+
 const heroImage=document.querySelector('.hero-gif');function updateHeroImageHeight(){if(heroImage.naturalWidth&&heroImage.naturalHeight){document.documentElement.style.setProperty('--hero-image-height',`calc(100vw * ${heroImage.naturalHeight/heroImage.naturalWidth})`);}}heroImage.addEventListener('load',updateHeroImageHeight);if(heroImage.complete)updateHeroImageHeight();
 const map=L.map('map',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false,minZoom:1,maxBounds: L.latLngBounds([[35.9,-9.35],[43.85,3.35]]),maxBoundsViscosity:1});
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
@@ -56,13 +165,13 @@ function returnToCountry(){detailMode=false;document.getElementById('postcardPan
 function iconMarkerClick(m,stop){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.bindPopup(html,{closeButton:false,autoPan:false,maxWidth:140,minWidth:126}).openPopup()}
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
-function openModal(){document.getElementById('modalBack').classList.add('open');map.closePopup()}
+function openModal(){document.getElementById('modalBack').classList.add('open');map.closePopup();loadTripGallery();initRouteMap();setTimeout(()=>routeMap&&routeMap.invalidateSize(),160)}
 function closeModal(){document.getElementById('modalBack').classList.remove('open')}
 
 document.getElementById('closeModal').addEventListener('click',closeModal);
 document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-document.getElementById('playSong').addEventListener('click',()=>{document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'});});
-async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();provinceLayer=L.geoJSON(data,{style:f=>{const props=Object.values(f.properties||{}).join(' ').toLowerCase();const alb=props.includes('albacete'),mur=props.includes('murcia');return{color:'#76505F',weight:.65,fillColor:mur?'#8A4058':alb?'#6B3D50':'#24151D',fillOpacity:mur||alb?.42:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
+
+async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();const visitedProvinces=['murcia','albacete'];const plannedProvinces=[];provinceLayer=L.geoJSON(data,{style:f=>{const name=Object.values(f.properties||{}).join(' ').toLowerCase();const visited=visitedProvinces.some(p=>name.includes(p)),planned=plannedProvinces.some(p=>name.includes(p));return{color:'#76505F',weight:.65,fillColor:visited?'#8A4058':planned?'#766078':'#24151D',fillOpacity:visited?.42:planned?.36:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
 loadProvinces();setTimeout(()=>{map.invalidateSize();showCountryView()},250);window.addEventListener('resize',()=>{map.invalidateSize();if(!detailMode)showCountryView()});
 </script></body></html>
