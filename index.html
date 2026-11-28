@@ -18,13 +18,13 @@
 .trip-section-title{margin:0 0 12px;text-align:center;color:#D6A4B3;font-size:12px;font-weight:400;font-style:italic;letter-spacing:.02em}
 .trip-gallery{display:flex;align-items:center;justify-content:center;min-height:40px;position:relative}
 .trip-gallery[hidden],.trip-photo-count[hidden],.villablanca-image[hidden]{display:none}
-.trip-gallery img{display:block;width:min(100%,360px);height:min(58vh,430px);aspect-ratio:3/4;object-fit:contain;background:#24151D;border-radius:8px}
+.trip-gallery img{display:block;width:min(100%,300px);height:auto;max-height:min(58vh,400px);aspect-ratio:3/4;object-fit:cover;background:#24151D;border-radius:8px}
 .trip-photo-count{display:flex;justify-content:center;align-items:center;height:20px;margin-top:10px}
 .trip-photo-progress{position:relative;display:flex;align-items:center;gap:8px;height:20px}
 .trip-photo-dot{display:block;width:5px;height:5px;border-radius:50%;background:rgba(214,164,179,.58)}
 .trip-photo-heart{position:absolute;left:calc(var(--index,0) * 13px + 2.5px);top:50%;transform:translate(-50%,-50%);color:#D6A4B3;font-size:14px;line-height:1;transition:left .35s ease;pointer-events:none}
-.trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.trip-route-pair .trip-section{min-width:0;margin:22px 0 24px}
+.trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:22px 0 24px;padding:0 0 20px;border-bottom:1px solid rgba(216,193,197,.18)}
+.trip-route-pair .trip-section{min-width:0;margin:0;padding:0;border:0}
 .villablanca-place{margin:-5px 0 9px;text-align:center;color:#E8DCE1;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:174px;aspect-ratio:auto;object-fit:cover;margin:0 auto;border-radius:8px;background:#24151D}
 .route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(216,193,197,.16);border-radius:8px;background:#24151D}
 .route-map .leaflet-container{background:#24151D}
@@ -34,7 +34,7 @@
 .route-caption-line{height:1px;flex:1;background:linear-gradient(90deg,#D6A4B3,#8A4058)}
 .music-section{border:0;padding:0;margin:20px 0 0}
 .trip-spotify{display:block;width:min(100%,700px);height:80px;margin:0 auto;border:0;border-radius:14px;overflow:hidden}
-@media(max-width:600px){.modal-body{padding:20px 16px 24px}.trip-gallery{gap:5px}.trip-gallery img{height:min(54vh,390px)}.gallery-arrow{width:26px;height:32px}.route-map{height:155px}}
+@media(max-width:600px){.modal-body{padding:20px 16px 24px}.trip-gallery{gap:5px}.trip-gallery img{width:min(100%,270px);max-height:min(54vh,360px)}.gallery-arrow{width:26px;height:32px}.route-map{height:155px}}
 
 
 .trip-memories{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid rgba(216,193,197,.18)}
@@ -97,10 +97,7 @@
   <div class="route-caption"><span>Cartagena</span><span class="route-caption-line"></span><span>Albacete</span></div>
  </section>
 </div>
-<section class="trip-section music-section">
- <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
- <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-</section>
+
 <section class="trip-ratings" aria-label="Valoraciones de Albacete">
  <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
  <div class="trip-rating-list">
@@ -123,6 +120,10 @@
    <span class="trip-rating-status" aria-live="polite"></span>
   </div>
  </div>
+</section>
+<section class="trip-section music-section">
+ <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
+ <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 </section>
 </div></article></div>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
