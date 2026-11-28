@@ -66,11 +66,12 @@
 @media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 22px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
 
 @media(max-width:600px){.trip-memory-heading{font-size:12px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
-\n</style></head>
+\n.trip-details{display:none;width:min(900px,calc(100% - 32px));margin:100px auto 28px;padding:0 0 24px;background:rgba(189,232,233,.34);border:1px solid rgba(45,145,153,.22);border-radius:16px;box-shadow:0 12px 30px rgba(15,76,82,.10);color:var(--ink);overflow:hidden}.trip-details.open{display:block;animation:details-in .32s ease-out}@keyframes details-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.trip-details-head{position:relative;padding:22px 58px 15px;text-align:center;background:rgba(189,232,233,.35);border-bottom:1px solid rgba(45,145,153,.18)}.trip-details-head .eyebrow{color:#287E8A;font:500 11px/1.5 Domine,Georgia,serif;letter-spacing:.13em;text-transform:uppercase}.trip-details-head h2{margin:3px 0 1px;color:#183C5C;font:500 28px/1.2 Domine,Georgia,serif}.trip-details-head p{margin:0;color:#477982;font:12px/1.5 Domine,Georgia,serif}.trip-details-close{position:absolute;right:15px;top:15px;width:30px;height:30px;border:1px solid rgba(29,95,156,.30);border-radius:50%;background:#75CDD6;color:#24515A;font:20px/1 Arial}.trip-details .modal-body{padding:24px 28px 30px}@media(max-width:600px){.trip-details{width:calc(100% - 24px);margin-top:92px;border-radius:13px}.trip-details-head{padding:18px 48px 12px}.trip-details-head h2{font-size:25px}.trip-details .modal-body{padding:20px 16px 24px}}
+</style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
 <main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
-<div class="modal-back" id="modalBack"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="modal-head"><button class="close" id="closeModal" aria-label="Cerrar">×</button><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026</p></header><div class="modal-body">
+<section class="trip-details" id="tripDetails" aria-labelledby="modalTitle"><header class="trip-details-head"><button class="trip-details-close" id="closeDetails" type="button" aria-label="Cerrar ficha">×</button><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026</p></header><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
  <h3 class="trip-memory-heading">El mejor recuerdo de nuestro viaje</h3>
  <div class="trip-memory-list">
@@ -126,7 +127,7 @@
  <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
  <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 </section>
-</div></article></div>
+</div></section>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
@@ -302,11 +303,10 @@ function returnToCountry(){detailMode=false;document.getElementById('postcardPan
 function iconMarkerClick(m,stop){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[22,22],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
-function openModal(){document.getElementById('modalBack').classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>routeMap&&routeMap.invalidateSize(),160)}
-function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+function openModal(){const details=document.getElementById('tripDetails');details.classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();details.scrollIntoView({behavior:'smooth',block:'start'})},180)}
+function closeModal(){document.getElementById('tripDetails').classList.remove('open');document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth',block:'center'})}
 
-document.getElementById('closeModal').addEventListener('click',closeModal);
-document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+document.getElementById('closeDetails').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();const visitedProvinceColors={murcia:'#369EAA',albacete:'#369EAA'};const plannedProvinces=[];provinceLayer=L.geoJSON(data,{style:f=>{const name=Object.values(f.properties||{}).join(' ').toLowerCase();const visitedColor=Object.entries(visitedProvinceColors).find(([province])=>name.includes(province))?.[1],planned=plannedProvinces.some(p=>name.includes(p));return{color:'#75CDD6',weight:1.2,fillColor:visitedColor||(planned?'#64C9D2':'#75CDD6'),fillOpacity:visitedColor?.42:planned?.36:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
