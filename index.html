@@ -38,12 +38,33 @@
 .trip-spotify{display:block;width:min(100%,700px);height:80px;margin:0 auto;border:0;border-radius:14px;overflow:hidden}
 @media(max-width:600px){.modal-body{padding:20px 16px 24px}.trip-gallery{gap:5px}.trip-gallery img{height:min(54vh,390px)}.gallery-arrow{width:26px;height:32px}.route-map{height:155px}}
 
-</style></head>
+
+.trip-memories{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid rgba(216,193,197,.18)}
+.trip-memory-heading{margin:0 0 10px;text-align:center;color:#C7AEB7;font:11px/1.4 Arial,sans-serif;letter-spacing:.025em}
+.trip-memory-list{display:grid;gap:7px}
+.trip-memory-row{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:28px}
+.trip-memory-person{color:#D6A4B3;font:12px/1 Arial,sans-serif;text-align:center}
+.trip-memory-content{min-width:0;color:#E8DCE1;font:italic 11px/1.45 'Domine',Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.trip-memory-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#C7AEB7;font:17px/1 Georgia,serif;opacity:.8}
+.trip-memory-edit:hover{color:#F4E9EC;opacity:1}
+.trip-memory-editor{display:block;width:100%;height:39px;min-height:39px;max-height:39px;resize:none;overflow-y:auto;padding:5px 8px;border:1px solid rgba(216,193,197,.25);border-radius:6px;background:#24151D;color:#F4E9EC;font:11px/1.35 'Domine',Georgia,serif;outline:none}
+.trip-memory-editor:focus{border-color:#C17B91;box-shadow:0 0 0 2px rgba(193,123,145,.12)}
+.trip-memory-editor::placeholder{color:#927986}
+.trip-memory-hint{grid-column:2/4;margin-top:-3px;color:#927986;font:9px/1.2 Arial,sans-serif}
+.trip-song-heading{margin:0 0 10px;text-align:center;color:#D6A4B3;font:italic 14px/1.4 'Domine',Georgia,serif;letter-spacing:.02em}
+@media(max-width:600px){.trip-memory-heading{font-size:10px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
+\n</style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
 <main class="layout"><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
-<div class="modal-back" id="modalBack"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Cerrar">×</button><header class="modal-head"><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026 · Cartagena — Albacete</p></header><div class="modal-body">
-<blockquote class="memory">«Bailar en el templete al ritmo de nuestra propia música»</blockquote>
+<div class="modal-back" id="modalBack"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Cerrar">×</button><header class="modal-head"><div class="eyebrow">Viaje 001 · Castilla-La Mancha</div><h2 id="modalTitle">Albacete</h2><p>14 de noviembre de 2026</p></header><div class="modal-body">
+<section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
+ <h3 class="trip-memory-heading">El mejor recuerdo de nuestro viaje</h3>
+ <div class="trip-memory-list">
+  <div class="trip-memory-row" data-person="I"><span class="trip-memory-person">I</span><div class="trip-memory-content" id="memoryContentI"></div><button class="trip-memory-edit" type="button" aria-label="Editar mi recuerdo" hidden>✎</button></div>
+  <div class="trip-memory-row" data-person="B"><span class="trip-memory-person">B</span><div class="trip-memory-content" id="memoryContentB"></div><button class="trip-memory-edit" type="button" aria-label="Editar su recuerdo" hidden>✎</button></div>
+ </div>
+</section>
 <section class="trip-section gallery-section">
  <h3 class="trip-section-title">Galería del viaje</h3>
  <div class="trip-gallery" id="tripGallery" hidden>
@@ -64,7 +85,7 @@
   <div class="route-caption"><span>Cartagena</span><span class="route-caption-line"></span><span>Albacete</span></div>
  </section>
 </div>
-<section class="trip-section music-section">
+<section class="trip-section music-section">\n <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
  <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 </section>
 </div></article></div>
@@ -82,7 +103,41 @@ const SUPABASE_KEY='sb_publishable_xP9Wp_eBQlVaRijr-oZ4Ug_WyFhwoCa';
 const calendarDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const CALENDAR_BUCKET='calendar-photos';
 const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-0.9966],destination:[38.9947,-1.8580]};
-let tripPhotos=[],tripPhotoIndex=0,routeMap=null;
+let tripPhotos=[],tripPhotoIndex=0,routeMap=null;\n
+const TRIP_MEMORY_ID='albacete-2026-11-14';
+const memoryState={I:{text:'',editing:true},B:{text:'',editing:true}};
+function renderMemory(person){
+ const state=memoryState[person],row=document.querySelector('.trip-memory-row[data-person="'+person+'"]'),content=document.getElementById('memoryContent'+person),edit=row.querySelector('.trip-memory-edit');
+ row.querySelector('.trip-memory-hint')?.remove();content.innerHTML='';
+ if(state.editing){
+  const area=document.createElement('textarea');area.className='trip-memory-editor';area.rows=2;area.maxLength=150;area.placeholder='Escribe aquí tu recuerdo…';area.value=state.text;area.setAttribute('aria-label','Recuerdo de '+person);
+  area.addEventListener('keydown',async event=>{
+   if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveMemory(person,area.value);}
+   if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2){event.preventDefault();}
+  });
+  area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2){area.value=lines.slice(0,2).join('\n');}});
+  content.appendChild(area);edit.hidden=true;
+  const hint=document.createElement('span');hint.className='trip-memory-hint';hint.textContent='Intro para guardar · Mayús + Intro para segunda línea';row.appendChild(hint);
+ }else{content.textContent=state.text;edit.hidden=false;}
+}
+async function saveMemory(person,value){
+ const text=value.trim();
+ if(!text)return;
+ if(text.split('\n').length>2||text.length>150)return;
+ const {error}=await calendarDb.from('trip_memories').upsert({trip_id:TRIP_MEMORY_ID,person_id:person,memory_text:text,updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
+ if(error){console.error('No se pudo guardar el recuerdo:',error);return;}
+ memoryState[person]={text,editing:false};renderMemory(person);
+}
+function startMemoryEdit(person){memoryState[person].editing=true;renderMemory(person);const area=document.querySelector('.trip-memory-row[data-person="'+person+'"] .trip-memory-editor');if(area){area.focus();area.setSelectionRange(area.value.length,area.value.length);}}
+document.querySelectorAll('.trip-memory-row').forEach(row=>{const person=row.dataset.person;row.querySelector('.trip-memory-edit').addEventListener('click',()=>startMemoryEdit(person));});
+async function loadTripMemories(){
+ const {data,error}=await calendarDb.from('trip_memories').select('person_id,memory_text').eq('trip_id',TRIP_MEMORY_ID);
+ if(error){console.error('No se pudieron cargar los recuerdos:',error);return;}
+ (data||[]).forEach(item=>{const person=item.person_id;if(person==='I'||person==='B'){const text=item.memory_text||'';memoryState[person]={text,editing:!text};}});
+ renderMemory('I');renderMemory('B');
+}
+loadTripMemories();
+
 function calendarPhotoUrl(path){return calendarDb.storage.from(CALENDAR_BUCKET).getPublicUrl(path).data.publicUrl;}
 async function loadTripGallery(){
  const gallery=document.getElementById('tripGallery'),count=document.getElementById('tripPhotoCount'),villa=document.getElementById('villablancaImage');
