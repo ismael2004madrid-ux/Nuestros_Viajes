@@ -163,7 +163,7 @@ document.querySelectorAll('.trip-rating-row').forEach(row=>{
  }));
  const area=row.querySelector('.trip-rating-reason');
  area.addEventListener('input',()=>{
-  const lines=area.value.split('\\n');if(lines.length>2)area.value=lines.slice(0,2).join('\\n');
+  const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');
   ratingState[person].reason=area.value;row.querySelector('.trip-rating-status').textContent='';
  });
  row.querySelector('.trip-rating-save').addEventListener('click',()=>saveRating(person));
