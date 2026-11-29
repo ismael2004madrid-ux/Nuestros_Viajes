@@ -64,18 +64,23 @@
 .trip-rating-reason::placeholder{color:#3977A5}
 .trip-rating-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#477982;font:17px/1 Georgia,serif;opacity:.8}.trip-rating-edit:hover{color:#24515A;opacity:1}.trip-rating-readonly{grid-column:3/4;min-width:0;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.trip-rating-status{grid-column:3/5;min-height:11px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
 .food-section{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
-.food-card{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;align-items:center}
-.food-photo-wrap{min-width:0}
-.food-photo{display:block;width:100%;height:112px;object-fit:cover;border-radius:8px;background:#75CDD6}
+.food-card{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;align-items:stretch}
+.food-photo-wrap{min-width:0;display:flex;flex-direction:column}
+.food-photo{display:block;width:100%;height:142px;object-fit:cover;border-radius:8px;background:#75CDD6;flex:1}
 .food-name{margin:7px 0 0;text-align:center;color:#24515A;font:italic 11px/1.35 'Domine',Georgia,serif;font-weight:400}
-.food-rating-list{display:grid;gap:18px;min-width:0}
+.food-rating-list{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-width:0}
 .food-rating-row{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:7px}
 .food-rating-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}
-.food-rating-control{display:flex;align-items:center;gap:8px;min-width:0}
-.food-rating-slider{width:100%;min-width:0;accent-color:#287E8A;cursor:pointer}
-.food-rating-value{flex:0 0 30px;text-align:right;color:#24515A;font:11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
-.food-rating-status{grid-column:2/3;min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
-@media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:94px}.food-name{font-size:10px}.food-rating-list{gap:14px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-control{gap:5px}.food-rating-value{flex-basis:27px;font-size:10px}}
+.food-rating-control{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+.food-rating-value{display:block;text-align:center;color:#24515A;font:11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.food-rating-slider{width:100%;min-width:0;margin:0;accent-color:#287E8A;cursor:pointer}
+.food-rating-slider:disabled{opacity:.72;cursor:default}
+.food-rating-ticks{display:flex;justify-content:space-between;margin:0 5px;color:rgba(40,126,138,.58);font:7px/1 Arial,sans-serif}
+.food-rating-actions{display:flex;justify-content:center;gap:8px;margin-top:3px}
+.food-rating-save,.food-rating-edit{border:1px solid rgba(40,126,138,.35);border-radius:12px;padding:3px 10px;background:rgba(201,238,238,.55);color:#24515A;font:9px/1.2 Arial,sans-serif;cursor:pointer}
+.food-rating-save:hover,.food-rating-edit:hover{background:#C9EEEE}
+.food-rating-status{grid-column:2/3;min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif;text-align:center}
+@media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:126px}.food-name{font-size:10px}.food-rating-list{gap:7px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-ticks{margin:0 4px;font-size:6px}.food-rating-save,.food-rating-edit{padding:3px 8px;font-size:8px}}
 @media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 22px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
 
 @media(max-width:600px){.trip-memory-heading{font-size:12px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
@@ -164,17 +169,21 @@
    <div class="food-rating-row" data-person="I">
     <span class="food-rating-person">I</span>
     <div class="food-rating-control" role="group" aria-label="Valoración de I para los Miguelitos">
-     <input class="food-rating-slider" type="range" min="1" max="10" step="1" value="5" aria-label="Valoración de I del 1 al 10">
-     <output class="food-rating-value">5/10</output>
-    </div>
+      <output class="food-rating-value">0.0/10</output>
+      <input class="food-rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Valoración de I del 0 al 10">
+      <div class="food-rating-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <div class="food-rating-actions"><button class="food-rating-save" type="button">Guardar</button><button class="food-rating-edit" type="button" hidden>Editar</button></div>
+     </div>
     <span class="food-rating-status" aria-live="polite"></span>
    </div>
    <div class="food-rating-row" data-person="B">
     <span class="food-rating-person">B</span>
     <div class="food-rating-control" role="group" aria-label="Valoración de B para los Miguelitos">
-     <input class="food-rating-slider" type="range" min="1" max="10" step="1" value="5" aria-label="Valoración de B del 1 al 10">
-     <output class="food-rating-value">5/10</output>
-    </div>
+      <output class="food-rating-value">0.0/10</output>
+      <input class="food-rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Valoración de B del 0 al 10">
+      <div class="food-rating-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <div class="food-rating-actions"><button class="food-rating-save" type="button">Guardar</button><button class="food-rating-edit" type="button" hidden>Editar</button></div>
+     </div>
     <span class="food-rating-status" aria-live="polite"></span>
    </div>
   </div>
@@ -230,29 +239,31 @@ async function loadTripRatings(){
  renderRating('I');renderRating('B');
 }
 const FOOD_RATING_ID='albacete-2026-11-14-miguelitos';
-const foodRatingState={I:5,B:5};
+const foodRatingState={I:{value:0,editing:true,saved:false},B:{value:0,editing:true,saved:false}};
 function renderFoodRating(person){
- const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),value=foodRatingState[person];
+ const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),state=foodRatingState[person];
  const slider=row.querySelector('.food-rating-slider'),output=row.querySelector('.food-rating-value');
- slider.value=String(value);output.textContent=value+'/10';
+ slider.value=String(state.value);slider.disabled=!state.editing;output.textContent=state.value.toFixed(1)+'/10';
+ row.querySelector('.food-rating-save').hidden=!state.editing;row.querySelector('.food-rating-edit').hidden=state.editing||!state.saved;
 }
 async function loadFoodRatings(){
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars').eq('trip_id',FOOD_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones de la comida:',error);return;}
- (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')foodRatingState[item.person_id]=Math.max(1,Math.min(10,item.stars||5));});
+ (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')foodRatingState[item.person_id]={value:Math.max(0,Math.min(10,Number(item.stars)||0)),editing:false,saved:true};});
  renderFoodRating('I');renderFoodRating('B');
 }
-async function saveFoodRating(person,stars){
- const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),status=row.querySelector('.food-rating-status');
- foodRatingState[person]=stars;renderFoodRating(person);status.textContent='Guardando…';
- const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:FOOD_RATING_ID,person_id:person,stars,reason:'',updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
+async function saveFoodRating(person){
+ const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),status=row.querySelector('.food-rating-status'),state=foodRatingState[person];
+ status.textContent='Guardando…';
+ const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:FOOD_RATING_ID,person_id:person,stars:Number(state.value.toFixed(1)),reason:'',updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
  if(error){console.error('No se pudo guardar la valoración de la comida:',error);status.textContent='No se pudo guardar';return;}
- status.textContent='Guardado ♥';
+ state.editing=false;state.saved=true;renderFoodRating(person);status.textContent='Guardado ♥';
 }
 document.querySelectorAll('.food-rating-row').forEach(row=>{
  const person=row.dataset.person,slider=row.querySelector('.food-rating-slider');
- slider.addEventListener('input',()=>{foodRatingState[person]=Number(slider.value);renderFoodRating(person);});
- slider.addEventListener('change',()=>saveFoodRating(person,Number(slider.value)));
+ slider.addEventListener('input',()=>{foodRatingState[person].value=Number(slider.value);renderFoodRating(person);});
+ row.querySelector('.food-rating-save').addEventListener('click',()=>saveFoodRating(person));
+ row.querySelector('.food-rating-edit').addEventListener('click',()=>{foodRatingState[person].editing=true;renderFoodRating(person);row.querySelector('.food-rating-status').textContent='';});
 });
 loadFoodRatings();
 
@@ -341,6 +352,9 @@ function initRouteMap(){
    const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
    if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
    if((id.includes('admin')||id.includes('boundary')||id.includes('border')||id.includes('province')||id.includes('region')||source.includes('admin')||source.includes('boundary')||source.includes('border')||source.includes('province')||id.includes('disputed'))&&layer.type==='line')routeGL.setLayoutProperty(layer.id,'visibility','none');
+   const isWater=id.includes('water')||source.includes('water'),isBuilding=id.includes('building')||source.includes('building');
+   if(layer.type==='fill'&&!isWater&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-color','#263B48');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
+   if(layer.type==='background'){routeGL.setPaintProperty(layer.id,'background-color','#17232D');routeGL.setPaintProperty(layer.id,'background-opacity',1);}
   });
  });;
  L.polyline([currentTrip.origin,currentTrip.destination],{color:'#287E8A',weight:2.2,opacity:.95,lineCap:'round'}).addTo(routeMap);
