@@ -66,10 +66,10 @@
 .food-section{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .food-card{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;align-items:stretch}
 .food-photo-wrap{min-width:0;display:flex;flex-direction:column}
-.food-photo{display:block;width:100%;height:88px;object-fit:cover;border-radius:8px;background:#75CDD6;flex:1}
+.food-photo{display:block;width:100%;height:58px;object-fit:cover;border-radius:8px;background:#75CDD6;flex:1}
 .food-name{margin:7px 0 0;text-align:center;color:#24515A;font:italic 11px/1.35 'Domine',Georgia,serif;font-weight:400}
 .food-rating-list{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
-.food-rating-row{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;align-items:center;gap:7px}
+.food-rating-row{display:grid;grid-template-columns:16px minmax(0,1fr) 64px;align-items:center;gap:7px}
 .food-rating-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}
 .food-rating-control{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
 .food-rating-value{display:block;text-align:center;color:#24515A;font:11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -83,10 +83,10 @@
 .food-rating-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9);margin-top:-4.5px}
 .food-rating-slider::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9)}
 .food-rating-slider:disabled{cursor:default}
-.food-rating-edit{width:32px;height:32px;padding:0;border:0;background:transparent;color:#477982;font:23px/1 Georgia,serif;opacity:.85;cursor:pointer}
+.food-rating-edit{width:64px;height:64px;padding:0;border:0;background:transparent;color:#477982;font:46px/1 Georgia,serif;opacity:.85;cursor:pointer}
 .food-rating-edit:hover{color:#24515A;opacity:1;transform:scale(1.08)}
 .food-rating-status{grid-column:2/4;min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif;text-align:center}
-@media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:76px}.food-name{font-size:10px}.food-rating-list{gap:7px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-ticks{margin:0 4px;font-size:6px}.food-rating-save,.food-rating-edit{padding:3px 8px;font-size:8px}}
+@media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:52px}.food-name{font-size:10px}.food-rating-list{gap:7px}.food-rating-row{grid-template-columns:13px minmax(0,1fr) 44px;gap:3px}.food-rating-edit{width:44px;height:44px;font-size:34px}.food-rating-ticks{margin:0 4px;font-size:6px}.food-rating-save,.food-rating-edit{padding:3px 8px;font-size:8px}}
 @media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 22px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
 
 @media(max-width:600px){.trip-memory-heading{font-size:12px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
@@ -141,29 +141,6 @@
  </section>
 </div>
 
-<section class="trip-ratings" aria-label="Valoraciones de Albacete">
- <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
- <div class="trip-rating-list">
-  <div class="trip-rating-row" data-person="I">
-   <span class="trip-rating-person">I</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
-   </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de I"></textarea>
-   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
-  <div class="trip-rating-row" data-person="B">
-   <span class="trip-rating-person">B</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
-   </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de B"></textarea>
-   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
- </div>
-</section>
 <section class="trip-section food-section" aria-label="Comida del viaje">
  <h3 class="trip-section-title">Comida del viaje</h3>
  <div class="food-card">
@@ -205,6 +182,30 @@
  <h3 class="trip-song-heading">♫ Canción del viaje ♫</h3>
  <iframe class="trip-spotify" title="La promesa de Melendi en Spotify" src="https://open.spotify.com/embed/track/5fJzJH1blD1bTbqRUekoik?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 </section>
+<section class="trip-ratings" aria-label="Valoraciones de Albacete">
+ <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
+ <div class="trip-rating-list">
+  <div class="trip-rating-row" data-person="I">
+   <span class="trip-rating-person">I</span>
+   <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
+    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+   </div>
+   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de I"></textarea>
+   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
+   <span class="trip-rating-status" aria-live="polite"></span>
+  </div>
+  <div class="trip-rating-row" data-person="B">
+   <span class="trip-rating-person">B</span>
+   <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
+    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+   </div>
+   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de B"></textarea>
+   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
+   <span class="trip-rating-status" aria-live="polite"></span>
+  </div>
+ </div>
+</section>
+
 </div></section>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -366,8 +367,10 @@ function initRouteMap(){
    const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
    if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
    if((id.includes('admin')||id.includes('boundary')||id.includes('border')||id.includes('province')||id.includes('region')||source.includes('admin')||source.includes('boundary')||source.includes('border')||source.includes('province')||id.includes('disputed'))&&layer.type==='line')routeGL.setLayoutProperty(layer.id,'visibility','none');
-   const isWater=id.includes('water')||source.includes('water'),isBuilding=id.includes('building')||source.includes('building');
-   if(layer.type==='fill'&&!isWater&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-color','#263B48');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
+   const isWater=id.includes('water')||source.includes('water')||id.includes('waterway')||source.includes('waterway'),isBuilding=id.includes('building')||source.includes('building');
+   const isLandFill=id.includes('land')||source.includes('land')||id.includes('park')||source.includes('park')||id.includes('wood')||source.includes('wood')||id.includes('grass')||source.includes('grass')||id.includes('landcover')||source.includes('landcover')||id.includes('landuse')||source.includes('landuse');
+   if(layer.type==='fill'&&!isWater&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-color',isLandFill?'#344F5E':'#304956');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
+   if(layer.type==='fill-extrusion'&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#344F5E');routeGL.setPaintProperty(layer.id,'fill-extrusion-opacity',1);}
    if(layer.type==='background'){routeGL.setPaintProperty(layer.id,'background-color','#17232D');routeGL.setPaintProperty(layer.id,'background-opacity',1);}
   });
  });;
@@ -406,7 +409,8 @@ function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 function showCityDetail(){detailMode=true;if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard(null);openModal()}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
 function returnToCountry(){detailMode=false;const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
-function iconMarkerClick(m,stop){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[22,22],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
+function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker=m;markers.forEach(x=>{if(!map.hasLayer(x))x.addTo(map);x.setIcon(icon(x===m?'selected':''))});const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.unbindPopup();m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[22,22],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
+map.on('popupclose',()=>{if(detailMode)markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)})});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
 function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const mapTop=mapWrap.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:Math.max(0,mapTop-18),behavior:'smooth'})},180)}
