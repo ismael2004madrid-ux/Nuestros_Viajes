@@ -429,9 +429,9 @@ function initRouteMap(){
  routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
  const bounds=L.latLngBounds([currentTrip.origin,currentTrip.destination]);
  routeMap.fitBounds(bounds,{padding:[18,18]});
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
-  subdomains:'abcd',maxZoom:19,crossOrigin:true,
-  attribution:'© OpenStreetMap © CARTO'
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  subdomains:'abc',maxZoom:19,crossOrigin:true,
+  attribution:'© OpenStreetMap contributors'
  }).addTo(routeMap);
  L.polyline([currentTrip.origin,currentTrip.destination],{color:'#39B9C4',weight:2.6,opacity:1,lineCap:'round'}).addTo(routeMap);
  L.circleMarker(currentTrip.origin,{radius:5,color:'#102D38',weight:1.5,fillColor:'#65D4D5',fillOpacity:1}).addTo(routeMap);
