@@ -64,17 +64,18 @@
 .trip-rating-reason::placeholder{color:#3977A5}
 .trip-rating-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#477982;font:17px/1 Georgia,serif;opacity:.8}.trip-rating-edit:hover{color:#24515A;opacity:1}.trip-rating-readonly{grid-column:3/4;min-width:0;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.trip-rating-status{grid-column:3/5;min-height:11px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
 .food-section{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
-.food-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.food-card{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;align-items:center}
 .food-photo-wrap{min-width:0}
-.food-photo{display:block;width:100%;height:142px;object-fit:cover;border-radius:8px;background:#75CDD6}
+.food-photo{display:block;width:100%;height:112px;object-fit:cover;border-radius:8px;background:#75CDD6}
 .food-name{margin:7px 0 0;text-align:center;color:#24515A;font:italic 11px/1.35 'Domine',Georgia,serif;font-weight:400}
 .food-rating-list{display:grid;gap:18px;min-width:0}
-.food-rating-row{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:5px}
+.food-rating-row{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:7px}
 .food-rating-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}
-.food-rating-stars{display:flex;align-items:center;justify-content:flex-start;gap:0;min-width:0}
-.food-rating-stars .trip-rating-star{width:clamp(18px,3.8vw,25px);height:30px;font-size:clamp(18px,4vw,23px)}
+.food-rating-control{display:flex;align-items:center;gap:8px;min-width:0}
+.food-rating-slider{width:100%;min-width:0;accent-color:#287E8A;cursor:pointer}
+.food-rating-value{flex:0 0 30px;text-align:right;color:#24515A;font:11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .food-rating-status{grid-column:2/3;min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
-@media(max-width:600px){.food-card{gap:9px}.food-photo{height:116px}.food-name{font-size:10px}.food-rating-list{gap:14px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-stars .trip-rating-star{width:19px;font-size:19px}}
+@media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:94px}.food-name{font-size:10px}.food-rating-list{gap:14px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-control{gap:5px}.food-rating-value{flex-basis:27px;font-size:10px}}
 @media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 22px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
 
 @media(max-width:600px){.trip-memory-heading{font-size:12px}.trip-memory-content,.trip-memory-editor{font-size:10px}.trip-song-heading{font-size:13px}}
@@ -162,15 +163,17 @@
   <div class="food-rating-list" aria-label="Valoraciones de los Miguelitos de La Roda">
    <div class="food-rating-row" data-person="I">
     <span class="food-rating-person">I</span>
-    <div class="food-rating-stars" role="group" aria-label="Valoración de I para los Miguelitos">
-     <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
+    <div class="food-rating-control" role="group" aria-label="Valoración de I para los Miguelitos">
+     <input class="food-rating-slider" type="range" min="1" max="10" step="1" value="5" aria-label="Valoración de I del 1 al 10">
+     <output class="food-rating-value">5/10</output>
     </div>
     <span class="food-rating-status" aria-live="polite"></span>
    </div>
    <div class="food-rating-row" data-person="B">
     <span class="food-rating-person">B</span>
-    <div class="food-rating-stars" role="group" aria-label="Valoración de B para los Miguelitos">
-     <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
+    <div class="food-rating-control" role="group" aria-label="Valoración de B para los Miguelitos">
+     <input class="food-rating-slider" type="range" min="1" max="10" step="1" value="5" aria-label="Valoración de B del 1 al 10">
+     <output class="food-rating-value">5/10</output>
     </div>
     <span class="food-rating-status" aria-live="polite"></span>
    </div>
@@ -227,19 +230,16 @@ async function loadTripRatings(){
  renderRating('I');renderRating('B');
 }
 const FOOD_RATING_ID='albacete-2026-11-14-miguelitos';
-const foodRatingState={I:0,B:0};
+const foodRatingState={I:5,B:5};
 function renderFoodRating(person){
- const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),stars=foodRatingState[person];
- row.querySelectorAll('.food-rating-stars .trip-rating-star').forEach(button=>{
-  const active=Number(button.dataset.stars)<=stars;
-  button.textContent=active?'★':'☆';button.classList.toggle('selected',active);
-  button.setAttribute('aria-pressed',String(Number(button.dataset.stars)===stars));
- });
+ const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),value=foodRatingState[person];
+ const slider=row.querySelector('.food-rating-slider'),output=row.querySelector('.food-rating-value');
+ slider.value=String(value);output.textContent=value+'/10';
 }
 async function loadFoodRatings(){
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars').eq('trip_id',FOOD_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones de la comida:',error);return;}
- (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')foodRatingState[item.person_id]=item.stars||0;});
+ (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')foodRatingState[item.person_id]=Math.max(1,Math.min(10,item.stars||5));});
  renderFoodRating('I');renderFoodRating('B');
 }
 async function saveFoodRating(person,stars){
@@ -250,8 +250,9 @@ async function saveFoodRating(person,stars){
  status.textContent='Guardado ♥';
 }
 document.querySelectorAll('.food-rating-row').forEach(row=>{
- const person=row.dataset.person;
- row.querySelectorAll('.food-rating-stars .trip-rating-star').forEach(button=>button.addEventListener('click',()=>saveFoodRating(person,Number(button.dataset.stars))));
+ const person=row.dataset.person,slider=row.querySelector('.food-rating-slider');
+ slider.addEventListener('input',()=>{foodRatingState[person]=Number(slider.value);renderFoodRating(person);});
+ slider.addEventListener('change',()=>saveFoodRating(person,Number(slider.value)));
 });
 loadFoodRatings();
 
@@ -308,7 +309,7 @@ async function loadTripGallery(){
   const villaPlace=document.getElementById('villablancaPlace');
   if(!allTripPhotos.length){tripPhotos=[];gallery.hidden=true;count.hidden=true;villa.hidden=true;villaPlace.hidden=true;villa.removeAttribute('src');return;}
   villa.hidden=false;villaPlace.hidden=false;villa.src=calendarPhotoUrl(allTripPhotos[0].storage_path);
-  tripPhotos=allTripPhotos;tripPhotoIndex=0;
+  tripPhotos=allTripPhotos.slice(1);tripPhotoIndex=0;
   if(!tripPhotos.length){gallery.hidden=true;count.hidden=true;return;}
   gallery.hidden=false;count.hidden=false;renderTripPhoto();
  }catch(error){console.warn('No se pudo cargar la galería del calendario:',error);gallery.hidden=true;count.hidden=true;villa.hidden=true;villa.removeAttribute('src');}
