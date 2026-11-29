@@ -27,7 +27,7 @@
 .trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-route-pair .trip-section{min-width:0;margin:0;padding:0;border:0}
 .villablanca-place{margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin:0 auto;border-radius:8px;background:#75CDD6}
-.route-map{position:relative;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(15,28,38,.48);border-radius:8px;background:#e2e8e5;margin-top:-16px}
+.route-map{position:relative;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(15,28,38,.48);border-radius:8px;background:#e2e8e5;margin-top:29px}
 .route-map .leaflet-container{position:absolute;inset:0;width:100%;height:100%;background:#e2e8e5}
 .route-map .leaflet-control-attribution{font-size:7px!important}.bus-stop-label{background:rgba(233,255,255,.92);border:1px solid rgba(22,79,83,.38);border-radius:5px;padding:2px 5px;color:#164F53;font:600 8px/1.2 'Domine',Georgia,serif;box-shadow:0 1px 4px rgba(0,40,45,.12)}.bus-stop-label:before{display:none}
 .route-distance{height:31px;margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}.route-distance span{display:block;white-space:nowrap}.route-distance .route-distance-detail{font-size:9px;line-height:1.35}
@@ -429,44 +429,47 @@ function initRouteMap(){
  if(routeMap){setTimeout(()=>routeMap.invalidateSize(),150);return;}
  routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
  const busStops=[
-  {name:'Cartagena',coords:[37.602872,-0.976619]},
-  {name:'Murcia',coords:[37.98532,-1.13942]},
-  {name:'Albacete',coords:[38.9947,-1.8580]}
+  {name:'Cartagena',coords:[37.602872,-0.976619],kind:'start'},
+  {name:'Murcia',coords:[37.98532,-1.13942],kind:'intermediate'},
+  {name:'Albacete',coords:[38.9947,-1.8580],kind:'end'}
  ];
- const busBounds=L.latLngBounds(busStops.map(stop=>stop.coords));
- routeMap.fitBounds(busBounds,{padding:[22,22]});
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,crossOrigin:true,opacity:1,attribution:'© OpenStreetMap contributors'}).addTo(routeMap);
+ routeMap.fitBounds(L.latLngBounds(busStops.map(stop=>stop.coords)),{padding:[22,22]});
  const routeBase=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(routeMap);
  const routeGL=routeBase.getMaplibreMap();
  routeGL.once('load',()=>{
   try{
+   try{
+    routeGL.addSource('route-subtle-terrain-dem',{type:'raster-dem',tiles:['https://demotiles.maplibre.org/terrain-tiles/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:12});
+    routeGL.addLayer({id:'route-subtle-hillshade',type:'hillshade',source:'route-subtle-terrain-dem',minzoom:3,maxzoom:7,paint:{'hillshade-exaggeration':0.22,'hillshade-shadow-color':'#287E8A','hillshade-highlight-color':'#D8FFFA','hillshade-accent-color':'#65D4D5','hillshade-illumination-direction':315,'hillshade-illumination-anchor':'viewport','hillshade-opacity':0.14}});
+   }catch(e){console.warn('No se pudo cargar el relieve sutil del recorrido:',e);}
    const layers=routeGL.getStyle().layers||[];
    layers.forEach(layer=>{
-    const id=(layer.id||'').toLowerCase(),sourceLayer=(layer['source-layer']||'').toLowerCase();
-    if((id.includes('admin')||id.includes('boundary')||id.includes('border')||id.includes('province')||id.includes('region')||sourceLayer.includes('admin')||sourceLayer.includes('boundary')||sourceLayer.includes('border')||sourceLayer.includes('province'))&&layer.type==='line'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
+    const layerId=(layer.id||'').toLowerCase(),sourceName=(layer['source-layer']||'').toLowerCase();
+    if((layerId.includes('admin')||layerId.includes('boundary')||layerId.includes('border')||layerId.includes('province')||layerId.includes('region')||sourceName.includes('admin')||sourceName.includes('boundary')||sourceName.includes('border')||sourceName.includes('province')||layerId.includes('disputed'))&&layer.type==='line'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
     if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
-    const water=id.includes('water')||sourceLayer.includes('water');
-    const building=id.includes('building')||sourceLayer.includes('building');
-    const road=['road','transportation','highway','street'].some(k=>id.includes(k)||sourceLayer.includes(k));
-    const land=!water&&!building;
-    if(water&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#65D4D5');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
+    const id=(layer.id||'').toLowerCase(),sourceLayer=(layer['source-layer']||'').toLowerCase();
+    if((id.includes('water')||sourceLayer.includes('water'))&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#65D4D5');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
     if((id.includes('waterway')||sourceLayer.includes('waterway'))&&layer.type==='line'){routeGL.setPaintProperty(layer.id,'line-color','#65D4D5');routeGL.setPaintProperty(layer.id,'line-opacity',1);}
-    if(land&&layer.type==='fill')routeGL.setPaintProperty(layer.id,'fill-color','#A8E7EA');
-    if(land&&layer.type==='fill-extrusion')routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#A8E7EA');
-    if(road&&(layer.type==='line'||layer.type==='fill'))routeGL.setPaintProperty(layer.id,layer.type==='line'?'line-color':'fill-color','#A8E7EA');
-    if(building&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#75CDD6');routeGL.setPaintProperty(layer.id,'fill-outline-color','#75CDD6');}
-    if(building&&layer.type==='fill-extrusion')routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#75CDD6');
-    if(building&&layer.type==='line'){routeGL.setPaintProperty(layer.id,'line-color','#75CDD6');routeGL.setPaintProperty(layer.id,'line-opacity',1);}
+    const isWater=id.includes('water')||sourceLayer.includes('water');
+    const isBuilding=id.includes('building')||sourceLayer.includes('building');
+    const roadLayer=['road','transportation','highway','street'].some(k=>id.includes(k)||sourceLayer.includes(k));
+    const isLandSurface=!isWater&&!isBuilding;
+    if(isLandSurface&&layer.type==='fill')routeGL.setPaintProperty(layer.id,'fill-color','#A8E7EA');
+    if(isLandSurface&&layer.type==='fill-extrusion')routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#A8E7EA');
+    if(roadLayer&&(layer.type==='line'||layer.type==='fill'))routeGL.setPaintProperty(layer.id,layer.type==='line'?'line-color':'fill-color','#A8E7EA');
+    if(isBuilding&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#75CDD6');routeGL.setPaintProperty(layer.id,'fill-outline-color','#75CDD6');}
+    if(isBuilding&&layer.type==='fill-extrusion')routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#75CDD6');
+    if(isBuilding&&layer.type==='line'){routeGL.setPaintProperty(layer.id,'line-color','#75CDD6');routeGL.setPaintProperty(layer.id,'line-opacity',1);}
    });
-   const bg=layers.find(layer=>layer.type==='background');
-   if(bg){routeGL.setPaintProperty(bg.id,'background-color','#A8E7EA');routeGL.setPaintProperty(bg.id,'background-opacity',1);}
+   const backgroundLayer=layers.find(layer=>layer.type==='background');
+   if(backgroundLayer){routeGL.setPaintProperty(backgroundLayer.id,'background-color','#A8E7EA');routeGL.setPaintProperty(backgroundLayer.id,'background-opacity',1);}
    setTimeout(()=>routeGL.resize(),220);
   }catch(e){console.warn('No se pudo aplicar la paleta al mapa del recorrido:',e);}
  });
  L.polyline(busStops.map(stop=>stop.coords),{color:'#087F8C',weight:3,opacity:1,lineCap:'round',lineJoin:'round'}).addTo(routeMap);
- busStops.forEach((stop,index)=>{
-  L.circleMarker(stop.coords,{radius:index===1?4.5:5.5,color:'#164F53',weight:1.5,fillColor:'#20C8CC',fillOpacity:1}).addTo(routeMap)
-   .bindTooltip(stop.name,{permanent:true,direction:index===0?'top':index===1?'right':'bottom',offset:[0,index===1?2:0],className:'bus-stop-label'});
+ busStops.forEach(stop=>{
+  const endpoint=stop.kind!=='intermediate';
+  L.circleMarker(stop.coords,{radius:endpoint?5.5:2.8,color:'#164F53',weight:endpoint?1.5:1,fillColor:'#20C8CC',fillOpacity:1}).addTo(routeMap);
  });
  L.control.attribution({prefix:false,position:'bottomright'}).addTo(routeMap);
  setTimeout(()=>{routeMap.invalidateSize();routeGL.resize();},220);
