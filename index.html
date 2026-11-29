@@ -475,10 +475,10 @@ const home=[37.6257,-0.9966], cityCenter=[stops.reduce((a,s)=>a+s.coords[0],0)/s
 const photo='https://commons.wikimedia.org/wiki/Special:FilePath/Templete_de_los_jardinillos_Albacete.JPG';
 let routeLayers=[],markers=[],selectedMarker=null,detailMode=false,provinceLayer=null;
 function icon(kind){return L.divIcon({className:'',html:'<div class="pin '+kind+'"></div>',iconSize:kind==='selected'?[17,17]:[11,11],iconAnchor:kind==='selected'?[8,8]:[5,5]})}
-const cityIcon=L.divIcon({className:'',html:'<div class="city-label">Albacete</div>',iconSize:[100,32],iconAnchor:[50,16]});
+const cityIcon=L.divIcon({className:'',html:'<div class="city-label">Albacete</div>',iconSize:[100,32],iconAnchor:[100,16]});
 const cityMarker=L.marker(cityCenter,{icon:cityIcon,zIndexOffset:600}).addTo(map).on('click',showCityDetail);
 const madridIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Madrid</div>',iconSize:[96,32],iconAnchor:[48,16]});
-const santiagoIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Santiago</div>',iconSize:[110,32],iconAnchor:[55,16]});
+const santiagoIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Santiago</div>',iconSize:[110,32],iconAnchor:[0,0]});
 L.marker([40.4168,-3.7038],{icon:madridIcon,zIndexOffset:550,keyboard:false}).addTo(map);
 L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).addTo(map);
 
