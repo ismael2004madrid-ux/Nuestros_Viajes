@@ -286,7 +286,7 @@ const SUPABASE_KEY='sb_publishable_xP9Wp_eBQlVaRijr-oZ4Ug_WyFhwoCa';
 const calendarDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const CALENDAR_BUCKET='calendar-photos';
 const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-0.9966],destination:[38.9947,-1.8580]};
-let tripPhotos=[],tripPhotoIndex=0,routeMap=null;
+let tripPhotos=[],tripPhotoIndex=0,routeMap=null,routeBase=null;
 const TRIP_MEMORY_ID='albacete-2026-11-14';
 const TRIP_RATING_ID='albacete-2026-11-14';
 const ratingState={I:{stars:0,reason:'',editing:true},B:{stars:0,reason:'',editing:true}};
