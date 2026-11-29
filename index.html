@@ -108,6 +108,33 @@
  .trip-details .modal-body{padding:16px 16px 24px!important}
  .trip-details .trip-rating-row{grid-template-columns:14px minmax(76px,96px) minmax(0,1fr) 22px;gap:5px}
 }
+
+/* Sobres de valoración del viaje */
+.trip-ratings{margin:30px 0 16px;padding:0 0 16px;border-bottom:1px solid rgba(216,193,197,.18)}
+.trip-rating-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.trip-rating-envelope{position:relative;min-width:0;min-height:112px;border:1px solid rgba(40,126,138,.42);border-radius:9px;overflow:hidden;background:rgba(201,238,238,.48);box-shadow:0 2px 7px rgba(22,79,83,.08);transition:background .2s ease}
+.rating-envelope-cover{position:relative;display:flex;width:100%;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border:0;background:linear-gradient(145deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(180deg,rgba(233,255,255,.32),rgba(101,212,213,.10));color:#24515A;cursor:pointer}
+.rating-envelope-cover:before{content:'';position:absolute;top:0;left:0;right:0;height:54%;background:linear-gradient(180deg,rgba(233,255,255,.5),rgba(101,212,213,.08));clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid rgba(40,126,138,.25);transform-origin:top;transition:transform .28s ease}
+.rating-envelope-initial{position:relative;z-index:1;font:italic 22px/1 'Domine',Georgia,serif;color:#287E8A}
+.rating-envelope-seal{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:13px/1 Georgia,serif}
+.rating-envelope-caption{position:relative;z-index:1;font:italic 9px/1.3 'Domine',Georgia,serif;color:#3977A5}
+.trip-rating-envelope.is-open{padding:9px 9px 10px;background:rgba(233,255,255,.48)}
+.trip-rating-envelope.is-open .rating-envelope-cover{min-height:0;height:18px;padding:0;background:transparent;overflow:visible}
+.trip-rating-envelope.is-open .rating-envelope-cover:before{height:22px;transform:rotateX(180deg)}
+.trip-rating-envelope.is-open .rating-envelope-initial,.trip-rating-envelope.is-open .rating-envelope-seal,.trip-rating-envelope.is-open .rating-envelope-caption{display:none}
+.rating-envelope-content{position:relative;display:grid;gap:7px;padding-top:4px}
+.rating-envelope-content[hidden]{display:none}
+.trip-rating-stars{display:flex;justify-content:center;align-items:center;gap:1px}
+.trip-rating-star{width:24px;height:27px;padding:0;border:0;background:transparent;color:#3977A5;font:22px/1 Georgia,serif;cursor:pointer}
+.trip-rating-star.selected{color:#287E8A;text-shadow:0 0 7px rgba(40,126,138,.22)}
+.trip-rating-star:disabled{cursor:default}
+.trip-rating-reason{display:block;width:100%;height:62px;min-height:62px;max-height:62px;resize:vertical;overflow-y:auto;padding:6px 7px;border:1px solid rgba(216,193,197,.35);border-radius:6px;background:rgba(201,238,238,.72);color:#164F53;font:10px/1.4 'Domine',Georgia,serif;outline:none}
+.trip-rating-reason:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
+.trip-rating-readonly{display:block;min-height:24px;color:#183C5C;font:italic 10px/1.45 'Domine',Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.trip-rating-edit{justify-self:end;width:34px;height:34px;padding:0;border:0;background:transparent;color:#477982;font:22px/1 Georgia,serif;cursor:pointer}
+.trip-rating-hint{color:#3977A5;font:8px/1.3 Arial,sans-serif;text-align:center}
+.trip-rating-status{min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif;text-align:center}
+@media(max-width:600px){.trip-ratings{margin-top:30px}.trip-rating-list{gap:9px}.trip-rating-envelope,.rating-envelope-cover{min-height:104px}.trip-ratings .trip-rating-heading{margin-bottom:13px}.trip-rating-envelope.is-open{padding:8px 7px}.trip-rating-star{width:21px;font-size:20px}.trip-rating-reason{font-size:9px}}
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
@@ -185,24 +212,36 @@
 <section class="trip-ratings" aria-label="Valoraciones de Albacete">
  <h3 class="trip-rating-heading">¿Qué nos pareció Albacete?</h3>
  <div class="trip-rating-list">
-  <div class="trip-rating-row" data-person="I">
-   <span class="trip-rating-person">I</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+  <article class="trip-rating-envelope" data-person="I">
+   <button class="rating-envelope-cover" type="button" aria-expanded="false" aria-label="Abrir el sobre de I">
+    <span class="rating-envelope-initial">I</span><span class="rating-envelope-seal">♥</span><span class="rating-envelope-caption">Una carta para Albacete</span>
+   </button>
+   <div class="rating-envelope-content" hidden>
+    <div class="trip-rating-stars" role="group" aria-label="Valoración de I">
+     <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
+    </div>
+    <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Escribe lo que te pareció…" aria-label="Opinión de I"></textarea>
+    <span class="trip-rating-readonly" hidden></span>
+    <button class="trip-rating-edit" type="button" aria-label="Editar opinión de I" hidden>✎</button>
+    <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
+    <span class="trip-rating-status" aria-live="polite"></span>
    </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de I"></textarea>
-   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
-  <div class="trip-rating-row" data-person="B">
-   <span class="trip-rating-person">B</span>
-   <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
-    <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
+  </article>
+  <article class="trip-rating-envelope" data-person="B">
+   <button class="rating-envelope-cover" type="button" aria-expanded="false" aria-label="Abrir el sobre de B">
+    <span class="rating-envelope-initial">B</span><span class="rating-envelope-seal">♥</span><span class="rating-envelope-caption">Una carta para Albacete</span>
+   </button>
+   <div class="rating-envelope-content" hidden>
+    <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
+     <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
+    </div>
+    <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Escribe lo que te pareció…" aria-label="Opinión de B"></textarea>
+    <span class="trip-rating-readonly" hidden></span>
+    <button class="trip-rating-edit" type="button" aria-label="Editar opinión de B" hidden>✎</button>
+    <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
+    <span class="trip-rating-status" aria-live="polite"></span>
    </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de B"></textarea>
-   <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
-   <span class="trip-rating-status" aria-live="polite"></span>
-  </div>
+  </article>
  </div>
 </section>
 
@@ -225,30 +264,31 @@ let tripPhotos=[],tripPhotoIndex=0,routeMap=null;
 const TRIP_MEMORY_ID='albacete-2026-11-14';
 const TRIP_RATING_ID='albacete-2026-11-14';
 const ratingState={I:{stars:0,reason:'',editing:true},B:{stars:0,reason:'',editing:true}};
+const ratingEnvelopeOpen={I:false,B:false};
 function renderRating(person){
- const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person],area=row.querySelector('.trip-rating-reason'),readonly=row.querySelector('.trip-rating-readonly'),edit=row.querySelector('.trip-rating-edit');
- row.querySelectorAll('.trip-rating-star').forEach(button=>{
-  const active=Number(button.dataset.stars)<=state.stars;
-  button.textContent=active?'★':'☆';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(Number(button.dataset.stars)===state.stars));button.disabled=!state.editing;
- });
- area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;
- row.querySelector('.trip-rating-status').textContent='';
+ const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],content=card.querySelector('.rating-envelope-content'),cover=card.querySelector('.rating-envelope-cover'),area=card.querySelector('.trip-rating-reason'),readonly=card.querySelector('.trip-rating-readonly'),edit=card.querySelector('.trip-rating-edit');
+ card.classList.toggle('is-open',ratingEnvelopeOpen[person]);content.hidden=!ratingEnvelopeOpen[person];cover.setAttribute('aria-expanded',String(ratingEnvelopeOpen[person]));
+ card.querySelectorAll('.trip-rating-star').forEach(button=>{const active=Number(button.dataset.stars)<=state.stars;button.textContent=active?'★':'☆';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(Number(button.dataset.stars)===state.stars));button.disabled=!state.editing;});
+ area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;card.querySelector('.trip-rating-hint').hidden=!state.editing;card.querySelector('.trip-rating-status').textContent='';
 }
-document.querySelectorAll('.trip-rating-row').forEach(row=>{
- const person=row.dataset.person,area=row.querySelector('.trip-rating-reason');
- row.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',()=>{ratingState[person].stars=Number(button.dataset.stars);renderRating(person);}));
- area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');ratingState[person].reason=area.value;});
- area.addEventListener('keydown',async event=>{
-  if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}
-  if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2)event.preventDefault();
- });
- row.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
+function toggleRatingEnvelope(person){
+ ratingEnvelopeOpen[person]=!ratingEnvelopeOpen[person];
+ if(ratingEnvelopeOpen[person]&&!ratingState[person].stars)ratingState[person].editing=true;
+ renderRating(person);
+}
+document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
+ const person=card.dataset.person,area=card.querySelector('.trip-rating-reason');
+ card.querySelector('.rating-envelope-cover').addEventListener('click',()=>toggleRatingEnvelope(person));
+ card.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',()=>{ratingState[person].stars=Number(button.dataset.stars);renderRating(person);}));
+ area.addEventListener('input',()=>{const lines=area.value.split('\\n');if(lines.length>2)area.value=lines.slice(0,2).join('\\n');ratingState[person].reason=area.value;});
+ area.addEventListener('keydown',async event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}if(event.key==='Enter'&&event.shiftKey&&area.value.split('\\n').length>=2)event.preventDefault();});
+ card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
 async function loadTripRatings(){
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars,reason').eq('trip_id',TRIP_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones:',error);return;}
  ratingState.I={stars:0,reason:'',editing:true};ratingState.B={stars:0,reason:'',editing:true};
- (data||[]).forEach(item=>{if(item.person_id==='I'||item.person_id==='B')ratingState[item.person_id]={stars:item.stars,reason:item.reason||'',editing:false};});
+ (data||[]).forEach(item=>{if((item.person_id==='I'||item.person_id==='B')&&Number(item.stars)>0)ratingState[item.person_id]={stars:item.stars,reason:item.reason||'',editing:false};});
  renderRating('I');renderRating('B');
 }
 const FOOD_RATING_ID='albacete-2026-11-14-miguelitos';
@@ -283,13 +323,13 @@ document.querySelectorAll('.food-rating-row').forEach(row=>{
 loadFoodRatings();
 
 async function saveRating(person){
- const row=document.querySelector('.trip-rating-row[data-person="'+person+'"]'),state=ratingState[person],status=row.querySelector('.trip-rating-status');
+ const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],status=card.querySelector('.trip-rating-status');
  if(state.stars<1){status.textContent='Elige primero las estrellas';return;}
- if(state.reason.length>150||state.reason.split('\n').length>2)return;
+ if(state.reason.length>150||state.reason.split('\\n').length>2)return;
  status.textContent='Guardando…';
  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:state.stars,reason:state.reason.trim(),updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
  if(error){console.error('No se pudo guardar la valoración:',error);status.textContent='No se pudo guardar';return;}
- ratingState[person]={...state,reason:state.reason.trim(),editing:false};renderRating(person);status.textContent='Guardado ♥';
+ ratingState[person]={...state,reason:state.reason.trim(),editing:false};renderRating(person);
 }
 
 const memoryState={I:{text:'',editing:true},B:{text:'',editing:true}};
@@ -355,30 +395,19 @@ let galleryTouchX=null;
 document.getElementById('tripGallery').addEventListener('touchstart',event=>{if(event.touches.length===1)galleryTouchX=event.touches[0].clientX;},{passive:true});
 document.getElementById('tripGallery').addEventListener('touchend',event=>{if(galleryTouchX===null||!event.changedTouches.length)return;const dx=event.changedTouches[0].clientX-galleryTouchX;if(Math.abs(dx)>40)moveTripPhoto(dx<0?1:-1);galleryTouchX=null;},{passive:true});
 function initRouteMap(){
- if(routeMap){setTimeout(()=>routeMap.invalidateSize(),120);return;}
+ if(routeMap){setTimeout(()=>routeMap.invalidateSize(),150);return;}
  routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
  const bounds=L.latLngBounds([currentTrip.origin,currentTrip.destination]);
- routeMap.fitBounds(bounds,{padding:[25,25]});
- const routeBase=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(routeMap);
- const routeGL=routeBase.getMaplibreMap();
- routeGL.once('load',()=>{
-  const layers=routeGL.getStyle().layers||[];
-  layers.forEach(layer=>{
-   const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
-   if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
-   if((id.includes('admin')||id.includes('boundary')||id.includes('border')||id.includes('province')||id.includes('region')||source.includes('admin')||source.includes('boundary')||source.includes('border')||source.includes('province')||id.includes('disputed'))&&layer.type==='line')routeGL.setLayoutProperty(layer.id,'visibility','none');
-   const isWater=id.includes('water')||source.includes('water')||id.includes('waterway')||source.includes('waterway'),isBuilding=id.includes('building')||source.includes('building');
-   const isLandFill=id.includes('land')||source.includes('land')||id.includes('park')||source.includes('park')||id.includes('wood')||source.includes('wood')||id.includes('grass')||source.includes('grass')||id.includes('landcover')||source.includes('landcover')||id.includes('landuse')||source.includes('landuse');
-   if(layer.type==='fill'&&!isWater&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-color',isLandFill?'#344F5E':'#304956');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
-   if(layer.type==='fill-extrusion'&&!isBuilding){routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#344F5E');routeGL.setPaintProperty(layer.id,'fill-extrusion-opacity',1);}
-   if(layer.type==='background'){routeGL.setPaintProperty(layer.id,'background-color','#17232D');routeGL.setPaintProperty(layer.id,'background-opacity',1);}
-  });
- });;
- L.polyline([currentTrip.origin,currentTrip.destination],{color:'#287E8A',weight:2.2,opacity:.95,lineCap:'round'}).addTo(routeMap);
- L.circleMarker(currentTrip.origin,{radius:5,color:'#24515A',weight:1.5,fillColor:'#369EAA',fillOpacity:1}).addTo(routeMap);
- L.circleMarker(currentTrip.destination,{radius:5,color:'#24515A',weight:1.5,fillColor:'#287E8A',fillOpacity:1}).addTo(routeMap);
- L.control.attribution({prefix:false,position:'bottomright'}).addTo(routeMap).addAttribution('© OpenStreetMap');
- setTimeout(()=>routeMap.invalidateSize(),180);
+ routeMap.fitBounds(bounds,{padding:[18,18]});
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
+  subdomains:'abcd',maxZoom:19,crossOrigin:true,
+  attribution:'© OpenStreetMap © CARTO'
+ }).addTo(routeMap);
+ L.polyline([currentTrip.origin,currentTrip.destination],{color:'#39B9C4',weight:2.6,opacity:1,lineCap:'round'}).addTo(routeMap);
+ L.circleMarker(currentTrip.origin,{radius:5,color:'#102D38',weight:1.5,fillColor:'#65D4D5',fillOpacity:1}).addTo(routeMap);
+ L.circleMarker(currentTrip.destination,{radius:5,color:'#102D38',weight:1.5,fillColor:'#65D4D5',fillOpacity:1}).addTo(routeMap);
+ L.control.attribution({prefix:false,position:'bottomright'}).addTo(routeMap);
+ setTimeout(()=>routeMap.invalidateSize(),220);
 }
 
 const heroImage=document.querySelector('.hero-gif');function updateHeroImageHeight(){if(heroImage.naturalWidth&&heroImage.naturalHeight){document.documentElement.style.setProperty('--hero-image-height',`calc(100vw * ${heroImage.naturalHeight/heroImage.naturalWidth})`);}}heroImage.addEventListener('load',updateHeroImageHeight);if(heroImage.complete)updateHeroImageHeight();function updateGradientStart(){const mapWrap=document.querySelector('.map-wrap');if(!mapWrap)return;const bottom=mapWrap.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--gradient-start',`${Math.round(bottom+18)}px`);}window.addEventListener('load',updateGradientStart);window.addEventListener('resize',updateGradientStart);if('ResizeObserver'in window){new ResizeObserver(updateGradientStart).observe(document.querySelector('.map-wrap'));}requestAnimationFrame(()=>requestAnimationFrame(updateGradientStart));
