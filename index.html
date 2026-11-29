@@ -26,12 +26,12 @@
 .trip-photo-heart{position:absolute;left:calc(var(--index,0) * 13px + 2.5px);top:50%;transform:translate(-50%,-50%);color:#24515A;font-size:14px;line-height:1;transition:left .35s ease;pointer-events:none}
 .trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-route-pair .trip-section{min-width:0;margin:0;padding:0;border:0}
-.villablanca-place{margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:174px;aspect-ratio:auto;object-fit:cover;margin:0 auto;border-radius:8px;background:#75CDD6}
-.route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(15,28,38,.48);border-radius:8px;background:#17232D}
-.route-map .leaflet-container{background:#17232D}
+.villablanca-place{margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin:0 auto;border-radius:8px;background:#75CDD6}
+.route-map{position:relative;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(15,28,38,.48);border-radius:8px;background:#e2e8e5}
+.route-map .leaflet-container{position:absolute;inset:0;width:100%;height:100%;background:#e2e8e5}
 .route-map .leaflet-control-attribution{font-size:7px!important}
 .route-distance{height:31px;margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}.route-distance span{display:block;white-space:nowrap}.route-distance .route-distance-detail{font-size:9px;line-height:1.35}
-@media(max-width:600px){.trip-route-pair{gap:9px}.trip-route-pair .trip-section{margin:18px 0 20px}.trip-route-pair .trip-section-title{font-size:12px;margin-bottom:9px}.villablanca-image,.route-map{height:132px}}
+@media(max-width:600px){.trip-route-pair{gap:9px}.trip-route-pair .trip-section{margin:18px 0 20px}.trip-route-pair .trip-section-title{font-size:12px;margin-bottom:9px}.villablanca-image,.route-map{height:auto;aspect-ratio:1/1}}
 
 .music-section{border:0;padding:0;margin:14px 0 0}
 .trip-spotify{display:block;width:min(100%,700px);height:80px;margin:0 auto;border:0;border-radius:14px;overflow:hidden}
@@ -76,12 +76,12 @@
 .food-rating-slider-wrap{position:relative;height:14px;display:flex;align-items:center;margin:0 5px}
 .food-rating-slider-wrap:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(40,126,138,.72);transform:translateY(-50%)}
 .food-rating-ticks{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-.food-rating-ticks span{width:4px;height:4px;border-radius:50%;background:#287E8A;box-shadow:0 0 0 1px rgba(201,238,238,.9)}
+.food-rating-ticks span{width:4px;height:4px;border-radius:50%;background:#287E8A;box-shadow:none}
 .food-rating-slider{position:relative;z-index:1;appearance:none;-webkit-appearance:none;width:100%;height:14px;margin:0;background:transparent;outline:none;cursor:pointer}
 .food-rating-slider::-webkit-slider-runnable-track{height:1px;background:transparent}
 .food-rating-slider::-moz-range-track{height:1px;background:transparent}
-.food-rating-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9);margin-top:-4.5px}
-.food-rating-slider::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9)}
+.food-rating-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none;margin-top:-4.5px}
+.food-rating-slider::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
 .food-rating-slider:disabled{cursor:default}
 .food-rating-edit{width:64px;height:64px;padding:0;border:0;background:transparent;color:#477982;font:46px/1 Georgia,serif;opacity:.85;cursor:pointer}
 .food-rating-edit:hover{color:#24515A;opacity:1;transform:scale(1.08)}
@@ -124,8 +124,8 @@
 .trip-rating-envelope{position:relative;min-width:0;min-height:112px;border:1px solid rgba(40,126,138,.42);border-radius:9px;overflow:hidden;background:rgba(201,238,238,.48);box-shadow:0 2px 7px rgba(22,79,83,.08);transition:background .2s ease}
 .rating-envelope-cover{position:relative;display:flex;width:100%;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border:0;background:linear-gradient(145deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(180deg,rgba(233,255,255,.32),rgba(101,212,213,.10));color:#24515A;cursor:pointer}
 .rating-envelope-cover:before{content:'';position:absolute;top:0;left:0;right:0;height:54%;background:linear-gradient(180deg,rgba(233,255,255,.5),rgba(101,212,213,.08));clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid rgba(40,126,138,.25);transform-origin:top;transition:transform .28s ease}
-.rating-envelope-initial{position:relative;z-index:1;font:italic 22px/1 'Domine',Georgia,serif;color:#287E8A}
-.rating-envelope-seal{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:13px/1 Georgia,serif}
+.rating-envelope-initial{position:absolute;z-index:2;top:17%;left:0;right:0;text-align:center;font:italic 22px/1 'Domine',Georgia,serif;color:#287E8A}
+.rating-envelope-seal{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:13px/1 Georgia,serif}
 
 .trip-rating-envelope.is-open{grid-column:1/-1;width:100%;min-height:0;padding:12px 0!important;background:rgba(201,238,238,.48)!important;box-shadow:0 2px 7px rgba(22,79,83,.08)!important;border:1px solid rgba(40,126,138,.42)!important;border-radius:9px!important;overflow:visible}
 .trip-rating-envelope.is-open .rating-envelope-content{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:12px 24px 8px!important}
@@ -375,7 +375,7 @@ function renderMemory(person){
   });
   area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2){area.value=lines.slice(0,2).join('\n');}});
   content.appendChild(area);edit.hidden=true;
-  const hint=document.createElement('span');hint.className='trip-memory-hint';hint.textContent='Intro para guardar · Mayús + Intro para segunda línea';row.appendChild(hint);
+  
  }else{content.textContent=state.text;edit.hidden=false;}
 }
 async function saveMemory(person,value){
@@ -430,32 +430,10 @@ function initRouteMap(){
  routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
  const bounds=L.latLngBounds([currentTrip.origin,currentTrip.destination]);
  routeMap.fitBounds(bounds,{padding:[18,18]});
- const routeBase=maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(routeMap);
- const routeGL=routeBase.getMaplibreMap();
- routeGL.once('load',()=>{
-  try{
-   const layers=routeGL.getStyle().layers||[];
-   layers.forEach(layer=>{
-    const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
-    const isWater=id.includes('water')||source.includes('water');
-    const isBuilding=id.includes('building')||source.includes('building');
-    const isRoad=['road','transportation','highway','street'].some(k=>id.includes(k)||source.includes(k));
-    const isLand=!isWater&&!isBuilding;
-    if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
-    if((id.includes('admin')||id.includes('boundary')||id.includes('border')||source.includes('admin')||source.includes('boundary')||source.includes('border'))&&layer.type==='line'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
-    if(isWater&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#326F78');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
-    if((id.includes('waterway')||source.includes('waterway'))&&layer.type==='line'){routeGL.setPaintProperty(layer.id,'line-color','#326F78');routeGL.setPaintProperty(layer.id,'line-opacity',1);}
-    if(isLand&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#638F93');}
-    if(isLand&&layer.type==='fill-extrusion'){routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#638F93');}
-    if(isRoad&&(layer.type==='line'||layer.type==='fill')){routeGL.setPaintProperty(layer.id,layer.type==='line'?'line-color':'fill-color','#638F93');}
-    if(isBuilding&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#456F76');routeGL.setPaintProperty(layer.id,'fill-outline-color','#456F76');}
-    if(isBuilding&&layer.type==='fill-extrusion'){routeGL.setPaintProperty(layer.id,'fill-extrusion-color','#456F76');}
-    if(isBuilding&&layer.type==='line'){routeGL.setPaintProperty(layer.id,'line-color','#456F76');routeGL.setPaintProperty(layer.id,'line-opacity',1);}
-   });
-   const bg=layers.find(layer=>layer.type==='background');
-   if(bg)routeGL.setPaintProperty(bg.id,'background-color','#638F93');
-  }catch(e){console.warn('No se pudo aplicar la paleta del mapa del recorrido:',e);}
- });
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  subdomains:'abc',maxZoom:19,crossOrigin:true,
+  attribution:'© OpenStreetMap contributors'
+ }).addTo(routeMap);
  L.polyline([currentTrip.origin,currentTrip.destination],{color:'#39B9C4',weight:2.6,opacity:1,lineCap:'round'}).addTo(routeMap);
  L.circleMarker(currentTrip.origin,{radius:5,color:'#102D38',weight:1.5,fillColor:'#65D4D5',fillOpacity:1}).addTo(routeMap);
  L.circleMarker(currentTrip.destination,{radius:5,color:'#102D38',weight:1.5,fillColor:'#65D4D5',fillOpacity:1}).addTo(routeMap);
