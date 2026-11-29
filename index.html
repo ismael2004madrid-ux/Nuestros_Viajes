@@ -83,8 +83,8 @@
 .food-rating-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9);margin-top:-4.5px}
 .food-rating-slider::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:0 0 0 1px rgba(201,238,238,.9)}
 .food-rating-slider:disabled{cursor:default}
-.food-rating-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#477982;font:17px/1 Georgia,serif;opacity:.8;cursor:pointer}
-.food-rating-edit:hover{color:#24515A;opacity:1}
+.food-rating-edit{width:32px;height:32px;padding:0;border:0;background:transparent;color:#477982;font:23px/1 Georgia,serif;opacity:.85;cursor:pointer}
+.food-rating-edit:hover{color:#24515A;opacity:1;transform:scale(1.08)}
 .food-rating-status{grid-column:2/4;min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif;text-align:center}
 @media(max-width:600px){.food-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}.food-photo{height:76px}.food-name{font-size:10px}.food-rating-list{gap:7px}.food-rating-row{grid-template-columns:13px minmax(0,1fr);gap:3px}.food-rating-ticks{margin:0 4px;font-size:6px}.food-rating-save,.food-rating-edit{padding:3px 8px;font-size:8px}}
 @media(max-width:600px){.trip-rating-row{grid-template-columns:14px 103px minmax(0,1fr) 22px;gap:5px}.trip-rating-star{width:20px;font-size:20px}.trip-rating-reason{font-size:9px}.trip-rating-edit{width:22px}.trip-rating-heading{font-size:12px}}
@@ -271,7 +271,7 @@ async function saveFoodRating(person){
  status.textContent='Guardando…';
  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:FOOD_RATING_ID,person_id:person,stars:Number(state.value.toFixed(1)),reason:'',updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
  if(error){console.error('No se pudo guardar la valoración de la comida:',error);status.textContent='No se pudo guardar';return;}
- state.editing=false;state.saved=true;renderFoodRating(person);status.textContent='Guardado ♥';
+ state.editing=false;state.saved=true;renderFoodRating(person);status.textContent='';
 }
 document.querySelectorAll('.food-rating-row').forEach(row=>{
  const person=row.dataset.person,slider=row.querySelector('.food-rating-slider');
