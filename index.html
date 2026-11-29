@@ -280,8 +280,8 @@ document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
  const person=card.dataset.person,area=card.querySelector('.trip-rating-reason');
  card.querySelector('.rating-envelope-cover').addEventListener('click',()=>toggleRatingEnvelope(person));
  card.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',()=>{ratingState[person].stars=Number(button.dataset.stars);renderRating(person);}));
- area.addEventListener('input',()=>{const lines=area.value.split('\\n');if(lines.length>2)area.value=lines.slice(0,2).join('\\n');ratingState[person].reason=area.value;});
- area.addEventListener('keydown',async event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}if(event.key==='Enter'&&event.shiftKey&&area.value.split('\\n').length>=2)event.preventDefault();});
+ area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');ratingState[person].reason=area.value;});
+ area.addEventListener('keydown',async event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2)event.preventDefault();});
  card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
 async function loadTripRatings(){
@@ -325,7 +325,7 @@ loadFoodRatings();
 async function saveRating(person){
  const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],status=card.querySelector('.trip-rating-status');
  if(state.stars<1){status.textContent='Elige primero las estrellas';return;}
- if(state.reason.length>150||state.reason.split('\\n').length>2)return;
+ if(state.reason.length>150||state.reason.split('\n').length>2)return;
  status.textContent='Guardando…';
  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:state.stars,reason:state.reason.trim(),updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
  if(error){console.error('No se pudo guardar la valoración:',error);status.textContent='No se pudo guardar';return;}
