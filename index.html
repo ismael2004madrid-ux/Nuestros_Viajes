@@ -27,8 +27,8 @@
 .trip-route-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-route-pair .trip-section{min-width:0;margin:0;padding:0;border:0}
 .villablanca-place{margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}.villablanca-image{display:block;width:100%;height:174px;aspect-ratio:auto;object-fit:cover;margin:0 auto;border-radius:8px;background:#75CDD6}
-.route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(216,193,197,.16);border-radius:8px;background:#75CDD6}
-.route-map .leaflet-container{background:#75CDD6}
+.route-map{position:relative;width:100%;height:174px;overflow:hidden;border:1px solid rgba(15,28,38,.48);border-radius:8px;background:#17232D}
+.route-map .leaflet-container{background:#17232D}
 .route-map .leaflet-control-attribution{font-size:7px!important}
 .route-distance{margin:-5px 0 9px;text-align:center;color:#183C5C;font:italic 10px/1.35 Domine,Georgia,serif;font-weight:400}
 @media(max-width:600px){.trip-route-pair{gap:9px}.trip-route-pair .trip-section{margin:18px 0 20px}.trip-route-pair .trip-section-title{font-size:12px;margin-bottom:9px}.villablanca-image,.route-map{height:132px}}
@@ -134,7 +134,7 @@
    <div class="trip-rating-stars" role="group" aria-label="Valoración de B">
     <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas" aria-pressed="false">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas" aria-pressed="false">☆</button>
    </div>
-   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Solo explica por qué" aria-label="Motivo de la valoración de B"></textarea>
+   <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Explica por qué." aria-label="Motivo de la valoración de B"></textarea>
    <button class="trip-rating-edit" type="button" aria-label="Editar valoración" hidden>✎</button><span class="trip-rating-readonly" hidden></span>
    <span class="trip-rating-status" aria-live="polite"></span>
   </div>
@@ -271,17 +271,11 @@ function initRouteMap(){
  routeGL.once('load',()=>{
   const layers=routeGL.getStyle().layers||[];
   layers.forEach(layer=>{
-   const layerId=(layer.id||'').toLowerCase(),sourceName=(layer['source-layer']||'').toLowerCase();if((layerId.includes('admin')||layerId.includes('boundary')||layerId.includes('border')||layerId.includes('province')||layerId.includes('region')||sourceName.includes('admin')||sourceName.includes('boundary')||sourceName.includes('border')||sourceName.includes('province')||layerId.includes('disputed'))&&layer.type==='line'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
-   if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
    const id=(layer.id||'').toLowerCase(),source=(layer['source-layer']||'').toLowerCase();
-   if((id.includes('water')||source.includes('water'))&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#75CDD6');routeGL.setPaintProperty(layer.id,'fill-opacity',1);return;}
-   if(layer.type==='fill'&&!id.includes('building')&&!source.includes('building')){routeGL.setPaintProperty(layer.id,'fill-color','#DDFBFC');routeGL.setPaintProperty(layer.id,'fill-opacity',1);}
-   if(['road','transportation','highway','street'].some(k=>id.includes(k)||source.includes(k))&&layer.type==='line')routeGL.setPaintProperty(layer.id,'line-color','#75AAB0');
-   if((id.includes('building')||source.includes('building'))&&layer.type==='fill'){routeGL.setPaintProperty(layer.id,'fill-color','#75CDD6');routeGL.setPaintProperty(layer.id,'fill-outline-color','#75CDD6');}
-   if((id.includes('building')||source.includes('building'))&&layer.type==='line')routeGL.setPaintProperty(layer.id,'line-color','#75CDD6');
+   if(layer.type==='symbol'){routeGL.setLayoutProperty(layer.id,'visibility','none');return;}
+   if((id.includes('admin')||id.includes('boundary')||id.includes('border')||id.includes('province')||id.includes('region')||source.includes('admin')||source.includes('boundary')||source.includes('border')||source.includes('province')||id.includes('disputed'))&&layer.type==='line')routeGL.setLayoutProperty(layer.id,'visibility','none');
   });
-  const bg=layers.find(layer=>layer.type==='background');if(bg){routeGL.setPaintProperty(bg.id,'background-color','#A8E7EA');routeGL.setPaintProperty(bg.id,'background-opacity',0);}
- });
+ });;
  L.polyline([currentTrip.origin,currentTrip.destination],{color:'#287E8A',weight:2.2,opacity:.95,lineCap:'round'}).addTo(routeMap);
  L.circleMarker(currentTrip.origin,{radius:5,color:'#24515A',weight:1.5,fillColor:'#369EAA',fillOpacity:1}).addTo(routeMap);
  L.circleMarker(currentTrip.destination,{radius:5,color:'#24515A',weight:1.5,fillColor:'#287E8A',fillOpacity:1}).addTo(routeMap);
@@ -314,7 +308,7 @@ const isCity=!stop,title=isCity?'Albacete':stop.name,image=isCity?photo:stop.pho
 return '<button type="button" class="postcard-close" id="closePostcard" aria-label="'+(isCity?'Volver al mapa de España':'Cerrar información del lugar')+'">×</button><div class="postcard"><img src="'+image+'" alt="'+alt+'" loading="lazy"><div class="postcard-overlay"><div class="postcard-caption"><h3>'+title+'</h3><p>'+(isCity?'14 NOVIEMBRE 2026 · UN DÍA':'ALBACETE · NUESTRO VIAJE')+'</p>'+'</div>'+(isCity?'<div class="stamp"><small>POSTAL · ESPAÑA</small>ALBACETE<b>14</b><small>NOV · 2026</small></div>':'')+'</div></div>'
 }
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
-function showCityDetail(){detailMode=true;if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#287E8A',weight:1.35,opacity:.88,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard(null);openModal()}
+function showCityDetail(){detailMode=true;if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard(null);openModal()}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
 function returnToCountry(){detailMode=false;const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
 function iconMarkerClick(m,stop){selectedMarker=m;markers.forEach(x=>x.setIcon(icon(x===m?'selected':'')));const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[22,22],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
