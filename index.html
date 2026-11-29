@@ -127,7 +127,16 @@
 .rating-envelope-initial{position:relative;z-index:1;font:italic 22px/1 'Domine',Georgia,serif;color:#287E8A}
 .rating-envelope-seal{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:13px/1 Georgia,serif}
 .rating-envelope-caption{position:relative;z-index:1;font:italic 9px/1.3 'Domine',Georgia,serif;color:#3977A5}
-.trip-rating-envelope.is-open{padding:9px 9px 10px;background:rgba(233,255,255,.48)}
+.trip-rating-envelope.is-open{padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible}
+.trip-rating-envelope.is-open .rating-envelope-content{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:0!important}
+.trip-rating-envelope.is-open .trip-rating-close{display:none!important}
+.trip-rating-envelope.is-open .trip-rating-stars{order:1}
+.trip-rating-envelope.is-open .trip-rating-score{order:2;margin:0;text-align:center}
+.trip-rating-envelope.is-open .trip-rating-reason,.trip-rating-envelope.is-open .trip-rating-readonly{order:3;display:block;width:100%;min-height:64px;box-sizing:border-box;padding:9px 11px;border:1px solid rgba(40,126,138,.35);border-radius:7px;background:rgba(233,255,255,.35);color:#24515A;font:11px/1.5 'Domine',Georgia,serif;text-align:left;white-space:pre-wrap}
+.trip-rating-envelope.is-open .trip-rating-reason[hidden],.trip-rating-envelope.is-open .trip-rating-readonly[hidden]{display:none!important}
+.trip-rating-envelope.is-open .trip-rating-edit{order:4;align-self:center;justify-self:center;margin:0}
+.trip-rating-envelope.is-open .trip-rating-hint,.trip-rating-envelope.is-open .trip-rating-status{display:none!important}
+
 .trip-rating-envelope.is-open .rating-envelope-cover{min-height:0;height:28px;padding:0;background:transparent;overflow:visible}
 .trip-rating-envelope.is-open .rating-envelope-cover:before{height:22px;transform:rotateX(180deg)}
 .trip-rating-envelope.is-open .rating-envelope-initial,.trip-rating-envelope.is-open .rating-envelope-seal,.trip-rating-envelope.is-open .rating-envelope-caption{display:none}
@@ -420,7 +429,7 @@ function initRouteMap(){
  routeMap=L.map('routeMap',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false});
  const bounds=L.latLngBounds([currentTrip.origin,currentTrip.destination]);
  routeMap.fitBounds(bounds,{padding:[18,18]});
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/dark_nolabels/{z}/{x}/{y}{r}.png',{
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
   subdomains:'abcd',maxZoom:19,crossOrigin:true,
   attribution:'© OpenStreetMap © CARTO'
  }).addTo(routeMap);
