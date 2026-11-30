@@ -60,6 +60,20 @@
 .trip-memory-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
 .trip-memory-editor::placeholder{color:#3977A5}
 .trip-memory-hint{grid-column:2/4;margin-top:-3px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
+.trip-reflections{margin:0 0 16px;padding:0 0 14px}
+.trip-reflections-heading{margin:0 0 12px;text-align:center;color:#287E8A;font:13px/1.4 'Domine',Georgia,serif;font-style:italic}
+.trip-reflection-list{display:grid;gap:14px}
+.trip-reflection-question{margin:0;padding:0 0 10px;border-bottom:1px solid rgba(22,79,83,.13)}
+.trip-reflection-question:last-child{border-bottom:0;padding-bottom:0}
+.trip-reflection-title{margin:0 0 7px;color:#24515A;font:italic 11px/1.4 'Domine',Georgia,serif;text-align:left}
+.trip-reflection-row{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:28px;margin-top:5px}
+.trip-reflection-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}
+.trip-reflection-content{min-width:0;color:#183C5C;font:italic 10px/1.45 'Domine',Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.trip-reflection-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#477982;font:17px/1 Georgia,serif;opacity:.8}
+.trip-reflection-editor{display:block;width:100%;height:39px;min-height:39px;max-height:58px;resize:vertical;overflow-y:auto;padding:5px 8px;border:1px solid rgba(216,193,197,.25);border-radius:6px;background:#C9EEEE;color:#164F53;font:10px/1.35 'Domine',Georgia,serif;outline:none}
+.trip-reflection-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
+.trip-reflection-editor::placeholder{color:#3977A5}
+.trip-reflection-status{grid-column:2/4;color:#3977A5;font:9px/1.2 Arial,sans-serif;min-height:0}
 .trip-song-heading{margin:0 0 10px;text-align:center;color:#287E8A;font:italic 12px/1.4 'Domine',Georgia,serif;letter-spacing:.02em}
 .trip-ratings{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-rating-heading{margin:0 0 11px;text-align:center;color:#287E8A;font:13px/1.4 'Domine',Georgia,serif;font-style:italic}
@@ -182,6 +196,32 @@
  </div>
 </section>
 
+<section class="trip-reflections" aria-label="Preguntas y reflexiones de nuestro viaje">
+ <h3 class="trip-reflections-heading">Lo que nos deja este viaje</h3>
+ <div class="trip-reflection-list">
+  <article class="trip-reflection-question" data-question="cartagena-place"><h4 class="trip-reflection-title">¿Qué lugar te traerías a Cartagena?</h4>
+   <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button></div>
+   <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button></div>
+  </article>
+  <article class="trip-reflection-question" data-question="unexpected"><h4 class="trip-reflection-title">¿Qué ha sido lo más inesperado del viaje?</h4>
+   <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button></div>
+   <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button></div>
+  </article>
+  <article class="trip-reflection-question" data-question="happiest"><h4 class="trip-reflection-title">¿En qué momento te has sentido más feliz?</h4>
+   <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button></div>
+   <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button></div>
+  </article>
+  <article class="trip-reflection-question" data-question="inside-joke"><h4 class="trip-reflection-title">¿Qué tontería nuestra recuerdas del viaje?</h4>
+   <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button></div>
+   <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button></div>
+  </article>
+  <article class="trip-reflection-question" data-question="left-to-see"><h4 class="trip-reflection-title">¿Crees que nos quedaron cosas por ver?</h4>
+   <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button></div>
+   <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button></div>
+  </article>
+ </div>
+</section>
+
 <section class="trip-section gallery-section">
  <h3 class="trip-section-title">Álbum de nuestro viaje</h3>
  <div class="trip-gallery" id="tripGallery" hidden>
@@ -300,6 +340,10 @@ let tripPhotos=[],tripPhotoIndex=0,routeMap=null,routeBase=null;
 const TRIP_MEMORY_ID='albacete-2026-11-14';
 const TRIP_RATING_ID='albacete-2026-11-14';
 const ratingState={I:{stars:0,reason:'',editing:true},B:{stars:0,reason:'',editing:true}};
+const TRIP_REFLECTION_ID='albacete-2026-11-14';
+const reflectionQuestions=['cartagena-place','unexpected','happiest','inside-joke','left-to-see'];
+const reflectionState={};
+reflectionQuestions.forEach(question=>{reflectionState[question]={I:{text:'',editing:true},B:{text:'',editing:true}};});
 const ratingEnvelopeOpen={I:false,B:false};
 function renderRating(person){
  const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],content=card.querySelector('.rating-envelope-content'),cover=card.querySelector('.rating-envelope-cover'),area=card.querySelector('.trip-rating-reason'),readonly=card.querySelector('.trip-rating-readonly'),edit=card.querySelector('.trip-rating-edit');
@@ -307,7 +351,7 @@ function renderRating(person){
  card.hidden=ratingEnvelopeOpen[other];card.classList.toggle('is-open',isOpen);content.hidden=!isOpen;cover.setAttribute('aria-expanded',String(isOpen));
  card.querySelectorAll('.trip-rating-star').forEach(button=>{const n=Number(button.dataset.stars),fill=Math.max(0,Math.min(1,(Number(state.stars)||0)-(n-1)))*100;button.textContent='★';button.style.backgroundImage='linear-gradient(90deg,#287E8A '+fill+'%,#3977A5 '+fill+'%)';button.classList.toggle('selected',fill>=100);button.setAttribute('aria-pressed',String(fill>0));button.disabled=!state.editing;});
  card.querySelector('.trip-rating-score').textContent=(Number(state.stars)||0).toFixed(1).replace('.',',')+' | 5';
- area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;card.querySelector('.trip-rating-sign').hidden=!state.editing;card.querySelector('.trip-rating-hint').hidden=!state.editing;card.querySelector('.trip-rating-status').textContent='';
+ area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||(!state.stars&&!state.reason);card.querySelector('.trip-rating-sign').hidden=!state.editing;card.querySelector('.trip-rating-hint').hidden=!state.editing;card.querySelector('.trip-rating-status').textContent='';
 }
 function toggleRatingEnvelope(person){
  const next=!ratingEnvelopeOpen[person];
@@ -326,14 +370,14 @@ document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
  area.addEventListener('input',()=>{ratingState[person].reason=area.value;});
  
  area.addEventListener('keydown',event=>{if(event.key==='Enter')return;});
- card.querySelector('.trip-rating-sign').addEventListener('click',()=>saveRating(person));
+ card.querySelector('.trip-rating-sign').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();saveRating(person);});
  card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
 async function loadTripRatings(){
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars,reason').eq('trip_id',TRIP_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones:',error);return;}
  ratingState.I={stars:0,reason:'',editing:true};ratingState.B={stars:0,reason:'',editing:true};
- (data||[]).forEach(item=>{if((item.person_id==='I'||item.person_id==='B')&&Number(item.stars)>0)ratingState[item.person_id]={stars:item.stars,reason:item.reason||'',editing:false};});
+ (data||[]).forEach(item=>{if((item.person_id==='I'||item.person_id==='B')&&(Number(item.stars)>0||(item.reason||'').trim()))ratingState[item.person_id]={stars:Number(item.stars)||0,reason:item.reason||'',editing:false};});
  renderRating('I');renderRating('B');
 }
 const FOOD_RATING_ID='albacete-2026-11-14-miguelitos';
@@ -368,12 +412,15 @@ document.querySelectorAll('.food-rating-row').forEach(row=>{
 loadFoodRatings();
 
 async function saveRating(person){
- const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],status=card.querySelector('.trip-rating-status');
- if(state.stars<1){status.textContent='Elige primero las estrellas';return;}
- status.textContent='Guardando…';
- const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:state.stars,reason:state.reason.trim(),updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
- if(error){console.error('No se pudo guardar la valoración:',error);status.textContent='No se pudo guardar';return;}
- ratingState[person]={...state,reason:state.reason.trim(),editing:false};renderRating(person);
+ const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],status=card.querySelector('.trip-rating-status'),reason=state.reason.trim();
+ if(!reason&&!Number(state.stars)){status.textContent='Escribe tu carta o elige las estrellas';return;}
+ const button=card.querySelector('.trip-rating-sign');button.disabled=true;status.textContent='Guardando…';
+ try{
+  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:Number(state.stars)||0,reason,updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
+  if(error)throw error;
+  ratingState[person]={...state,reason,editing:false};renderRating(person);
+ }catch(error){console.error('No se pudo guardar la carta:',error);status.textContent='No se pudo guardar. Inténtalo de nuevo.';}
+ finally{button.disabled=false;}
 }
 
 const memoryState={I:{text:'',editing:true},B:{text:'',editing:true}};
@@ -408,6 +455,46 @@ async function loadTripMemories(){
  renderMemory('I');renderMemory('B');
 }
 loadTripMemories();
+
+function renderReflection(question,person){
+ const state=reflectionState[question][person],article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]'),content=row.querySelector('.trip-reflection-content'),edit=row.querySelector('.trip-reflection-edit');
+ content.innerHTML='';
+ if(state.editing){
+  const area=document.createElement('textarea');area.className='trip-reflection-editor';area.rows=2;area.maxLength=240;area.placeholder='Escribe tu respuesta…';area.value=state.text;area.setAttribute('aria-label','Respuesta de '+person+' a '+article.querySelector('.trip-reflection-title').textContent);
+  area.addEventListener('keydown',async event=>{
+   if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveReflection(question,person,area.value);}
+   if(event.key==='Enter'&&event.shiftKey&&area.value.split('\\n').length>=2)event.preventDefault();
+  });
+  area.addEventListener('input',()=>{const lines=area.value.split('\\n');if(lines.length>2)area.value=lines.slice(0,2).join('\\n');});
+  content.appendChild(area);edit.hidden=true;
+ }else{content.textContent=state.text;edit.hidden=false;}
+}
+async function saveReflection(question,person,value){
+ const answer=value.trim();if(!answer)return;
+ if(answer.length>240||answer.split('\\n').length>2)return;
+ const article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]');
+ const status=row.querySelector('.trip-reflection-status');
+ try{
+  const {error}=await calendarDb.from('trip_reflections').upsert({trip_id:TRIP_REFLECTION_ID,question_id:question,person_id:person,answer,updated_at:new Date().toISOString()},{onConflict:'trip_id,question_id,person_id'});
+  if(error)throw error;
+  reflectionState[question][person]={text:answer,editing:false};renderReflection(question,person);
+ }catch(error){console.error('No se pudo guardar la respuesta:',error);if(status)status.textContent='No se pudo guardar. Inténtalo de nuevo.';}
+}
+document.querySelectorAll('.trip-reflection-question').forEach(article=>{
+ const question=article.dataset.question;
+ article.querySelectorAll('.trip-reflection-row').forEach(row=>{
+  const person=row.dataset.person;
+  row.querySelector('.trip-reflection-edit').addEventListener('click',()=>{reflectionState[question][person].editing=true;renderReflection(question,person);const area=row.querySelector('.trip-reflection-editor');if(area){area.focus();area.setSelectionRange(area.value.length,area.value.length);}});
+  renderReflection(question,person);
+ });
+});
+async function loadTripReflections(){
+ const {data,error}=await calendarDb.from('trip_reflections').select('question_id,person_id,answer').eq('trip_id',TRIP_REFLECTION_ID);
+ if(error){console.error('No se pudieron cargar las respuestas:',error);return;}
+ (data||[]).forEach(item=>{if(reflectionState[item.question_id]&&(item.person_id==='I'||item.person_id==='B'))reflectionState[item.question_id][item.person_id]={text:item.answer||'',editing:!(item.answer||'').trim()};});
+ reflectionQuestions.forEach(question=>['I','B'].forEach(person=>renderReflection(question,person)));
+}
+loadTripReflections();
 
 function calendarPhotoUrl(path){return calendarDb.storage.from(CALENDAR_BUCKET).getPublicUrl(path).data.publicUrl;}
 async function loadTripGallery(){
