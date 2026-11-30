@@ -235,11 +235,10 @@
 .trip-notebook-navigation{position:relative;z-index:8;display:flex!important;visibility:visible;opacity:1;margin:14px 0 0;padding:0;min-height:30px}
 .trip-notebook-arrow{visibility:visible;opacity:1}
 .trip-notebook-arrow:disabled{opacity:.42}
-/* Espaciado del cuaderno alineado con los separadores del resto de módulos */
-.trip-reflections{margin:16px 0!important;padding:clamp(70px,8.5vh,94px) 0!important;transition:none!important}
-/* Centrado óptico del cuaderno entre los separadores: desplaza el conjunto sin mover el módulo siguiente */
-.trip-notebook-cover{margin-top:85px!important}
-.trip-notebook-navigation{margin-bottom:-85px!important}
+/* Centrado del conjunto portada + flechas dentro del espacio entre separadores */
+.trip-reflections{margin:16px 0!important;padding:0!important;transition:none!important}
+.trip-notebook-cover{position:relative;top:92px!important;margin-top:0!important}
+.trip-notebook-navigation{position:relative;top:92px!important;margin-bottom:0!important}
 
 </style></head>
 <body>
