@@ -277,6 +277,23 @@
 .map-firefly:nth-child(12){left:73%;top:91%;animation-delay:-1s;animation-duration:13s}
 @keyframes map-firefly-drift{0%,100%{opacity:0;transform:translate3d(0,0,0) scale(.65)}15%,35%{opacity:.8}50%{opacity:.35;transform:translate3d(22px,-30px,0) scale(1)}70%{opacity:.75;transform:translate3d(-12px,-48px,0) scale(.8)}85%{opacity:0}}
 
+
+/* Correcciones de jerarquía visual y lectura prioritaria en móvil */
+.ambient-fireflies{z-index:1!important}
+.top{z-index:2}
+.layout{z-index:3}
+.route-map .leaflet-div-icon.route-end-marker{width:max-content!important;min-width:0!important;height:34px!important;overflow:visible!important;background:transparent!important;border:0!important}
+.route-end-label{font:600 9px/1.2 'Domine',Georgia,serif!important;padding:5px 8px!important;max-width:calc(100vw - 42px)!important;white-space:nowrap!important}
+.route-end-marker-end .route-end-label{transform:translateX(-100%)}
+.notebook-cathedral{width:34px!important;height:34px!important;margin:1px auto!important}
+.postcard-cathedral{width:27px!important;height:25px!important;margin:0 auto!important}
+@media(max-width:600px){
+ .route-end-label{font-size:8.5px!important;padding:5px 7px!important}
+ .route-map .leaflet-div-icon.route-end-marker{height:30px!important}
+ .notebook-cathedral{width:30px!important;height:30px!important}
+ .postcard-cathedral{width:25px!important;height:23px!important}
+}
+
 </style></head>
 <body>
 <div class="ambient-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div>
@@ -298,7 +315,7 @@
  <span class="trip-notebook-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
  <button class="trip-notebook-cover" id="tripNotebookToggle" type="button" aria-expanded="false" aria-controls="tripNotebookPages">
   <span class="trip-notebook-cover-copy"><span class="trip-notebook-name">Lo que nos deja Albacete</span><span class="trip-notebook-open" id="tripNotebookOpenLabel">Abrir nuestro cuaderno ↓</span></span>
-  <span class="trip-notebook-stamp" aria-label="Matasellos con dibujo de la catedral de Albacete"><small>POSTAL · ESPAÑA</small><svg class="notebook-cathedral" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 56h54M9 53V27l8-7 8 7v26M39 27l8-7 8 7v26M17 20V10l4-6 4 6v10M43 20V10l4-6 4 6v10"/><path d="M25 53V23l7-9 7 9v30M28 14V8h8v6M32 3v5M28 33a4 4 0 0 1 8 0v8h-8zM13 33h8v8h-8zM43 33h8v8h-8zM29 53V45h6v8"/><path d="M2 59h60M17 26h8M39 26h8M31 19h2"/></g></svg><small>ALBACETE · NOV 2026</small></span>
+  <span class="trip-notebook-stamp" aria-label="Matasellos con dibujo de la catedral de Albacete"><small>POSTAL · ESPAÑA</small><svg class="notebook-cathedral" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 88h82M14 85V42l11-9 11 9v43M64 42l11-9 11 9v43"/><path d="M19 33V17l6-10 6 10v16M69 33V17l6-10 6 10v16"/><path d="M22 17h6M72 17h6M25 7V2M75 7V2"/><path d="M36 85V36l14-17 14 17v49"/><path d="M43 25V14h14v11M50 14V5M46 5h8"/><path d="M40 43h20M40 48h20"/><circle cx="50" cy="58" r="8"/><path d="M50 50v16M42 58h16"/><path d="M44 85V74a6 6 0 0 1 12 0v11"/><path d="M18 51h8v10h-8zM74 51h8v10h-8zM18 68h8v10h-8zM74 68h8v10h-8z"/><path d="M12 42h24M64 42h24M35 36h30"/></g></svg><small>ALBACETE · NOV 2026</small></span>
  </button>
  <div class="trip-notebook-pages" id="tripNotebookPages" hidden>
  <button class="trip-notebook-close" id="tripNotebookClose" type="button" aria-label="Cerrar cuaderno">×</button>
@@ -729,7 +746,7 @@ function initRouteMap(){
   const endpoint=stop.kind!=='intermediate';
   const marker=L.circleMarker(stop.coords,{radius:endpoint?5.5:2.8,color:'#164F53',weight:endpoint?1.5:1,fillColor:'#20C8CC',fillOpacity:1}).addTo(routeMap);
   if(endpoint){
-   const label=L.divIcon({className:'route-end-marker',html:'<span class="route-end-label">'+stop.name+'</span>',iconSize:[240,34],iconAnchor:stop.kind==='start'?[0,17]:[240,17]});
+   const label=L.divIcon({className:'route-end-marker'+(stop.kind==='end'?' route-end-marker-end':''),html:'<span class="route-end-label">'+stop.name+'</span>',iconSize:[1,34],iconAnchor:[0,17]});
    L.marker(stop.coords,{icon:label,interactive:false,zIndexOffset:500}).addTo(routeMap);
   }else{
    marker.bindPopup('<div>'+stop.name+'</div>',{className:'route-stop-popup',closeButton:false,autoPan:true,offset:[0,-5]});
@@ -766,7 +783,7 @@ L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).
 
 function postcardHTML(stop=null){
 const isCity=!stop,title=isCity?'Albacete':stop.name,image=isCity?photo:stop.photo,alt=isCity?'Templete de los Jardinillos de Albacete':stop.name;
-return '<button type="button" class="postcard-close" id="closePostcard" aria-label="'+(isCity?'Volver al mapa de España':'Cerrar información del lugar')+'">×</button><div class="postcard"><img src="'+image+'" alt="'+alt+'" loading="lazy"><div class="postcard-overlay"><div class="postcard-caption"><h3>'+title+'</h3><p>'+(isCity?'14 NOVIEMBRE 2026 · UN DÍA':'ALBACETE · NUESTRO VIAJE')+'</p>'+'</div>'+(isCity?'<div class="stamp"><small>POSTAL · ESPAÑA</small>'+`<svg class=\"postcard-cathedral\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 56h54M9 53V27l8-7 8 7v26M39 27l8-7 8 7v26M17 20V10l4-6 4 6v10M43 20V10l4-6 4 6v10\"/><path d=\"M25 53V23l7-9 7 9v30M28 14V8h8v6M32 3v5M28 33a4 4 0 0 1 8 0v8h-8zM13 33h8v8h-8zM43 33h8v8h-8zM29 53V45h6v8\"/><path d=\"M2 59h60M17 26h8M39 26h8M31 19h2\"/></g></svg>`+'<b>14</b><small>NOV · 2026</small></div>':'')+'</div></div>'
+return '<button type="button" class="postcard-close" id="closePostcard" aria-label="'+(isCity?'Volver al mapa de España':'Cerrar información del lugar')+'">×</button><div class="postcard"><img src="'+image+'" alt="'+alt+'" loading="lazy"><div class="postcard-overlay"><div class="postcard-caption"><h3>'+title+'</h3><p>'+(isCity?'14 NOVIEMBRE 2026 · UN DÍA':'ALBACETE · NUESTRO VIAJE')+'</p>'+'</div>'+(isCity?'<div class="stamp"><small>POSTAL · ESPAÑA</small>'+`<svg class=\"postcard-cathedral\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 88h82M14 85V42l11-9 11 9v43M64 42l11-9 11 9v43\"/><path d=\"M19 33V17l6-10 6 10v16M69 33V17l6-10 6 10v16\"/><path d=\"M22 17h6M72 17h6M25 7V2M75 7V2\"/><path d=\"M36 85V36l14-17 14 17v49\"/><path d=\"M43 25V14h14v11M50 14V5M46 5h8\"/><path d=\"M40 43h20M40 48h20\"/><circle cx=\"50\" cy=\"58\" r=\"8\"/><path d=\"M50 50v16M42 58h16\"/><path d=\"M44 85V74a6 6 0 0 1 12 0v11\"/><path d=\"M18 51h8v10h-8zM74 51h8v10h-8zM18 68h8v10h-8zM74 68h8v10h-8z\"/><path d=\"M12 42h24M64 42h24M35 36h30\"/></g></svg>`+'<b>14</b><small>NOV · 2026</small></div>':'')+'</div></div>'
 }
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 let switchingStopPopup=false,stopBounds=null;
