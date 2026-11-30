@@ -60,35 +60,34 @@
 .trip-memory-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
 .trip-memory-editor::placeholder{color:#3977A5}
 .trip-memory-hint{grid-column:2/4;margin-top:-3px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
-.trip-reflections{margin:4px 0 18px;padding:0 0 14px}
-.trip-notebook-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 86px;grid-template-rows:1fr;align-items:center;gap:12px;width:100%;min-height:136px;padding:25px 20px 14px 22px;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#D8F1EB 0%,#B9DFD9 48%,#A8D4D0 100%);box-shadow:0 5px 13px rgba(10,48,55,.16),inset 0 1px 0 rgba(255,255,255,.7);color:#24515A;text-align:left;cursor:pointer;overflow:visible}
-.trip-notebook-cover:before{content:'';position:absolute;inset:13px 6px 5px 6px;border:1px solid rgba(36,81,90,.18);border-radius:4px;pointer-events:none}
-.trip-notebook-rings{position:absolute;z-index:2;top:-7px;left:20px;right:20px;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-start;height:22px;margin:0;padding:0 3px;pointer-events:none}
-.trip-notebook-rings i{display:block;width:9px;height:21px;border:2px solid #87999A;border-bottom-color:#E4ECE8;border-radius:7px;background:linear-gradient(90deg,#F1F4EF,#87999A);box-shadow:1px 1px 2px #526C70}
+.trip-reflections{margin:4px 0 18px;padding:0 0 14px;perspective:1200px}
+.trip-notebook-cover{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:12px;width:100%;min-height:136px;padding:25px 20px 14px 22px;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#D8F1EB,#B9DFD9 48%,#A8D4D0);box-shadow:0 5px 13px rgba(10,48,55,.16),inset 0 1px 0 rgba(54,158,170,.28);color:#24515A;text-align:left;cursor:pointer;overflow:visible;transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1),box-shadow .82s}
+.trip-notebook-cover:before{content:'';position:absolute;inset:13px 6px 5px;border:1px solid rgba(36,81,90,.18);border-radius:4px;pointer-events:none}
+.trip-notebook-cover.is-open{transform:rotateX(-158deg);box-shadow:none;pointer-events:none}
+.trip-notebook-rings{position:absolute;z-index:2;top:-7px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;height:22px;margin:0;padding:0 3px;pointer-events:none}
+.trip-notebook-rings i{display:block;width:9px;height:21px;border:2px solid #397F83;border-bottom-color:#A8D4D0;border-radius:7px;background:linear-gradient(90deg,#B9DFD9,#397F83);box-shadow:1px 1px 2px rgba(22,79,83,.35)}
 .trip-notebook-cover-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0}
-.trip-notebook-kicker{font:8px/1.2 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#477982}
-.trip-notebook-name{font:italic 18px/1.2 'Domine',Georgia,serif;color:#183C5C}
-.trip-notebook-open{font:9px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#477982}
-.trip-notebook-stamp{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:82px;height:82px;border:2px solid rgba(166,76,61,.82);border-radius:50%;color:#A64C3D;text-align:center;transform:rotate(-8deg);font:7px/1.1 Arial,sans-serif;letter-spacing:.1em;background:rgba(248,226,204,.24);box-shadow:inset 0 0 0 2px rgba(166,76,61,.12)}
-.trip-notebook-stamp:before{content:'';position:absolute;inset:5px;border:1px dashed rgba(166,76,61,.75);border-radius:50%}
-.trip-notebook-stamp:after{content:'〰 〰 〰';position:absolute;right:-20px;top:31px;width:30px;font:12px/1 Georgia,serif;letter-spacing:-3px;transform:rotate(-4deg)}
-.trip-notebook-stamp b{font:21px/1 Georgia,serif;margin:3px 0}
-.trip-notebook-stamp small{font:6px/1.2 Arial,sans-serif;letter-spacing:.12em}
-.trip-notebook-pages{margin:12px 0 0;padding:15px 16px 16px 20px;border:1px solid rgba(40,126,138,.28);border-radius:5px;background:linear-gradient(90deg,rgba(40,126,138,.10) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#E7F5F0 0,#E7F5F0 25px,rgba(55,119,165,.16) 26px,#E7F5F0 27px);box-shadow:0 3px 10px rgba(10,48,55,.08)}
-.trip-notebook-pages[hidden]{display:none!important}
-.trip-notebook-pages .trip-reflection-list{display:grid;gap:14px}
-.trip-reflection-question{margin:0;padding:0 0 10px;border-bottom:1px solid rgba(22,79,83,.13)}
-.trip-reflection-question:last-child{border-bottom:0;padding-bottom:0}
-.trip-reflection-title{margin:0 0 7px;color:#24515A;font:italic 11px/1.4 'Domine',Georgia,serif;text-align:left}
-.trip-reflection-row{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:28px;margin-top:5px}
-.trip-reflection-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}
-.trip-reflection-content{min-width:0;color:#183C5C;font:italic 10px/1.45 'Domine',Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
-.trip-reflection-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#477982;font:17px/1 Georgia,serif;opacity:.8}
-.trip-reflection-editor{display:block;width:100%;height:39px;min-height:39px;max-height:58px;resize:vertical;overflow-y:auto;padding:5px 8px;border:1px solid rgba(216,193,197,.25);border-radius:6px;background:#C9EEEE;color:#164F53;font:10px/1.35 'Domine',Georgia,serif;outline:none}
-.trip-reflection-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
-.trip-reflection-editor::placeholder{color:#3977A5}
-.trip-reflection-status{grid-column:2/4;color:#3977A5;font:9px/1.2 Arial,sans-serif;min-height:0}
-@media(max-width:600px){.trip-notebook-cover{grid-template-columns:minmax(0,1fr) 68px;gap:7px;min-height:124px;padding:25px 11px 12px 13px}.trip-notebook-rings{left:16px;right:16px}.trip-notebook-rings i{width:8px;height:19px}.trip-notebook-name{font-size:15px}.trip-notebook-kicker{font-size:7px;letter-spacing:.14em}.trip-notebook-stamp{width:64px;height:64px}.trip-notebook-stamp b{font-size:17px}.trip-notebook-stamp:after{right:-13px;top:24px;font-size:9px}.trip-notebook-pages{padding:12px 10px 14px 14px}}
+.trip-notebook-kicker{font:8px/1.2 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#39777B}
+.trip-notebook-name{font:italic 18px/1.2 'Domine',Georgia,serif;color:#183C5C}.trip-notebook-open{font:9px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#39777B}
+.trip-notebook-stamp{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:82px;height:82px;border:2px solid rgba(40,126,138,.82);border-radius:50%;color:#287E8A;text-align:center;transform:rotate(-8deg);font:7px/1.1 Arial,sans-serif;letter-spacing:.1em;background:rgba(185,223,217,.24);box-shadow:inset 0 0 0 2px rgba(40,126,138,.12)}
+.trip-notebook-stamp:before{content:'';position:absolute;inset:5px;border:1px dashed rgba(40,126,138,.75);border-radius:50%}.trip-notebook-stamp:after{content:'〰 〰 〰';position:absolute;right:-20px;top:31px;width:30px;font:12px/1 Georgia,serif;letter-spacing:-3px;transform:rotate(-4deg)}
+.trip-notebook-stamp b{font:21px/1 Georgia,serif;margin:3px 0}.trip-notebook-stamp small{font:6px/1.2 Arial,sans-serif;letter-spacing:.12em}
+.trip-notebook-pages{position:relative;z-index:1;margin:0;padding:17px 18px 13px 22px;min-height:210px;border:1px solid rgba(40,126,138,.38);border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);box-shadow:0 4px 10px rgba(10,48,55,.10);transform-origin:top center;animation:notebookPageReveal .5s ease both}
+.trip-notebook-pages[hidden]{display:none!important}.trip-notebook-pages .trip-reflection-list{display:block;min-height:178px}
+@keyframes notebookPageReveal{from{opacity:0;transform:rotateX(-12deg) translateY(-5px)}to{opacity:1;transform:rotateX(0) translateY(0)}}
+.trip-reflection-question{display:none;min-height:178px;margin:0;padding:7px 4px 12px;border:0}.trip-reflection-question.is-current{display:block;animation:notebookPageTurn .36s ease both}
+@keyframes notebookPageTurn{from{opacity:.35;transform:rotateY(-7deg)}to{opacity:1;transform:rotateY(0)}}
+.trip-reflection-title{margin:0 0 24px;color:#24515A;font:italic 14px/1.5 'Domine',Georgia,serif;text-align:center}
+.trip-reflection-row{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;align-items:center;gap:9px;min-height:36px;margin-top:12px}
+.trip-reflection-person{color:#287E8A;font:12px/1 Arial,sans-serif;text-align:center}.trip-reflection-content{min-width:0;color:#183C5C;font:italic 11px/1.55 'Domine',Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.trip-reflection-edit{width:24px;height:24px;padding:0;border:0;background:transparent;color:#39777B;font:17px/1 Georgia,serif;opacity:.8}
+.trip-reflection-editor{display:block;width:100%;height:62px;min-height:62px;max-height:90px;resize:vertical;overflow-y:auto;padding:7px 9px;border:1px solid rgba(40,126,138,.28);border-radius:6px;background:#C9EEEE;color:#164F53;font:11px/1.45 'Domine',Georgia,serif;outline:none}
+.trip-reflection-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}.trip-reflection-editor::placeholder{color:#3977A5}.trip-reflection-status{grid-column:2/4;color:#3977A5;font:9px/1.2 Arial,sans-serif;min-height:0}
+.trip-notebook-close{position:absolute;right:9px;top:7px;width:25px;height:25px;padding:0;border:0;border-radius:50%;background:rgba(40,126,138,.10);color:#287E8A;font:20px/1 Georgia,serif}
+.trip-notebook-navigation{display:flex;justify-content:center;align-items:center;gap:38px;margin:9px 0 0}.trip-notebook-navigation[hidden]{display:none!important}
+.trip-notebook-arrow{display:grid;place-items:center;width:34px;height:30px;padding:0;border:0;background:transparent;color:#287E8A;font:27px/1 Georgia,serif;cursor:pointer;transition:opacity .2s,transform .2s}
+.trip-notebook-arrow:disabled{opacity:.22;cursor:default}.trip-notebook-arrow:not(:disabled):active{transform:scale(.88)}
+@media(max-width:600px){.trip-notebook-cover{grid-template-columns:minmax(0,1fr) 68px;gap:7px;min-height:124px;padding:25px 11px 12px 13px}.trip-notebook-rings{left:16px;right:16px}.trip-notebook-rings i{width:8px;height:19px}.trip-notebook-name{font-size:15px}.trip-notebook-kicker{font-size:7px;letter-spacing:.14em}.trip-notebook-stamp{width:64px;height:64px}.trip-notebook-stamp b{font-size:17px}.trip-notebook-stamp:after{right:-13px;top:24px;font-size:9px}.trip-notebook-pages{padding:16px 10px 12px 14px;min-height:205px}.trip-reflection-question,.trip-notebook-pages .trip-reflection-list{min-height:175px}.trip-reflection-title{font-size:13px;margin-bottom:20px}.trip-notebook-navigation{gap:30px}}
 .trip-song-heading{margin:0 0 10px;text-align:center;color:#287E8A;font:italic 12px/1.4 'Domine',Georgia,serif;letter-spacing:.02em}
 .trip-ratings{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-rating-heading{margin:0 0 11px;text-align:center;color:#287E8A;font:13px/1.4 'Domine',Georgia,serif;font-style:italic}
@@ -218,6 +217,7 @@
   <span class="trip-notebook-stamp" aria-label="Matasellos de Albacete, 14 de noviembre de 2026"><small>POSTAL · ESPAÑA</small><b>14</b><small>ALBACETE · NOV 2026</small></span>
  </button>
  <div class="trip-notebook-pages" id="tripNotebookPages" hidden>
+ <button class="trip-notebook-close" id="tripNotebookClose" type="button" aria-label="Cerrar cuaderno">×</button>
  <div class="trip-reflection-list">
   <article class="trip-reflection-question" data-question="cartagena-place"><h4 class="trip-reflection-title">¿Qué lugar te traerías a Cartagena?</h4>
    <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button><span class="trip-reflection-status" aria-live="polite"></span></div>
@@ -239,6 +239,10 @@
    <div class="trip-reflection-row" data-person="I"><span class="trip-reflection-person">I</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de I" hidden>✎</button><span class="trip-reflection-status" aria-live="polite"></span></div>
    <div class="trip-reflection-row" data-person="B"><span class="trip-reflection-person">B</span><div class="trip-reflection-content"></div><button class="trip-reflection-edit" type="button" aria-label="Editar respuesta de B" hidden>✎</button><span class="trip-reflection-status" aria-live="polite"></span></div>
   </article>
+ </div>
+ <div class="trip-notebook-navigation" id="tripNotebookNavigation" hidden>
+  <button class="trip-notebook-arrow" id="tripNotebookPrev" type="button" aria-label="Pregunta anterior" disabled>‹</button>
+  <button class="trip-notebook-arrow" id="tripNotebookNext" type="button" aria-label="Pregunta siguiente">›</button>
  </div>
  </div>
 </section>
@@ -488,12 +492,31 @@ loadTripMemories();
 
 const tripNotebookToggle=document.getElementById('tripNotebookToggle');
 const tripNotebookPages=document.getElementById('tripNotebookPages');
+const tripNotebookQuestions=[...document.querySelectorAll('.trip-reflection-question')];
+let tripNotebookPage=0;
+function showNotebookPage(next,animate=true){
+ tripNotebookPage=Math.max(0,Math.min(tripNotebookQuestions.length-1,next));
+ tripNotebookQuestions.forEach((page,index)=>{
+  page.classList.toggle('is-current',index===tripNotebookPage);
+  if(index===tripNotebookPage&&animate){page.style.animation='none';void page.offsetWidth;page.style.animation='';}
+ });
+ document.getElementById('tripNotebookPrev').disabled=tripNotebookPage===0;
+ document.getElementById('tripNotebookNext').disabled=tripNotebookPage===tripNotebookQuestions.length-1;
+}
+function closeTripNotebook(){
+ tripNotebookToggle.classList.remove('is-open');tripNotebookToggle.setAttribute('aria-expanded','false');
+ tripNotebookPages.hidden=true;document.getElementById('tripNotebookNavigation').hidden=true;
+ document.getElementById('tripNotebookOpenLabel').textContent='Abrir nuestro cuaderno ↓';
+}
 tripNotebookToggle.addEventListener('click',()=>{
- const isOpen=tripNotebookToggle.getAttribute('aria-expanded')==='true';
- tripNotebookToggle.setAttribute('aria-expanded',String(!isOpen));
- tripNotebookPages.hidden=isOpen;
- document.getElementById('tripNotebookOpenLabel').textContent=isOpen?'Abrir nuestro cuaderno ↓':'Cerrar nuestro cuaderno ↑';
+ if(tripNotebookToggle.getAttribute('aria-expanded')==='true')return;
+ tripNotebookToggle.classList.add('is-open');tripNotebookToggle.setAttribute('aria-expanded','true');
+ showNotebookPage(0,false);tripNotebookPages.hidden=false;document.getElementById('tripNotebookNavigation').hidden=false;
+ document.getElementById('tripNotebookOpenLabel').textContent='Nuestro cuaderno';
 });
+document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
+document.getElementById('tripNotebookPrev').addEventListener('click',()=>showNotebookPage(tripNotebookPage-1));
+document.getElementById('tripNotebookNext').addEventListener('click',()=>showNotebookPage(tripNotebookPage+1));
 function renderReflection(question,person){
  const state=reflectionState[question][person],article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]'),content=row.querySelector('.trip-reflection-content'),edit=row.querySelector('.trip-reflection-edit');
  content.innerHTML='';
