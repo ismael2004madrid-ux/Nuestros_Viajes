@@ -235,16 +235,18 @@
 .trip-notebook-navigation{position:relative;z-index:8;display:flex!important;visibility:visible;opacity:1;margin:14px 0 0;padding:0;min-height:30px}
 .trip-notebook-arrow{visibility:visible;opacity:1}
 .trip-notebook-arrow:disabled{opacity:.42}
-/* Centrado vertical del cuaderno: desplaza el contenido reservando espacio real y sin solapar el álbum */
-.trip-reflections{margin:16px 0 -39px!important;padding:73px 0 18px!important;transition:none!important}
+/* Cuaderno con separación simétrica respecto a los separadores del módulo */
+.trip-reflections{margin:16px 0!important;padding:32px 0!important;transition:none!important}
 .trip-notebook-cover{position:relative;top:auto!important;margin-top:0!important}
 .trip-notebook-navigation{position:relative;top:auto!important;margin-bottom:0!important}
+.trip-number{display:block;margin:0 0 12px;text-align:center;color:#287E8A;font:500 11px/1.5 'Domine',Georgia,serif;letter-spacing:.13em;text-transform:uppercase}
 
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
 <main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
+<div class="trip-number">VIAJE 001</div>
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
  <h3 class="trip-memory-heading">El mejor recuerdo de nuestro viaje</h3>
  <div class="trip-memory-list">
