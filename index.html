@@ -197,6 +197,25 @@
 .trip-rating-hint{color:#3977A5;font:8px/1.3 Arial,sans-serif;text-align:center}
 .trip-rating-status{min-height:10px;color:#3977A5;font:9px/1.2 Arial,sans-serif;text-align:center}
 @media(max-width:600px){.trip-ratings{margin-top:30px}.trip-rating-list{gap:9px}.trip-rating-envelope,.rating-envelope-cover{min-height:104px}.trip-ratings .trip-rating-heading{margin-bottom:13px}.trip-rating-envelope.is-open{padding:8px 7px}.trip-rating-star{width:21px;font-size:20px}.trip-rating-reason{font-size:9px}}
+
+/* Cuaderno: bisagra común en el borde superior y caras posteriores lisas */
+.trip-reflections{position:relative;isolation:isolate;perspective:1400px;--notebook-cover-height:136px}
+.trip-notebook-cover{z-index:5;transform-origin:top center;transform-style:preserve-3d;backface-visibility:visible}
+.trip-notebook-cover>*{backface-visibility:hidden}
+.trip-notebook-cover:before{backface-visibility:hidden}
+.trip-notebook-cover:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#B9DFD9,#A8D4D0);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
+.trip-notebook-cover.is-open{z-index:1;transform:rotateX(-180deg);pointer-events:none}
+.trip-notebook-pages{position:relative;z-index:2;margin-top:calc(-1 * var(--notebook-cover-height));padding:0 18px 13px 22px;min-height:280px;background:transparent;border:0;box-shadow:none;transform-style:preserve-3d;perspective:1400px}
+.trip-notebook-pages[hidden]{display:none!important}
+.trip-notebook-pages .trip-reflection-list{position:relative;display:block;min-height:260px;transform-style:preserve-3d}
+.trip-reflection-question{position:absolute;inset:0;display:block!important;min-height:260px;margin:0;padding:16px 4px 12px;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);box-shadow:0 3px 8px rgba(10,48,55,.09);transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1);overflow:visible}
+.trip-reflection-question:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
+.trip-reflection-question>*{position:relative;z-index:1;backface-visibility:hidden}
+.trip-reflection-question.is-upcoming{z-index:1;transform:rotateX(0);pointer-events:none}
+.trip-reflection-question.is-current{z-index:20;transform:rotateX(0);animation:none}
+.trip-reflection-question.is-turned{z-index:30;transform:rotateX(-180deg);pointer-events:none}
+@media(max-width:600px){.trip-reflections{--notebook-cover-height:124px}.trip-notebook-pages{padding:0 10px 12px 14px;min-height:280px}.trip-reflection-question,.trip-notebook-pages .trip-reflection-list{min-height:260px}}
+
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
@@ -497,8 +516,9 @@ let tripNotebookPage=0;
 function showNotebookPage(next,animate=true){
  tripNotebookPage=Math.max(0,Math.min(tripNotebookQuestions.length-1,next));
  tripNotebookQuestions.forEach((page,index)=>{
+  page.classList.toggle('is-turned',index<tripNotebookPage);
   page.classList.toggle('is-current',index===tripNotebookPage);
-  if(index===tripNotebookPage&&animate){page.style.animation='none';void page.offsetWidth;page.style.animation='';}
+  page.classList.toggle('is-upcoming',index>tripNotebookPage);
  });
  document.getElementById('tripNotebookPrev').disabled=tripNotebookPage===0;
  document.getElementById('tripNotebookNext').disabled=tripNotebookPage===tripNotebookQuestions.length-1;
