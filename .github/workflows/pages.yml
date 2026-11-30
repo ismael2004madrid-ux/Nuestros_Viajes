@@ -1,3 +1,4 @@
+# Deploy limpio: cada ejecución nueva genera su propio artefacto github-pages.
 name: Deploy Nuestros Viajes to GitHub Pages
 on:
   push:
