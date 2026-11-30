@@ -552,8 +552,8 @@ function showNotebookPage(next,animate=true){
 }
 function closeTripNotebook(){
  if(tripNotebookToggle.getAttribute('aria-expanded')!=='true')return;
- showNotebookPage(0,false);
  tripNotebookToggle.classList.remove('is-open');tripNotebookToggle.setAttribute('aria-expanded','false');
+ showNotebookPage(0,false);
  document.getElementById('tripNotebookOpenLabel').textContent='Abrir nuestro cuaderno ↓';
  window.setTimeout(()=>{
   if(tripNotebookToggle.getAttribute('aria-expanded')==='false'){
