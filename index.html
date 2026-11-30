@@ -413,15 +413,24 @@ document.querySelectorAll('.food-rating-row').forEach(row=>{
 loadFoodRatings();
 
 async function saveRating(person){
- const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]'),state=ratingState[person],status=card.querySelector('.trip-rating-status'),reason=state.reason.trim();
- if(!reason&&!Number(state.stars)){status.textContent='Escribe tu carta o elige las estrellas';return;}
- const button=card.querySelector('.trip-rating-sign');button.disabled=true;status.textContent='Guardando…';
+ const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]');
+ const state=ratingState[person],status=card.querySelector('.trip-rating-status');
+ const button=card.querySelector('.trip-rating-sign'),area=card.querySelector('.trip-rating-reason');
+ const reason=area.value.trim(),stars=Number(state.stars)||0;
+ if(!reason&&!stars){status.textContent='Escribe tu carta o elige las estrellas';return;}
+ if(button.disabled)return;
+ button.disabled=true;status.textContent='Guardando…';
  try{
-  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:TRIP_RATING_ID,person_id:person,stars:Number(state.stars)||0,reason,updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
+  const payload={trip_id:TRIP_RATING_ID,person_id:person,stars,reason,updated_at:new Date().toISOString()};
+  const {error}=await calendarDb.from('trip_ratings').upsert(payload,{onConflict:'trip_id,person_id'});
   if(error)throw error;
-  ratingState[person]={...state,reason,editing:false};renderRating(person);
- }catch(error){console.error('No se pudo guardar la carta:',error);status.textContent='No se pudo guardar. Inténtalo de nuevo.';}
- finally{button.disabled=false;}
+  ratingState[person]={...state,stars,reason,editing:false};
+  renderRating(person);
+  status.textContent='Carta firmada ♥';
+ }catch(error){
+  console.error('No se pudo guardar la carta:',error);
+  status.textContent='No se pudo guardar. '+(error.message||'Comprueba la conexión e inténtalo de nuevo.');
+ }finally{button.disabled=false;}
 }
 
 const memoryState={I:{text:'',editing:true},B:{text:'',editing:true}};
