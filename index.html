@@ -327,12 +327,12 @@ body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-inde
 .ambient-creatures img{position:absolute;display:block;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.88;will-change:transform}
 .ambient-fish{width:clamp(54px,7vw,88px)}
 .ambient-ghost{width:clamp(48px,6vw,76px)}
-.ambient-fish.swim-a{top:18%;left:0;animation:creature-swim-right 37s linear 1s infinite}
-.ambient-fish.swim-b{top:57%;right:0;transform:scaleX(-1);animation:creature-swim-left 43s linear 13s infinite}
-.ambient-fish.swim-c{top:82%;left:0;animation:creature-swim-right 49s linear 25s infinite}
-.ambient-ghost.float-a{top:36%;right:0;transform:scaleX(-1);animation:creature-swim-left 46s linear 7s infinite,ghost-drift 3.8s ease-in-out 7s infinite}
-.ambient-ghost.float-b{top:68%;left:0;animation:creature-swim-right 52s linear 19s infinite,ghost-drift 4.4s ease-in-out 19s infinite}
-.ambient-ghost.float-c{top:9%;right:0;transform:scaleX(-1);animation:creature-swim-left 55s linear 31s infinite,ghost-drift 4s ease-in-out 31s infinite}
+.ambient-fish.swim-a{top:18%;left:0;animation:creature-swim-right 37s linear -1s infinite}
+.ambient-fish.swim-b{top:57%;right:0;transform:scaleX(-1);animation:creature-swim-left 43s linear -13s infinite}
+.ambient-fish.swim-c{top:82%;left:0;animation:creature-swim-right 49s linear -25s infinite}
+.ambient-ghost.float-a{top:36%;right:0;transform:scaleX(-1);animation:creature-swim-left 46s linear -7s infinite,ghost-drift 3.8s ease-in-out -7s infinite}
+.ambient-ghost.float-b{top:68%;left:0;animation:creature-swim-right 52s linear -19s infinite,ghost-drift 4.4s ease-in-out -19s infinite}
+.ambient-ghost.float-c{top:9%;right:0;transform:scaleX(-1);animation:creature-swim-left 55s linear -31s infinite,ghost-drift 4s ease-in-out -31s infinite}
 @keyframes creature-swim-right{from{translate:-110% 0}to{translate:calc(100vw + 110%) 0}}
 @keyframes creature-swim-left{from{translate:110% 0}to{translate:calc(-100vw - 110%) 0}}
 @keyframes ghost-drift{0%,100%{margin-top:0}50%{margin-top:-13px}}
