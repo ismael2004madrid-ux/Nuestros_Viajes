@@ -239,6 +239,9 @@
 .trip-reflections{margin:16px 0!important;padding:16px 0 0!important;transition:none!important}
 .trip-notebook-cover{position:relative;top:auto!important;margin-top:0!important;transform:translateY(10px)}
 .trip-notebook-navigation{position:relative;top:auto!important;margin-bottom:0!important;transform:translateY(10px)}
+/* Las anillas quedan fijas sobre el cuaderno y siguen visibles al pasar las hojas */
+.trip-reflections>.trip-notebook-rings{position:absolute;z-index:10;top:9px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;height:22px;margin:0;padding:0 3px;pointer-events:none}
+@media(max-width:600px){.trip-reflections>.trip-notebook-rings{left:16px;right:16px}}
 .trip-number{display:block;margin:0;text-align:center;color:#287E8A;font:500 11px/1.5 'Domine',Georgia,serif;letter-spacing:.13em;text-transform:uppercase}
 .trip-memory-heading{margin:12px 0 10px!important;padding-top:12px;border-top:1px solid rgba(29,95,156,.22)}
 
@@ -259,8 +262,8 @@
 
 
 <section class="trip-reflections" aria-label="Cuaderno de viaje: lo que nos deja Albacete">
+ <span class="trip-notebook-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
  <button class="trip-notebook-cover" id="tripNotebookToggle" type="button" aria-expanded="false" aria-controls="tripNotebookPages">
-  <span class="trip-notebook-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <span class="trip-notebook-cover-copy"><span class="trip-notebook-name">Lo que nos deja Albacete</span><span class="trip-notebook-open" id="tripNotebookOpenLabel">Abrir nuestro cuaderno ↓</span></span>
   <span class="trip-notebook-stamp" aria-label="Matasellos de Albacete, 14 de noviembre de 2026"><small>POSTAL · ESPAÑA</small><b>14</b><small>ALBACETE · NOV 2026</small></span>
  </button>
