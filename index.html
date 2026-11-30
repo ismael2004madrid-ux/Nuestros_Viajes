@@ -254,6 +254,10 @@
 /* Ajustes visuales: pin con corazón, matasellos, recorrido y luciérnagas */
 .map-heart-pin{width:40px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,35,40,.35))}
 .map-heart-pin svg{display:block;width:40px;height:48px}
+.planned-city-marker{display:flex;align-items:center;gap:4px;width:max-content;transform:translateY(-50%);filter:drop-shadow(0 2px 3px rgba(0,35,40,.28))}
+.planned-city-pin{width:27px;height:33px;flex:0 0 27px}
+.planned-city-pin svg{display:block;width:27px;height:33px}
+.planned-city-marker .planned-city-label{display:block}
 .notebook-cathedral{display:block;width:38px;height:38px;margin:3px 0;color:#287E8A}
 .trip-notebook-stamp{gap:1px}
 .route-end-label{display:block}
@@ -755,8 +759,9 @@ let routeLayers=[],markers=[],selectedMarker=null,detailMode=false,provinceLayer
 function icon(kind){return L.divIcon({className:'',html:'<div class="pin '+kind+'"></div>',iconSize:kind==='selected'?[17,17]:[11,11],iconAnchor:kind==='selected'?[8,8]:[5,5]})}
 const cityIcon=L.divIcon({className:'',html:'<div class="map-heart-pin" aria-label="Albacete"><svg viewBox="0 0 40 48" role="img" aria-hidden="true"><path d="M20 2.5C10.7 2.5 3.2 9.9 3.2 19.1c0 12.1 16.8 26.4 16.8 26.4s16.8-14.3 16.8-26.4C36.8 9.9 29.3 2.5 20 2.5Z" fill="#287E8A" stroke="#E9FFFF" stroke-width="2"/><path d="M20 31.2 11.6 23c-5.3-5.3 2.4-12.5 8.4-6.5 6-6 13.7 1.2 8.4 6.5L20 31.2Z" fill="#FFFFFF"/></svg></div>',iconSize:[40,48],iconAnchor:[20,47]});
 const cityMarker=L.marker(cityCenter,{icon:cityIcon,zIndexOffset:600}).addTo(map).on('click',showCityDetail);
-const madridIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Madrid</div>',iconSize:[96,32],iconAnchor:[48,16]});
-const santiagoIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Santiago</div>',iconSize:[110,32],iconAnchor:[0,0]});
+const plannedMarker=(name)=>L.divIcon({className:'',html:'<div class="planned-city-marker"><span class="planned-city-pin" aria-hidden="true"><svg viewBox="0 0 27 33"><path d="M13.5 1.5C6.9 1.5 1.8 6.6 1.8 13.1c0 8.3 11.7 18.1 11.7 18.1s11.7-9.8 11.7-18.1C25.2 6.6 20.1 1.5 13.5 1.5Z" fill="#B87532" stroke="#FFF2D8" stroke-width="1.7"/><circle cx="13.5" cy="12.5" r="4.1" fill="#FFF2D8"/></svg></span><span class="planned-city-label">'+name+'</span></div>',iconSize:[150,38],iconAnchor:[13,19]});
+const madridIcon=plannedMarker('Madrid');
+const santiagoIcon=plannedMarker('Santiago');
 L.marker([40.4168,-3.7038],{icon:madridIcon,zIndexOffset:550,keyboard:false}).addTo(map);
 L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).addTo(map);
 
