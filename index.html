@@ -67,12 +67,11 @@
 .trip-notebook-rings{position:absolute;z-index:2;top:-7px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;height:22px;margin:0;padding:0 3px;pointer-events:none}
 .trip-notebook-rings i{display:block;width:9px;height:21px;border:2px solid #397F83;border-bottom-color:#A8D4D0;border-radius:7px;background:linear-gradient(90deg,#B9DFD9,#397F83);box-shadow:1px 1px 2px rgba(22,79,83,.35)}
 .trip-notebook-cover-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0}
-.trip-notebook-kicker{font:8px/1.2 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#39777B}
 .trip-notebook-name{font:italic 18px/1.2 'Domine',Georgia,serif;color:#183C5C}.trip-notebook-open{font:9px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#39777B}
 .trip-notebook-stamp{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:82px;height:82px;border:2px solid rgba(40,126,138,.82);border-radius:50%;color:#287E8A;text-align:center;transform:rotate(-8deg);font:7px/1.1 Arial,sans-serif;letter-spacing:.1em;background:rgba(185,223,217,.24);box-shadow:inset 0 0 0 2px rgba(40,126,138,.12)}
 .trip-notebook-stamp:before{content:'';position:absolute;inset:5px;border:1px dashed rgba(40,126,138,.75);border-radius:50%}.trip-notebook-stamp:after{content:'〰 〰 〰';position:absolute;right:-20px;top:31px;width:30px;font:12px/1 Georgia,serif;letter-spacing:-3px;transform:rotate(-4deg)}
 .trip-notebook-stamp b{font:21px/1 Georgia,serif;margin:3px 0}.trip-notebook-stamp small{font:6px/1.2 Arial,sans-serif;letter-spacing:.12em}
-.trip-notebook-pages{position:relative;z-index:1;margin:0;padding:17px 18px 13px 22px;min-height:210px;border:1px solid rgba(40,126,138,.38);border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(36,81,90,.075) 26px,#D8F1EB 27px);box-shadow:0 4px 10px rgba(10,48,55,.10);transform-origin:top center;animation:notebookPageReveal .5s ease both}
+.trip-notebook-pages{position:relative;z-index:1;margin:0;padding:17px 18px 13px 22px;min-height:210px;border:1px solid rgba(40,126,138,.38);border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(40,126,138,.045) 26px,#D8F1EB 27px);box-shadow:0 4px 10px rgba(10,48,55,.10);transform-origin:top center;animation:notebookPageReveal .5s ease both}
 .trip-notebook-pages[hidden]{display:none!important}.trip-notebook-pages .trip-reflection-list{display:block;min-height:178px}
 @keyframes notebookPageReveal{from{opacity:0;transform:rotateX(-12deg) translateY(-5px)}to{opacity:1;transform:rotateX(0) translateY(0)}}
 .trip-reflection-question{display:none;min-height:178px;margin:0;padding:7px 4px 12px;border:0}.trip-reflection-question.is-current{display:block;animation:notebookPageTurn .36s ease both}
@@ -87,7 +86,7 @@
 .trip-notebook-navigation{display:flex;justify-content:center;align-items:center;gap:38px;margin:9px 0 0}.trip-notebook-navigation[hidden]{display:none!important}
 .trip-notebook-arrow{display:grid;place-items:center;width:34px;height:30px;padding:0;border:0;background:transparent;color:#287E8A;font:27px/1 Georgia,serif;cursor:pointer;transition:opacity .2s,transform .2s}
 .trip-notebook-arrow:disabled{opacity:.22;cursor:default}.trip-notebook-arrow:not(:disabled):active{transform:scale(.88)}
-@media(max-width:600px){.trip-notebook-cover{grid-template-columns:minmax(0,1fr) 68px;gap:7px;min-height:124px;padding:25px 11px 12px 13px}.trip-notebook-rings{left:16px;right:16px}.trip-notebook-rings i{width:8px;height:19px}.trip-notebook-name{font-size:15px}.trip-notebook-kicker{font-size:7px;letter-spacing:.14em}.trip-notebook-stamp{width:64px;height:64px}.trip-notebook-stamp b{font-size:17px}.trip-notebook-stamp:after{right:-13px;top:24px;font-size:9px}.trip-notebook-pages{padding:16px 10px 12px 14px;min-height:205px}.trip-reflection-question,.trip-notebook-pages .trip-reflection-list{min-height:175px}.trip-reflection-title{font-size:13px;margin-bottom:20px}.trip-notebook-navigation{gap:30px}}
+@media(max-width:600px){.trip-notebook-cover{grid-template-columns:minmax(0,1fr) 68px;gap:7px;min-height:124px;padding:25px 11px 12px 13px}.trip-notebook-rings{left:16px;right:16px}.trip-notebook-rings i{width:8px;height:19px}.trip-notebook-name{font-size:15px}.trip-notebook-stamp{width:64px;height:64px}.trip-notebook-stamp b{font-size:17px}.trip-notebook-stamp:after{right:-13px;top:24px;font-size:9px}.trip-notebook-pages{padding:16px 10px 12px 14px;min-height:205px}.trip-reflection-question,.trip-notebook-pages .trip-reflection-list{min-height:175px}.trip-reflection-title{font-size:13px;margin-bottom:20px}.trip-notebook-navigation{gap:30px}}
 .trip-song-heading{margin:0 0 10px;text-align:center;color:#287E8A;font:italic 12px/1.4 'Domine',Georgia,serif;letter-spacing:.02em}
 .trip-ratings{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(216,193,197,.18)}
 .trip-rating-heading{margin:0 0 11px;text-align:center;color:#287E8A;font:13px/1.4 'Domine',Georgia,serif;font-style:italic}
@@ -237,13 +236,13 @@
 .trip-notebook-arrow{visibility:visible;opacity:1}
 .trip-notebook-arrow:disabled{opacity:.42}
 /* Espaciado del cuaderno alineado con los separadores del resto de módulos */
-.trip-reflections{margin:20px 0!important;padding:18px 0!important;transition:none!important}
+.trip-reflections{margin:16px 0!important;padding:24px 0 16px!important;transition:none!important}
 
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
 <main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
-<section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><header class="trip-details-head"><div class="eyebrow">Viaje 001</div></header><div class="modal-body">
+<section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
  <h3 class="trip-memory-heading">El mejor recuerdo de nuestro viaje</h3>
  <div class="trip-memory-list">
