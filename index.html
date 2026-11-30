@@ -324,7 +324,9 @@ body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-inde
 
 /* Criaturas marinas ambientales: siempre visibles dentro del ancho de la página */
 .ambient-creatures{position:absolute!important;inset:0;z-index:2!important;height:100%;overflow:visible;pointer-events:none}
-.ambient-creatures img{position:absolute;display:none;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.88;will-change:translate}\n.ambient-fish.swim-a,.ambient-ghost.float-a{display:block}\nbody.show-expanded-creatures .ambient-creatures img.is-extra{display:block}
+.ambient-creatures img{position:absolute;display:none;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.88;will-change:translate}
+.ambient-fish.swim-a,.ambient-ghost.float-a{display:block!important}
+body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!important}
 .ambient-fish{width:clamp(54px,7vw,88px)}
 .ambient-ghost{width:clamp(48px,6vw,76px)}
 /* Posiciones distribuidas: ningún sprite abandona los laterales */
