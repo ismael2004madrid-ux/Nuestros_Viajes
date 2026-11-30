@@ -238,8 +238,6 @@
 .trip-notebook-arrow:disabled{opacity:.42}
 /* Espaciado del cuaderno alineado con los separadores del resto de módulos */
 .trip-reflections{margin:16px 0 18px!important;padding:18px 0!important}
-.trip-reflections{transition:margin-top .82s cubic-bezier(.2,.72,.2,1)}
-.trip-reflections:has(.trip-notebook-cover.is-open){margin-top:calc(16px + var(--notebook-cover-height))!important}
 
 </style></head>
 <body>
@@ -255,14 +253,6 @@
 </section>
 
 
-
-<section class="trip-section gallery-section">
- <h3 class="trip-section-title">Álbum de nuestro viaje</h3>
- <div class="trip-gallery" id="tripGallery" hidden>
-  <img id="tripGalleryImage" alt="">
- </div>
- <div class="trip-photo-count" id="tripPhotoCount" hidden aria-live="polite"></div>
-</section>
 
 <section class="trip-reflections" aria-label="Cuaderno de viaje: lo que nos deja Albacete">
  <button class="trip-notebook-cover" id="tripNotebookToggle" type="button" aria-expanded="false" aria-controls="tripNotebookPages">
@@ -300,6 +290,15 @@
   <button class="trip-notebook-arrow" id="tripNotebookNext" type="button" aria-label="Pregunta siguiente">›</button>
  </div>
 </section>
+
+<section class="trip-section gallery-section">
+ <h3 class="trip-section-title">Álbum de nuestro viaje</h3>
+ <div class="trip-gallery" id="tripGallery" hidden>
+  <img id="tripGalleryImage" alt="">
+ </div>
+ <div class="trip-photo-count" id="tripPhotoCount" hidden aria-live="polite"></div>
+</section>
+
 <div class="trip-route-pair">
  <section class="trip-section villablanca-section">
   <h3 class="trip-section-title">Villablanca</h3>
