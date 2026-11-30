@@ -18,6 +18,12 @@
 .leaflet-popup-content-wrapper{border-radius:10px;background:#C9FAFB;color:#24515A;border:1px solid rgba(216,193,197,.28);box-shadow:0 8px 26px #0009}.leaflet-popup-tip{background:#C9FAFB}.leaflet-popup-content{margin:6px 7px;width:126px!important}.place-popup{width:126px}.place-popup img{display:block;width:100%;height:68px;object-fit:cover;border-radius:5px;margin-bottom:5px}.place-popup strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:11px/1.3 'Domine',Georgia,serif;color:#24515A}
 
 .trip-section{margin:14px 0 16px;padding:0 0 14px;border-bottom:1px solid rgba(29,95,156,.22)}
+/* Separadores uniformes entre todos los bloques del desplegable */
+.trip-details .modal-body>.trip-section,.trip-details .modal-body>.trip-route-pair{border-bottom:0!important;padding-bottom:0!important}
+.trip-details .modal-body>*+*{border-top:1px solid rgba(22,79,83,.24);padding-top:16px!important;margin-top:16px!important}
+.trip-details .modal-body>.trip-route-pair{padding-top:16px!important}
+.trip-details .modal-body>.trip-section{padding-top:16px!important}
+.trip-details .modal-body>.trip-memories{padding-top:0!important;border-top:0!important}
 .trip-section-title{margin:0 0 12px;text-align:center;color:#287E8A;font-size:12px;font-weight:400;font-style:italic;letter-spacing:.02em}
 .trip-gallery{display:flex;align-items:center;justify-content:center;min-height:40px;position:relative}
 .trip-gallery[hidden],.trip-photo-count[hidden],.villablanca-image[hidden]{display:none}
@@ -490,7 +496,7 @@ function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 function showCityDetail(){detailMode=true;if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));const bounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(bounds,{paddingTopLeft:[34,34],paddingBottomRight:[34,125],maxZoom:16,animate:true});showPostcard(null);openModal()}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
 function returnToCountry(){detailMode=false;const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
-function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker=m;markers.forEach(x=>{if(!map.hasLayer(x))x.addTo(map);x.setIcon(icon(x===m?'selected':''))});const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.unbindPopup();m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[22,22],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
+function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker=m;markers.forEach(x=>{if(!map.hasLayer(x))x.addTo(map);x.setIcon(icon(x===m?'selected':''))});const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.unbindPopup();m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:window.innerWidth<=600?[82,82]:[24,24],keepInView:true,maxWidth:140,minWidth:126}).openPopup()}
 map.on('popupclose',()=>{if(detailMode)markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)})});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
