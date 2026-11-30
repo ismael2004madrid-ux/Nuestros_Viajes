@@ -63,7 +63,7 @@
 .trip-reflections{margin:4px 0 18px;padding:0 0 14px;perspective:1200px}
 .trip-notebook-cover{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:12px;width:100%;min-height:136px;padding:25px 20px 14px 22px;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#D8F1EB,#B9DFD9 48%,#A8D4D0);box-shadow:0 5px 13px rgba(10,48,55,.16),inset 0 1px 0 rgba(54,158,170,.28);color:#24515A;text-align:left;cursor:pointer;overflow:visible;transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1),box-shadow .82s}
 .trip-notebook-cover:before{content:'';position:absolute;inset:13px 6px 5px;border:1px solid rgba(36,81,90,.18);border-radius:4px;pointer-events:none}
-.trip-notebook-cover.is-open{transform:rotateX(-158deg);box-shadow:none;pointer-events:none}
+.trip-notebook-cover.is-open{transform:rotateX(158deg);box-shadow:none;pointer-events:none}
 .trip-notebook-rings{position:absolute;z-index:2;top:-7px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;height:22px;margin:0;padding:0 3px;pointer-events:none}
 .trip-notebook-rings i{display:block;width:9px;height:21px;border:2px solid #397F83;border-bottom-color:#A8D4D0;border-radius:7px;background:linear-gradient(90deg,#B9DFD9,#397F83);box-shadow:1px 1px 2px rgba(22,79,83,.35)}
 .trip-notebook-cover-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -204,7 +204,7 @@
 .trip-notebook-cover>*{backface-visibility:hidden}
 .trip-notebook-cover:before{backface-visibility:hidden}
 .trip-notebook-cover:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#B9DFD9,#A8D4D0);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
-.trip-notebook-cover.is-open{z-index:1;transform:rotateX(-180deg);pointer-events:auto;cursor:pointer}
+.trip-notebook-cover.is-open{z-index:1;transform:rotateX(180deg);pointer-events:auto;cursor:pointer}
 .trip-notebook-pages{position:relative;z-index:2;margin-top:calc(-1 * var(--notebook-cover-height));padding:0 18px 0 22px;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);background:transparent;border:0;box-shadow:none;transform-style:preserve-3d;perspective:1400px}
 .trip-notebook-pages[hidden]{display:none!important}
 .trip-notebook-pages .trip-reflection-list{position:relative;display:block;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);transform-style:preserve-3d}
@@ -213,7 +213,7 @@
 .trip-reflection-question>*{position:relative;z-index:1;backface-visibility:hidden}
 .trip-reflection-question.is-upcoming{z-index:1;transform:rotateX(0);pointer-events:none}
 .trip-reflection-question.is-current{z-index:20;transform:rotateX(0);animation:none}
-.trip-reflection-question.is-turned{z-index:30;transform:rotateX(-180deg);pointer-events:auto;cursor:pointer}
+.trip-reflection-question.is-turned{z-index:30;transform:rotateX(180deg);pointer-events:auto;cursor:pointer}
 @media(max-width:600px){.trip-reflections{--notebook-cover-height:180px}.trip-notebook-pages{padding:0 10px 0 14px}}
 /* Espacio suficiente para las dos respuestas de cada pregunta */
 .trip-reflections{--notebook-cover-height:190px}
