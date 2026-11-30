@@ -146,7 +146,7 @@
 .trip-rating-envelope.is-open .trip-rating-reason[hidden],.trip-rating-envelope.is-open .trip-rating-readonly[hidden]{display:none!important}
 .trip-rating-envelope.is-open .trip-rating-edit{order:4;align-self:center;justify-self:center;margin:0}.trip-rating-envelope.is-open .trip-rating-close{position:absolute}
 .trip-rating-envelope.is-open .trip-rating-hint,.trip-rating-envelope.is-open .trip-rating-status{display:none!important}
-.trip-rating-sign{order:5;align-self:center;padding:7px 18px;border:1px solid rgba(40,126,138,.42);border-radius:7px;background:rgba(101,212,213,.2);color:#24515A;font:11px 'Domine',Georgia,serif;cursor:pointer}.trip-rating-sign[hidden]{display:none!important}
+
 
 .trip-rating-envelope.is-open .rating-envelope-cover{min-height:0;height:28px;padding:0;background:transparent;overflow:visible}
 .trip-rating-envelope.is-open .rating-envelope-cover:before{height:22px;transform:rotateX(180deg)}
@@ -254,7 +254,7 @@
      <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
     </div>
     <output class="trip-rating-score">0,0 | 5</output>
-    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe tu carta…" aria-label="Carta de Ismaelow"></textarea><button class="trip-rating-sign" type="button">Firmar carta</button>
+    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe tu carta…" aria-label="Carta de Ismaelow"></textarea>
     <span class="trip-rating-readonly" hidden></span>
     <button class="trip-rating-edit" type="button" aria-label="Editar opinión de I" hidden>✎</button>
     <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
@@ -270,7 +270,7 @@
      <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
     </div>
     <output class="trip-rating-score">0,0 | 5</output>
-    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe tu carta…" aria-label="Carta de Blancamia"></textarea><button class="trip-rating-sign" type="button">Firmar carta</button>
+    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe tu carta…" aria-label="Carta de Blancamia"></textarea>
     <span class="trip-rating-readonly" hidden></span>
     <button class="trip-rating-edit" type="button" aria-label="Editar opinión de B" hidden>✎</button>
     <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
@@ -306,7 +306,7 @@ function renderRating(person){
  card.hidden=ratingEnvelopeOpen[other];card.classList.toggle('is-open',isOpen);content.hidden=!isOpen;cover.setAttribute('aria-expanded',String(isOpen));
  card.querySelectorAll('.trip-rating-star').forEach(button=>{const n=Number(button.dataset.stars),fill=Math.max(0,Math.min(1,(Number(state.stars)||0)-(n-1)))*100;button.textContent='★';button.style.backgroundImage='linear-gradient(90deg,#287E8A '+fill+'%,#3977A5 '+fill+'%)';button.classList.toggle('selected',fill>=100);button.setAttribute('aria-pressed',String(fill>0));button.disabled=!state.editing;});
  card.querySelector('.trip-rating-score').textContent=(Number(state.stars)||0).toFixed(1).replace('.',',')+' | 5';
- area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;card.querySelector('.trip-rating-sign').hidden=!state.editing;card.querySelector('.trip-rating-hint').hidden=!state.editing;card.querySelector('.trip-rating-status').textContent='';
+ area.value=state.reason;area.hidden=!state.editing;readonly.textContent=state.reason;readonly.hidden=state.editing||!state.reason;edit.hidden=state.editing||!state.stars;card.querySelector('.trip-rating-hint').hidden=!state.editing;card.querySelector('.trip-rating-status').textContent='';
 }
 function toggleRatingEnvelope(person){
  const next=!ratingEnvelopeOpen[person];
@@ -323,7 +323,7 @@ document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
  card.querySelector('.rating-envelope-cover').addEventListener('click',()=>toggleRatingEnvelope(person));
  card.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',event=>{const rect=button.getBoundingClientRect(),fraction=(event.clientX-rect.left)/rect.width,star=Number(button.dataset.stars);ratingState[person].stars=Math.max(0.5,Math.min(5,star-(fraction<0.5?0.5:0)));renderRating(person);}));
  area.addEventListener('input',()=>{ratingState[person].reason=area.value;});
- card.querySelector('.trip-rating-sign').addEventListener('click',()=>saveRating(person));
+ 
  area.addEventListener('keydown',event=>{if(event.key==='Enter')return;});
  card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
@@ -502,7 +502,7 @@ function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker
 map.on('popupclose',()=>{if(detailMode){markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)});if(!switchingStopPopup&&stopBounds){selectedMarker=null;map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16,animate:true})}}});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
-function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const mapTop=mapWrap.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:Math.max(0,mapTop-82),behavior:'smooth'})},180)}
+function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const hero=document.querySelector('.hero-gif'),heroRect=hero.getBoundingClientRect(),headerRect=document.querySelector('.top').getBoundingClientRect(),gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'})},180)}
 function closeModal(){const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth',block:'center'})}
 
 
