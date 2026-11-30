@@ -571,10 +571,13 @@ tripNotebookToggle.addEventListener('click',()=>{
 tripNotebookQuestions.forEach(page=>page.addEventListener('click',()=>{if(page.classList.contains('is-turned')&&tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();}));
 document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
 let notebookNavigationLocked=false;
+let lastNotebookNavigationAt=0;
 function navigateNotebook(delta){
- if(notebookNavigationLocked)return;
+ const now=Date.now();
+ if(notebookNavigationLocked||now-lastNotebookNavigationAt<750)return;
+ lastNotebookNavigationAt=now;
  notebookNavigationLocked=true;
- window.setTimeout(()=>{notebookNavigationLocked=false;},500);
+ window.setTimeout(()=>{notebookNavigationLocked=false;},750);
  const wasClosed=tripNotebookToggle.getAttribute('aria-expanded')!=='true';
  if(wasClosed){
   tripNotebookToggle.classList.add('is-open');
@@ -589,8 +592,8 @@ function navigateNotebook(delta){
  const targetPage=tripNotebookPage+delta;
  showNotebookPage(targetPage);
 }
-document.getElementById('tripNotebookPrev').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();navigateNotebook(-1);});
-document.getElementById('tripNotebookNext').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();navigateNotebook(1);});
+document.getElementById('tripNotebookPrev').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigateNotebook(-1);});
+document.getElementById('tripNotebookNext').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigateNotebook(1);});
 function renderReflection(question,person){
  const state=reflectionState[question][person],article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]'),content=row.querySelector('.trip-reflection-content'),edit=row.querySelector('.trip-reflection-edit');
  content.innerHTML='';
