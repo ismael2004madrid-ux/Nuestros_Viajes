@@ -312,13 +312,13 @@ body > :not(.ambient-fireflies){position:relative;z-index:2}
 
 /* Origen abajo y destino arriba, manteniendo las etiquetas dentro del mapa */
 .route-end-marker-start .route-end-label{transform:translateY(13px)!important}
-.route-end-marker-end .route-end-label{transform:translate(-100%,-13px)!important}
+.route-end-marker-end .route-end-label{transform:translate(-100%,-9px)!important}
 @media(max-width:600px){
  .notebook-cathedral{width:32px;height:32px}
  .postcard-cathedral{width:26px;height:23px}
  .stamp .postcard-cathedral{width:24px;height:21px}
  .route-end-marker-start .route-end-label{transform:translateY(12px)!important}
- .route-end-marker-end .route-end-label{transform:translate(-100%,-12px)!important}
+ .route-end-marker-end .route-end-label{transform:translate(-100%,-8px)!important}
 }
 
 </style></head>
@@ -860,7 +860,7 @@ return '<button type="button" class="postcard-close" id="closePostcard" aria-lab
 <!-- impostas, sillares y escalinata -->
 <path d=\"M8 70H29M71 70H92M10 76H31M69 76H90M5 84H95M2 89H98M8 94H92\"/>
 <path d=\"M15 72h5M23 72h4M73 72h5M82 72h4M18 79h6M76 79h6\"/>
-</g></svg>`+'<b>14</b><small>NOV · 2026</small></div>':'')+'</div></div>'
+</g></svg>`+'<small>NOV · 2026</small></div>':'')+'</div></div>'
 }
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 let switchingStopPopup=false,stopBounds=null;
