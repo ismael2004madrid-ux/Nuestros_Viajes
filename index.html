@@ -250,10 +250,35 @@
 .trip-details .modal-body>.trip-reflections{border-top:0!important;position:relative}
 .trip-details .modal-body>.trip-reflections:before{content:'';position:absolute;top:-8px;left:0;right:0;border-top:1px solid rgba(22,79,83,.28);pointer-events:none}
 .trip-memories{padding-bottom:14px!important;margin-bottom:16px!important}
+
+/* Ajustes visuales: pin con corazón, matasellos, recorrido y luciérnagas */
+.map-heart-pin{width:40px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,35,40,.35))}
+.map-heart-pin svg{display:block;width:40px;height:48px}
+.notebook-cathedral{display:block;width:38px;height:38px;margin:3px 0;color:#287E8A}
+.trip-notebook-stamp{gap:1px}
+.route-end-label{display:block}
+.back-btn{border-width:2px}
+.trip-song-heading{font-size:12px!important}
+.map-fireflies{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:18px;pointer-events:none}
+.map-firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 6px 2px rgba(255,255,255,.72),0 0 16px 4px rgba(255,255,255,.3);animation:map-firefly-drift 12s ease-in-out infinite}
+.map-firefly:nth-child(1){left:8%;top:22%;animation-delay:-2s;animation-duration:14s}
+.map-firefly:nth-child(2){left:19%;top:68%;animation-delay:-8s;animation-duration:17s}
+.map-firefly:nth-child(3){left:31%;top:38%;animation-delay:-5s;animation-duration:13s}
+.map-firefly:nth-child(4){left:43%;top:82%;animation-delay:-11s;animation-duration:16s}
+.map-firefly:nth-child(5){left:56%;top:19%;animation-delay:-7s;animation-duration:15s}
+.map-firefly:nth-child(6){left:67%;top:58%;animation-delay:-3s;animation-duration:18s}
+.map-firefly:nth-child(7){left:78%;top:32%;animation-delay:-10s;animation-duration:14s}
+.map-firefly:nth-child(8){left:91%;top:73%;animation-delay:-6s;animation-duration:16s}
+.map-firefly:nth-child(9){left:13%;top:89%;animation-delay:-12s;animation-duration:19s}
+.map-firefly:nth-child(10){left:84%;top:11%;animation-delay:-4s;animation-duration:15s}
+.map-firefly:nth-child(11){left:49%;top:48%;animation-delay:-9s;animation-duration:17s}
+.map-firefly:nth-child(12){left:73%;top:91%;animation-delay:-1s;animation-duration:13s}
+@keyframes map-firefly-drift{0%,100%{opacity:0;transform:translate3d(0,0,0) scale(.65)}15%,35%{opacity:.8}50%{opacity:.35;transform:translate3d(22px,-30px,0) scale(1)}70%{opacity:.75;transform:translate3d(-12px,-48px,0) scale(.8)}85%{opacity:0}}
+
 </style></head>
 <body>
 <header class="top"><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
-<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
+<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="map-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
  <div class="trip-number">VIAJE 001</div>
@@ -270,7 +295,7 @@
  <span class="trip-notebook-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
  <button class="trip-notebook-cover" id="tripNotebookToggle" type="button" aria-expanded="false" aria-controls="tripNotebookPages">
   <span class="trip-notebook-cover-copy"><span class="trip-notebook-name">Lo que nos deja Albacete</span><span class="trip-notebook-open" id="tripNotebookOpenLabel">Abrir nuestro cuaderno ↓</span></span>
-  <span class="trip-notebook-stamp" aria-label="Matasellos de Albacete, 14 de noviembre de 2026"><small>POSTAL · ESPAÑA</small><b>14</b><small>ALBACETE · NOV 2026</small></span>
+  <span class="trip-notebook-stamp" aria-label="Matasellos con dibujo de la catedral de Albacete"><small>POSTAL · ESPAÑA</small><svg class="notebook-cathedral" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54V28l8-6 8 6v26M40 54V28l8-6 8 6v26M16 22V12l4-5 4 5v10M48 22V12l4-5 4 5v10"/><path d="M24 54V23l8-8 8 8v31M29 15V8h6v7M32 4v4M28 34a4 4 0 0 1 8 0v7h-8zM13 34h6v8h-6zM45 34h6v8h-6zM5 54h54M2 59h60"/><path d="M32 21v-5M29.5 18.5h5"/></g></svg><small>ALBACETE · NOV 2026</small></span>
  </button>
  <div class="trip-notebook-pages" id="tripNotebookPages" hidden>
  <button class="trip-notebook-close" id="tripNotebookClose" type="button" aria-label="Cerrar cuaderno">×</button>
@@ -701,7 +726,7 @@ function initRouteMap(){
   const endpoint=stop.kind!=='intermediate';
   const marker=L.circleMarker(stop.coords,{radius:endpoint?5.5:2.8,color:'#164F53',weight:endpoint?1.5:1,fillColor:'#20C8CC',fillOpacity:1}).addTo(routeMap);
   if(endpoint){
-   const label=L.divIcon({className:'',html:'<span class="route-end-label">'+stop.name+'</span>',iconSize:[90,22],iconAnchor:stop.kind==='start'?[45,-8]:[45,30]});
+   const mapWidth=routeMap.getSize().x,point=routeMap.latLngToContainerPoint(stop.coords),rightOffset=Math.max(0,mapWidth-point.x-96);const label=L.divIcon({className:'',html:'<span class="route-end-label">'+stop.name+'</span>',iconSize:[90,22],iconAnchor:stop.kind==='start'?[-rightOffset,-8]:[45,30]});
    L.marker(stop.coords,{icon:label,interactive:false,zIndexOffset:500}).addTo(routeMap);
   }else{
    marker.bindPopup('<div>'+stop.name+'</div>',{className:'route-stop-popup',closeButton:false,autoPan:true,offset:[0,-5]});
@@ -728,7 +753,7 @@ const home=[37.6257,-0.9966], cityCenter=[stops.reduce((a,s)=>a+s.coords[0],0)/s
 const photo='https://commons.wikimedia.org/wiki/Special:FilePath/Templete_de_los_jardinillos_Albacete.JPG';
 let routeLayers=[],markers=[],selectedMarker=null,detailMode=false,provinceLayer=null;
 function icon(kind){return L.divIcon({className:'',html:'<div class="pin '+kind+'"></div>',iconSize:kind==='selected'?[17,17]:[11,11],iconAnchor:kind==='selected'?[8,8]:[5,5]})}
-const cityIcon=L.divIcon({className:'',html:'<div class="city-label">Albacete</div>',iconSize:[100,32],iconAnchor:[100,16]});
+const cityIcon=L.divIcon({className:'',html:'<div class="map-heart-pin" aria-label="Albacete"><svg viewBox="0 0 40 48" role="img" aria-hidden="true"><path d="M20 2.5C10.7 2.5 3.2 9.9 3.2 19.1c0 12.1 16.8 26.4 16.8 26.4s16.8-14.3 16.8-26.4C36.8 9.9 29.3 2.5 20 2.5Z" fill="#287E8A" stroke="#E9FFFF" stroke-width="2"/><path d="M20 31.2 11.6 23c-5.3-5.3 2.4-12.5 8.4-6.5 6-6 13.7 1.2 8.4 6.5L20 31.2Z" fill="#FFFFFF"/></svg></div>',iconSize:[40,48],iconAnchor:[20,47]});
 const cityMarker=L.marker(cityCenter,{icon:cityIcon,zIndexOffset:600}).addTo(map).on('click',showCityDetail);
 const madridIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Madrid</div>',iconSize:[96,32],iconAnchor:[48,16]});
 const santiagoIcon=L.divIcon({className:'',html:'<div class="planned-city-label">Santiago</div>',iconSize:[110,32],iconAnchor:[0,0]});
