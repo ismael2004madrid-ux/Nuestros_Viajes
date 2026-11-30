@@ -60,7 +60,7 @@
 .trip-memory-editor:focus{border-color:#369EAA;box-shadow:0 0 0 2px rgba(54,158,170,.16)}
 .trip-memory-editor::placeholder{color:#3977A5}
 .trip-memory-hint{grid-column:2/4;margin-top:-3px;color:#3977A5;font:9px/1.2 Arial,sans-serif}
-.trip-reflections{margin:16px 0;padding:16px 0;perspective:1200px}
+.trip-reflections{margin:20px 0!important;padding:18px 0 18px!important;perspective:1200px}
 .trip-notebook-cover{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:12px;width:100%;min-height:136px;padding:25px 20px 14px 22px;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#D8F1EB,#B9DFD9 48%,#A8D4D0);box-shadow:0 5px 13px rgba(10,48,55,.16),inset 0 1px 0 rgba(54,158,170,.28);color:#24515A;text-align:left;cursor:pointer;overflow:visible;transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1),box-shadow .82s}
 .trip-notebook-cover:before{content:'';position:absolute;inset:13px 6px 5px;border:1px solid rgba(36,81,90,.18);border-radius:4px;pointer-events:none}
 .trip-notebook-cover.is-open{transform:rotateX(158deg);box-shadow:none;pointer-events:none}
@@ -72,7 +72,7 @@
 .trip-notebook-stamp{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:82px;height:82px;border:2px solid rgba(40,126,138,.82);border-radius:50%;color:#287E8A;text-align:center;transform:rotate(-8deg);font:7px/1.1 Arial,sans-serif;letter-spacing:.1em;background:rgba(185,223,217,.24);box-shadow:inset 0 0 0 2px rgba(40,126,138,.12)}
 .trip-notebook-stamp:before{content:'';position:absolute;inset:5px;border:1px dashed rgba(40,126,138,.75);border-radius:50%}.trip-notebook-stamp:after{content:'〰 〰 〰';position:absolute;right:-20px;top:31px;width:30px;font:12px/1 Georgia,serif;letter-spacing:-3px;transform:rotate(-4deg)}
 .trip-notebook-stamp b{font:21px/1 Georgia,serif;margin:3px 0}.trip-notebook-stamp small{font:6px/1.2 Arial,sans-serif;letter-spacing:.12em}
-.trip-notebook-pages{position:relative;z-index:1;margin:0;padding:17px 18px 13px 22px;min-height:210px;border:1px solid rgba(40,126,138,.38);border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);box-shadow:0 4px 10px rgba(10,48,55,.10);transform-origin:top center;animation:notebookPageReveal .5s ease both}
+.trip-notebook-pages{position:relative;z-index:1;margin:0;padding:17px 18px 13px 22px;min-height:210px;border:1px solid rgba(40,126,138,.38);border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(36,81,90,.075) 26px,#D8F1EB 27px);box-shadow:0 4px 10px rgba(10,48,55,.10);transform-origin:top center;animation:notebookPageReveal .5s ease both}
 .trip-notebook-pages[hidden]{display:none!important}.trip-notebook-pages .trip-reflection-list{display:block;min-height:178px}
 @keyframes notebookPageReveal{from{opacity:0;transform:rotateX(-12deg) translateY(-5px)}to{opacity:1;transform:rotateX(0) translateY(0)}}
 .trip-reflection-question{display:none;min-height:178px;margin:0;padding:7px 4px 12px;border:0}.trip-reflection-question.is-current{display:block;animation:notebookPageTurn .36s ease both}
@@ -237,7 +237,7 @@
 .trip-notebook-arrow{visibility:visible;opacity:1}
 .trip-notebook-arrow:disabled{opacity:.42}
 /* Espaciado del cuaderno alineado con los separadores del resto de módulos */
-.trip-reflections{margin:16px 0 18px!important;padding:18px 0!important;transition:none!important}
+.trip-reflections{margin:20px 0!important;padding:18px 0!important;transition:none!important}
 
 </style></head>
 <body>
@@ -257,7 +257,7 @@
 <section class="trip-reflections" aria-label="Cuaderno de viaje: lo que nos deja Albacete">
  <button class="trip-notebook-cover" id="tripNotebookToggle" type="button" aria-expanded="false" aria-controls="tripNotebookPages">
   <span class="trip-notebook-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="trip-notebook-cover-copy"><span class="trip-notebook-kicker">Cuaderno de bitácora · Viaje 001</span><span class="trip-notebook-name">Lo que nos deja Albacete</span><span class="trip-notebook-open" id="tripNotebookOpenLabel">Abrir nuestro cuaderno ↓</span></span>
+  <span class="trip-notebook-cover-copy"><span class="trip-notebook-name">Lo que nos deja Albacete</span><span class="trip-notebook-open" id="tripNotebookOpenLabel">Abrir nuestro cuaderno ↓</span></span>
   <span class="trip-notebook-stamp" aria-label="Matasellos de Albacete, 14 de noviembre de 2026"><small>POSTAL · ESPAÑA</small><b>14</b><small>ALBACETE · NOV 2026</small></span>
  </button>
  <div class="trip-notebook-pages" id="tripNotebookPages" hidden>
