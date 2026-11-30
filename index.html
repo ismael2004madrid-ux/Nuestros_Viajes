@@ -583,8 +583,9 @@ function navigateNotebook(delta){
   document.getElementById('tripNotebookOpenLabel').textContent='Nuestro cuaderno';
   showNotebookPage(0,false);
   loadTripReflections();
- }
- if(delta<0&&tripNotebookPage===0){closeTripNotebook();return;}
+  return;
+  }
+  if(delta<0&&tripNotebookPage===0){closeTripNotebook();return;}
  const targetPage=tripNotebookPage+delta;
  showNotebookPage(targetPage);
 }
