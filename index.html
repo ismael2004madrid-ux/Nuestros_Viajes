@@ -570,9 +570,26 @@ tripNotebookToggle.addEventListener('click',()=>{
 });
 tripNotebookQuestions.forEach(page=>page.addEventListener('click',()=>{if(page.classList.contains('is-turned')&&tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();}));
 document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
-function navigateNotebook(delta){if(tripNotebookToggle.getAttribute('aria-expanded')!=='true')tripNotebookToggle.click();if(delta<0&&tripNotebookPage===0){closeTripNotebook();return;}showNotebookPage(tripNotebookPage+delta);}
-document.getElementById('tripNotebookPrev').addEventListener('click',()=>navigateNotebook(-1));
-document.getElementById('tripNotebookNext').addEventListener('click',()=>navigateNotebook(1));
+let notebookNavigationLocked=false;
+function navigateNotebook(delta){
+ if(notebookNavigationLocked)return;
+ notebookNavigationLocked=true;
+ window.setTimeout(()=>{notebookNavigationLocked=false;},500);
+ const wasClosed=tripNotebookToggle.getAttribute('aria-expanded')!=='true';
+ if(wasClosed){
+  tripNotebookToggle.classList.add('is-open');
+  tripNotebookToggle.setAttribute('aria-expanded','true');
+  tripNotebookPages.hidden=false;
+  document.getElementById('tripNotebookOpenLabel').textContent='Nuestro cuaderno';
+  showNotebookPage(0,false);
+  loadTripReflections();
+ }
+ if(delta<0&&tripNotebookPage===0){closeTripNotebook();return;}
+ const targetPage=tripNotebookPage+delta;
+ showNotebookPage(targetPage);
+}
+document.getElementById('tripNotebookPrev').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();navigateNotebook(-1);});
+document.getElementById('tripNotebookNext').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();navigateNotebook(1);});
 function renderReflection(question,person){
  const state=reflectionState[question][person],article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]'),content=row.querySelector('.trip-reflection-content'),edit=row.querySelector('.trip-reflection-edit');
  content.innerHTML='';
