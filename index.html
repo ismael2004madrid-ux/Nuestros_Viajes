@@ -547,7 +547,7 @@ function showNotebookPage(next,animate=true){
   page.classList.toggle('is-current',index===tripNotebookPage);
   page.classList.toggle('is-upcoming',index>tripNotebookPage);
  });
- document.getElementById('tripNotebookPrev').disabled=tripNotebookPage===0;
+ document.getElementById('tripNotebookPrev').disabled=tripNotebookPage===0&&tripNotebookToggle.getAttribute('aria-expanded')!=='true';
  document.getElementById('tripNotebookNext').disabled=tripNotebookPage===tripNotebookQuestions.length-1;
 }
 function closeTripNotebook(){
@@ -571,7 +571,7 @@ tripNotebookToggle.addEventListener('click',()=>{
 });
 tripNotebookQuestions.forEach(page=>page.addEventListener('click',()=>{if(page.classList.contains('is-turned')&&tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();}));
 document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
-function navigateNotebook(delta){if(tripNotebookToggle.getAttribute('aria-expanded')!=='true')tripNotebookToggle.click();showNotebookPage(tripNotebookPage+delta);}
+function navigateNotebook(delta){if(tripNotebookToggle.getAttribute('aria-expanded')!=='true')tripNotebookToggle.click();if(delta<0&&tripNotebookPage===0){closeTripNotebook();return;}showNotebookPage(tripNotebookPage+delta);}
 document.getElementById('tripNotebookPrev').addEventListener('click',()=>navigateNotebook(-1));
 document.getElementById('tripNotebookNext').addEventListener('click',()=>navigateNotebook(1));
 function renderReflection(question,person){
@@ -606,13 +606,20 @@ document.querySelectorAll('.trip-reflection-question').forEach(article=>{
   renderReflection(question,person);
  });
 });
+let tripReflectionsLoaded=false,tripReflectionsLoading=null;
 async function loadTripReflections(){
- const {data,error}=await calendarDb.from('trip_reflections').select('question_id,person_id,answer').eq('trip_id',TRIP_REFLECTION_ID);
- if(error){console.error('No se pudieron cargar las respuestas:',error);return;}
- (data||[]).forEach(item=>{if(reflectionState[item.question_id]&&(item.person_id==='I'||item.person_id==='B'))reflectionState[item.question_id][item.person_id]={text:item.answer||'',editing:!(item.answer||'').trim()};});
- reflectionQuestions.forEach(question=>['I','B'].forEach(person=>renderReflection(question,person)));
+ if(tripReflectionsLoaded)return;
+ if(tripReflectionsLoading)return tripReflectionsLoading;
+ tripReflectionsLoading=(async()=>{
+  const {data,error}=await calendarDb.from('trip_reflections').select('question_id,person_id,answer').eq('trip_id',TRIP_REFLECTION_ID);
+  if(error){console.error('No se pudieron cargar las respuestas:',error);return;}
+  (data||[]).forEach(item=>{if(reflectionState[item.question_id]&&(item.person_id==='I'||item.person_id==='B'))reflectionState[item.question_id][item.person_id]={text:item.answer||'',editing:!(item.answer||'').trim()};});
+  reflectionQuestions.forEach(question=>['I','B'].forEach(person=>renderReflection(question,person)));
+  tripReflectionsLoaded=true;
+ })();
+ await tripReflectionsLoading;
+ tripReflectionsLoading=null;
 }
-loadTripReflections();
 
 function calendarPhotoUrl(path){return calendarDb.storage.from(CALENDAR_BUCKET).getPublicUrl(path).data.publicUrl;}
 async function loadTripGallery(){
