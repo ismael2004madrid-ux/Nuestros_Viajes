@@ -205,16 +205,16 @@
 .trip-notebook-cover:before{backface-visibility:hidden}
 .trip-notebook-cover:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.55);border-radius:8px;background:linear-gradient(145deg,#B9DFD9,#A8D4D0);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
 .trip-notebook-cover.is-open{z-index:1;transform:rotateX(180deg);pointer-events:auto;cursor:pointer}
-.trip-notebook-pages{position:relative;z-index:2;margin-top:calc(-1 * var(--notebook-cover-height));padding:0 18px 0 22px;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);background:transparent;border:0;box-shadow:none;transform-style:preserve-3d;perspective:1400px}
+.trip-notebook-pages{position:relative;z-index:2;width:100%;box-sizing:border-box;margin-top:calc(-1 * var(--notebook-cover-height));padding:0;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);background:transparent;border:0;box-shadow:none;transform-style:preserve-3d;perspective:1400px}
 .trip-notebook-pages[hidden]{display:none!important}
 .trip-notebook-pages .trip-reflection-list{position:relative;display:block;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);transform-style:preserve-3d}
-.trip-reflection-question{position:absolute;inset:0;display:block!important;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);box-sizing:border-box;margin:0;padding:10px 4px 8px;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);box-shadow:0 3px 8px rgba(10,48,55,.09);transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1);overflow:hidden}
-.trip-reflection-question:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.12) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#D8F1EB 0,#D8F1EB 25px,rgba(55,119,165,.16) 26px,#D8F1EB 27px);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
+.trip-reflection-question{position:absolute;inset:0;display:block!important;height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);box-sizing:border-box;margin:0;padding:10px 4px 8px;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.10) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#DCEEFF 0,#DCEEFF 25px,rgba(55,119,165,.18) 26px,#DCEEFF 27px);box-shadow:0 3px 8px rgba(10,48,55,.09);transform-origin:top center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1);overflow:hidden}
+.trip-reflection-question:after{content:'';position:absolute;inset:0;border:1px solid rgba(40,126,138,.38);border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(40,126,138,.10) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,#DCEEFF 0,#DCEEFF 25px,rgba(55,119,165,.18) 26px,#DCEEFF 27px);transform:rotateX(180deg);backface-visibility:hidden;pointer-events:none}
 .trip-reflection-question>*{position:relative;z-index:1;backface-visibility:hidden}
 .trip-reflection-question.is-upcoming{z-index:1;transform:rotateX(0);pointer-events:none}
 .trip-reflection-question.is-current{z-index:20;transform:rotateX(0);animation:none}
 .trip-reflection-question.is-turned{z-index:30;transform:rotateX(180deg);pointer-events:auto;cursor:pointer}
-@media(max-width:600px){.trip-reflections{--notebook-cover-height:155px}.trip-notebook-pages{padding:0 10px 0 14px}}
+@media(max-width:600px){.trip-reflections{--notebook-cover-height:155px}.trip-notebook-pages{padding:0}}
 /* Espacio suficiente para las dos respuestas de cada pregunta */
 .trip-reflections{--notebook-cover-height:160px}
 .trip-notebook-cover{height:var(--notebook-cover-height);min-height:var(--notebook-cover-height);box-sizing:border-box}
