@@ -539,12 +539,13 @@ function closeTripNotebook(){
  },850);
 }
 tripNotebookToggle.addEventListener('click',()=>{
- if(tripNotebookToggle.getAttribute('aria-expanded')==='true')return;
+ if(tripNotebookToggle.getAttribute('aria-expanded')==='true'){
+  closeTripNotebook();return;
+ }
  tripNotebookToggle.classList.add('is-open');tripNotebookToggle.setAttribute('aria-expanded','true');
  showNotebookPage(0,false);tripNotebookPages.hidden=false;document.getElementById('tripNotebookNavigation').hidden=false;
  document.getElementById('tripNotebookOpenLabel').textContent='Nuestro cuaderno';
 });
-tripNotebookToggle.addEventListener('click',()=>{if(tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();});
 tripNotebookQuestions.forEach(page=>page.addEventListener('click',()=>{if(page.classList.contains('is-turned')&&tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();}));
 document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
 document.getElementById('tripNotebookPrev').addEventListener('click',()=>showNotebookPage(tripNotebookPage-1));
