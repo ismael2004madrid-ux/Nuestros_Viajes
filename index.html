@@ -253,7 +253,7 @@
      <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
     </div>
     <output class="trip-rating-score">0,0 | 5</output>
-    <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Escribe lo que te pareció…" aria-label="Opinión de I"></textarea>
+    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe lo que te pareció…" aria-label="Opinión de I"></textarea>
     <span class="trip-rating-readonly" hidden></span>
     <button class="trip-rating-edit" type="button" aria-label="Editar opinión de I" hidden>✎</button>
     <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
@@ -269,7 +269,7 @@
      <button class="trip-rating-star" type="button" data-stars="1" aria-label="1 estrella">☆</button><button class="trip-rating-star" type="button" data-stars="2" aria-label="2 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="3" aria-label="3 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="4" aria-label="4 estrellas">☆</button><button class="trip-rating-star" type="button" data-stars="5" aria-label="5 estrellas">☆</button>
     </div>
     <output class="trip-rating-score">0,0 | 5</output>
-    <textarea class="trip-rating-reason" rows="2" maxlength="150" placeholder="Escribe lo que te pareció…" aria-label="Opinión de B"></textarea>
+    <textarea class="trip-rating-reason" rows="2" placeholder="Escribe lo que te pareció…" aria-label="Opinión de B"></textarea>
     <span class="trip-rating-readonly" hidden></span>
     <button class="trip-rating-edit" type="button" aria-label="Editar opinión de B" hidden>✎</button>
     <span class="trip-rating-hint">Elige las estrellas y escribe tu opinión. Intro para guardar.</span>
@@ -321,7 +321,7 @@ document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
  content.appendChild(close);
  card.querySelector('.rating-envelope-cover').addEventListener('click',()=>toggleRatingEnvelope(person));
  card.querySelectorAll('.trip-rating-star').forEach(button=>button.addEventListener('click',event=>{const rect=button.getBoundingClientRect(),fraction=(event.clientX-rect.left)/rect.width,star=Number(button.dataset.stars);ratingState[person].stars=Math.max(0.5,Math.min(5,star-(fraction<0.5?0.5:0)));renderRating(person);}));
- area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2)area.value=lines.slice(0,2).join('\n');ratingState[person].reason=area.value;});
+ area.addEventListener('input',()=>{ratingState[person].reason=area.value;});
  area.addEventListener('keydown',async event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();await saveRating(person);}if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2)event.preventDefault();});
  card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
