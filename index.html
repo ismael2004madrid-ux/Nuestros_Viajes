@@ -866,14 +866,12 @@ function initRouteMap(){
    marker.bindPopup('<div>'+stop.name+'</div>',{className:'route-stop-popup',closeButton:false,autoPan:true,offset:[0,-5]});
   }
  });
- routeSlider.on('add',()=>{
-  const handle=routeSlider.getElement()?.querySelector('[role="slider"]');
-  if(handle)handle.addEventListener('keydown',event=>{
-   if(event.key==='ArrowRight'||event.key==='ArrowUp'){event.preventDefault();setRouteStop(activeStopIndex+1);}
-   if(event.key==='ArrowLeft'||event.key==='ArrowDown'){event.preventDefault();setRouteStop(activeStopIndex-1);}
-   if(event.key==='Home'){event.preventDefault();setRouteStop(0);}
-   if(event.key==='End'){event.preventDefault();setRouteStop(busStops.length-1);}
-  });
+ const sliderHandle=routeSlider.getElement()?.querySelector('[role="slider"]');
+ if(sliderHandle)sliderHandle.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'||event.key==='ArrowUp'){event.preventDefault();setRouteStop(activeStopIndex+1);}
+  if(event.key==='ArrowLeft'||event.key==='ArrowDown'){event.preventDefault();setRouteStop(activeStopIndex-1);}
+  if(event.key==='Home'){event.preventDefault();setRouteStop(0);}
+  if(event.key==='End'){event.preventDefault();setRouteStop(busStops.length-1);}
  });
  setTimeout(()=>routeMap.invalidateSize(),220);
 }
