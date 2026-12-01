@@ -324,11 +324,11 @@ body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-inde
 
 /* Criaturas marinas ambientales: siempre visibles dentro del ancho de la página */
 .ambient-creatures{position:absolute!important;inset:0;z-index:2!important;height:100%;overflow:visible;pointer-events:none}
-/* En el detalle, las criaturas quedan por delante de los módulos para que no se oculten */
+/* Criaturas detrás de los módulos: se colocan a la altura de sus separadores */
 .trip-details{position:relative}
-.trip-details>.ambient-creatures{z-index:20!important;height:auto!important;bottom:0!important}
+.trip-details>.ambient-creatures{z-index:1!important;height:100%!important;bottom:auto!important}
 .trip-details>.modal-body{position:relative;z-index:2;background:transparent}
-.trip-details>.ambient-creatures img{z-index:21!important}
+.trip-details>.ambient-creatures img{z-index:1!important}
 
 .ambient-creatures img{position:absolute;display:none;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.88;will-change:translate}
 .ambient-fish.swim-a,.ambient-ghost.float-a{display:block!important}
@@ -899,14 +899,29 @@ return '<button type="button" class="postcard-close" id="closePostcard" aria-lab
 }
 function clearRoute(){routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[]}
 let switchingStopPopup=false,stopBounds=null;
-function showCityDetail(){detailMode=true;const creatureLayer=document.querySelector('body>.ambient-creatures');const tripPanel=document.getElementById('tripDetails');if(creatureLayer&&tripPanel)tripPanel.prepend(creatureLayer);document.body.classList.add("show-expanded-creatures");if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));stopBounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16.7,animate:true});showPostcard(null);openModal()}
+function positionCreatureSprites(){
+ const panel=document.getElementById('tripDetails'),body=panel?.querySelector('.modal-body'),layer=panel?.querySelector(':scope>.ambient-creatures');
+ if(!panel||!body||!layer||panel.hidden)return;
+ const sections=[...body.children].filter(el=>el.getBoundingClientRect().height>0),sprites=[...layer.querySelectorAll('img')],panelRect=panel.getBoundingClientRect(),gaps=[];
+ for(let i=0;i<sections.length-1;i++){const a=sections[i].getBoundingClientRect(),b=sections[i+1].getBoundingClientRect();gaps.push((a.bottom+b.top)/2-panelRect.top);}
+ const bodyRect=body.getBoundingClientRect();gaps.push(bodyRect.bottom-panelRect.top-24);
+ sprites.forEach((img,i)=>{const y=gaps[i%gaps.length]??(bodyRect.bottom-panelRect.top-24);img.style.top=Math.max(8,y-Math.max(14,(img.offsetHeight||img.width||64)*.42))+'px';img.style.left=(i%2===0?'3%':'auto');img.style.right=(i%2===0?'auto':'3%');});
+}
+let creatureResizeObserver;
+function watchCreaturePositions(){
+ const body=document.querySelector('#tripDetails .modal-body');if(!body)return;
+ if(creatureResizeObserver)creatureResizeObserver.disconnect();
+ if('ResizeObserver'in window){creatureResizeObserver=new ResizeObserver(()=>positionCreatureSprites());creatureResizeObserver.observe(body);}
+ requestAnimationFrame(()=>requestAnimationFrame(positionCreatureSprites));
+}
+function showCityDetail(){detailMode=true;const creatureLayer=document.querySelector('body>.ambient-creatures');const tripPanel=document.getElementById('tripDetails');if(creatureLayer&&tripPanel)tripPanel.prepend(creatureLayer);document.body.classList.add("show-expanded-creatures");watchCreaturePositions();if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));stopBounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16.7,animate:true});showPostcard(null);openModal()}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
 function returnToCountry(){detailMode=false;const creatureLayer=document.querySelector('.trip-details>.ambient-creatures');if(creatureLayer)document.body.prepend(creatureLayer);document.body.classList.remove("show-expanded-creatures");const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
 function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker=m;markers.forEach(x=>{if(!map.hasLayer(x))x.addTo(map);x.setIcon(icon(x===m?'selected':''))});const html='<div class="place-popup"><img src="'+stop.photo+'" alt="'+stop.name+'"><strong>'+stop.name+'</strong></div>';m.unbindPopup();m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:window.innerWidth<=600?[118,118]:[42,42],autoPanSpeed:12,keepInView:true,maxWidth:140,minWidth:126});switchingStopPopup=true;m.openPopup();switchingStopPopup=false}
 map.on('popupclose',()=>{if(detailMode){markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)});if(!switchingStopPopup&&stopBounds){selectedMarker=null;map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16,animate:true})}}});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
-function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const hero=document.querySelector('.hero-gif'),heroRect=hero.getBoundingClientRect(),headerRect=document.querySelector('.top').getBoundingClientRect(),gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'})},180)}
+function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');watchCreaturePositions();map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const hero=document.querySelector('.hero-gif'),heroRect=hero.getBoundingClientRect(),headerRect=document.querySelector('.top').getBoundingClientRect(),gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'})},180)}
 function closeModal(){const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth',block:'center'})}
 
 
