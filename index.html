@@ -404,7 +404,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
  <article class="planned-trip" data-city="madrid" data-plan="madrid-day7"><header class="planned-trip-head"><div><h3>Madrid · segunda visita</h3><p>LUNES 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 06:30 y salida hacia Cartagena a las 12:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay7Stops"></div><div class="planned-progress" id="madridDay7Progress"></div></div></article>
  <section class="planned-city-notebook" data-city="santiago"><button type="button" class="planned-notebook-cover"><span><strong>Misión especial de Santiago</strong><small>Abrir nuestro cuaderno ↓</small></span><span class="planned-notebook-stamp">✦</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Santiago</span><p>Asistir juntos a la misa del peregrino.</p></div></section>
  <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
- <p class="planned-map-hint">Tocad cualquier punto del mapa para ver una fotografía del lugar.</p>
+ 
 </section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
@@ -1080,23 +1080,29 @@ function scrollToPlannedMap(){
  const gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;
  window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
 }
+let originalGeneralMapStyle=null;
+function restoreGeneralMapStyle(){
+ if(!originalGeneralMapStyle)return;
+ glMap.setStyle(JSON.parse(JSON.stringify(originalGeneralMapStyle)));
+}
 const plannedCityMapColors={background:'#352C3B',land:'#493B4C',water:'#536477',building:'#5B4B5D',outline:'#B08FA8'};
 function applyPlannedCityStyle(){
  if(!glMap.isStyleLoaded()){glMap.once('idle',applyPlannedCityStyle);return;}
+ if(!originalGeneralMapStyle)originalGeneralMapStyle=JSON.parse(JSON.stringify(glMap.getStyle()));
  const layers=glMap.getStyle().layers||[],colors=plannedCityMapColors;
  layers.forEach(layer=>{
   const id=(layer.id||'').toLowerCase(),sourceLayer=(layer['source-layer']||'').toLowerCase();
   const isWater=id.includes('water')||sourceLayer.includes('water'),isBuilding=id.includes('building')||sourceLayer.includes('building');
   const isRoad=['road','transportation','highway','street'].some(k=>id.includes(k)||sourceLayer.includes(k));
-  if(layer.type==='background'){glMap.setPaintProperty(layer.id,'background-opacity',0);return;}
+  if(layer.type==='background'){glMap.setPaintProperty(layer.id,'background-color','rgba(0,0,0,0)');glMap.setPaintProperty(layer.id,'background-opacity',0);return;}
   if(layer.type==='symbol'){glMap.setLayoutProperty(layer.id,'visibility','none');return;}
   if(isWater&&layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color',colors.water);glMap.setPaintProperty(layer.id,'fill-opacity',1);}
   if((id.includes('waterway')||sourceLayer.includes('waterway'))&&layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.water);glMap.setPaintProperty(layer.id,'line-opacity',1);}
   if(isBuilding){
    glMap.setLayoutProperty(layer.id,'visibility','visible');
-   if(layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color',colors.building);glMap.setPaintProperty(layer.id,'fill-outline-color',colors.outline);glMap.setPaintProperty(layer.id,'fill-opacity',1);glMap.setLayerZoomRange(layer.id,12,24);}
-   if(layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.outline);glMap.setPaintProperty(layer.id,'line-width',1.1);glMap.setPaintProperty(layer.id,'line-opacity',1);glMap.setLayerZoomRange(layer.id,12,24);}
-   if(layer.type==='fill-extrusion'){glMap.setPaintProperty(layer.id,'fill-extrusion-color',colors.building);glMap.setPaintProperty(layer.id,'fill-extrusion-opacity',1);glMap.setLayerZoomRange(layer.id,12,24);}
+   if(layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color',colors.building);glMap.setPaintProperty(layer.id,'fill-outline-color',colors.outline);glMap.setPaintProperty(layer.id,'fill-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
+   if(layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.outline);glMap.setPaintProperty(layer.id,'line-width',1.35);glMap.setPaintProperty(layer.id,'line-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
+   if(layer.type==='fill-extrusion'){glMap.setPaintProperty(layer.id,'fill-extrusion-color',colors.building);glMap.setPaintProperty(layer.id,'fill-extrusion-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
   }else if(!isWater&&!isRoad&&layer.type==='fill'&&!id.includes('planned-provinces')){
    glMap.setPaintProperty(layer.id,'fill-color',colors.land);glMap.setPaintProperty(layer.id,'fill-opacity',1);
   }
@@ -1107,8 +1113,9 @@ function applyPlannedCityStyle(){
  const sourceId=buildingLayer?.source||vectorIds.find(id=>id.toLowerCase().includes('openmaptiles'))||vectorIds[0];
  if(sourceId){
   try{
-   if(!glMap.getLayer('planned-city-building-footprints'))glMap.addLayer({id:'planned-city-building-footprints',type:'fill',source:sourceId,'source-layer':'building',minzoom:12,paint:{'fill-color':colors.building,'fill-opacity':1,'fill-outline-color':colors.outline}});
-   if(!glMap.getLayer('planned-city-building-footprint-lines'))glMap.addLayer({id:'planned-city-building-footprint-lines',type:'line',source:sourceId,'source-layer':'building',minzoom:12,paint:{'line-color':colors.outline,'line-width':1.1,'line-opacity':1}});
+   if(!glMap.getLayer('planned-city-building-footprints'))glMap.addLayer({id:'planned-city-building-footprints',type:'fill',source:sourceId,'source-layer':'building',minzoom:13,paint:{'fill-color':colors.building,'fill-opacity':1,'fill-outline-color':colors.outline}});
+   if(!glMap.getLayer('planned-city-building-footprint-lines'))glMap.addLayer({id:'planned-city-building-footprint-lines',type:'line',source:sourceId,'source-layer':'building',minzoom:13,paint:{'line-color':colors.outline,'line-width':1.35,'line-opacity':1}});
+   if(!glMap.getLayer('planned-city-building-extrusions'))glMap.addLayer({id:'planned-city-building-extrusions',type:'fill-extrusion',source:sourceId,'source-layer':'building',minzoom:14,paint:{'fill-extrusion-color':colors.building,'fill-extrusion-opacity':1,'fill-extrusion-height':['max',['coalesce',['get','render_height'],['get','height'],8],4],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-vertical-gradient':false}});
   }catch(e){console.warn('No se pudieron dibujar las huellas de los edificios:',e);}
  }
 }
@@ -1144,6 +1151,7 @@ function showPlannedPostcard(city){
   document.getElementById('plannedTrips').hidden=true;
   document.querySelectorAll('.planned-trip,.planned-city-notebook').forEach(card=>card.classList.remove('is-active'));
   clearPlannedMap();plannedMode=false;activePlannedCity=null;map.closePopup();
+  restoreGeneralMapStyle();
   map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});
  });
 }
