@@ -358,12 +358,54 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 @media(prefers-reduced-motion:reduce){.ambient-creatures img{animation:none!important;translate:0 0!important}}
 
 
+
+/* Planificación de Madrid y Santiago */
+.planned-trips{width:min(920px,calc(100% - 48px));margin:28px auto 30px;color:var(--ink)}
+.planned-intro{text-align:center;margin:0 auto 20px;max-width:620px}
+.planned-intro h2{font:italic 22px/1.3 Domine,Georgia,serif;margin:0 0 5px}
+.planned-intro p{font:12px/1.55 Domine,Georgia,serif;color:var(--muted);margin:0}
+.planned-trip{margin:16px 0;background:rgba(189,232,233,.88);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.planned-trip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px}
+.planned-trip-head h3{margin:0;font:italic 19px/1.25 Domine,Georgia,serif}
+.planned-trip-head p{margin:4px 0 0;color:var(--muted);font:10px/1.4 Arial,sans-serif;letter-spacing:.04em}
+.planned-trip-head button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:30px;padding:7px 12px;font:11px Arial,sans-serif}
+.planned-trip-body{padding:0 18px 17px}
+.planned-trip-body[hidden]{display:none}
+.planned-trip-note{font:11px/1.5 Domine,Georgia,serif;color:var(--muted);margin:0 0 12px}
+.planned-stop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.planned-stop{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;align-items:start;padding:10px 11px;background:rgba(233,255,255,.62);border-radius:9px}
+.planned-stop input{accent-color:#287E8A;width:15px;height:15px;margin:3px 0 0}
+.planned-stop strong{display:block;font:12px/1.35 Domine,Georgia,serif;font-weight:400}
+.planned-stop small{display:block;margin-top:4px;color:#39777D;font:10px/1.45 Domine,Georgia,serif}
+.planned-stop.is-done strong{text-decoration:line-through;opacity:.66}
+.planned-mission{display:block;margin-top:5px;color:#24515A;font:italic 10px/1.45 Domine,Georgia,serif}
+.planned-progress{margin-top:12px;text-align:right;color:var(--muted);font:10px Arial,sans-serif}
+.planned-map-hint{text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;margin:8px 0 0}
+@media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:20px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt=""><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt=""></div>
 <div class="ambient-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div>
 <header class="top"><div class="header-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
-<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="map-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><div class="postcard-panel" id="postcardPanel"></div></section></main>
+<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="map-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><div class="postcard-panel" id="postcardPanel"></div></section>
+<section class="planned-trips" id="plannedTrips" aria-label="Próximos viajes">
+ <div class="planned-intro"><h2>Los viajes que nos esperan</h2><p>Un pequeño mapa de lugares por descubrir. Marcad cada parada cuando la hayáis visitado y el recorrido irá dibujándose poco a poco.</p></div>
+ <article class="planned-trip" data-city="madrid">
+  <header class="planned-trip-head"><div><h3>Madrid</h3><p>5 y 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header>
+  <div class="planned-trip-body">
+   <p class="planned-trip-note">El día 5 llegamos a las 16:30 a Estación Sur y salimos hacia Santiago a las 00:30. El día 7 volvemos a Madrid a las 06:30 y salimos hacia Cartagena a las 12:30. Recorrido pensado para hacerlo andando.</p>
+   <div class="planned-stop-list" id="madridStops"></div><div class="planned-progress" id="madridProgress"></div>
+  </div>
+ </article>
+ <article class="planned-trip" data-city="santiago">
+  <header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header>
+  <div class="planned-trip-body">
+   <p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie. La misa prevista es a las 12:00 en San Agustín.</p>
+   <div class="planned-stop-list" id="santiagoStops"></div><div class="planned-progress" id="santiagoProgress"></div>
+  </div>
+ </article>
+ <p class="planned-map-hint">También podéis tocar los marcadores de Madrid y Santiago en el mapa para acercaros a cada ciudad.</p>
+</section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
  <div class="trip-number">VIAJE 001</div>
@@ -959,8 +1001,79 @@ const cityMarker=L.marker(cityCenter,{icon:cityIcon,zIndexOffset:600}).addTo(map
 const plannedMarker=L.divIcon({className:'planned-city-marker-icon',html:'<span class="planned-city-pin" aria-hidden="true"><svg viewBox="0 0 27 33"><path d="M13.5 1.5C6.9 1.5 1.8 6.6 1.8 13.1c0 8.3 11.7 18.1 11.7 18.1s11.7-9.8 11.7-18.1C25.2 6.6 20.1 1.5 13.5 1.5Z" fill="#B87532" stroke="#FFF2D8" stroke-width="1.7"/><circle cx="13.5" cy="12.5" r="4.1" fill="#FFF2D8"/></svg></span>',iconSize:[27,33],iconAnchor:[13,31]});
 const madridIcon=plannedMarker;
 const santiagoIcon=plannedMarker;
-L.marker([40.4168,-3.7038],{icon:madridIcon,zIndexOffset:550,keyboard:false}).addTo(map);
-L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).addTo(map);
+const madridPlannedMarker=L.marker([40.4168,-3.7038],{icon:madridIcon,zIndexOffset:550,keyboard:false}).addTo(map).on('click',()=>showPlannedCity('madrid'));
+const santiagoPlannedMarker=L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).addTo(map).on('click',()=>showPlannedCity('santiago'));
+
+const plannedTrips={
+ madrid:[
+  {name:'Parque Enrique Tierno Galván',coords:[40.3919,-3.6848],mission:'🌇🌅 Fotografiar el atardecer y el amanecer de Madrid'},
+  {name:'Matadero Madrid',coords:[40.3914,-3.6975],mission:'Encontrar un detalle de la arquitectura industrial que os guste'},
+  {name:'Madrid Río',coords:[40.4015,-3.7110],mission:'Elegir vuestro puente favorito para una foto juntos'},
+  {name:'Estación de Atocha',coords:[40.4066,-3.6920],mission:'Buscar el rincón más sorprendente de la estación'},
+  {name:'Fuente de Cibeles',coords:[40.4193,-3.6931],mission:'Hacer una foto con Cibeles iluminada'},
+  {name:'Gran Vía',coords:[40.4201,-3.7057],mission:'Encontrar el edificio que más os impresione'},
+  {name:'Callao',coords:[40.4202,-3.7058],mission:'Mirar la ciudad desde la plaza y elegir una canción para el momento'},
+  {name:'Puerta del Sol',coords:[40.4169,-3.7035],mission:'Encontrar el kilómetro cero'},
+  {name:'Plaza Mayor',coords:[40.4155,-3.7074],mission:'Descubrir el puesto o adorno navideño más bonito'},
+  {name:'Palacio Real',coords:[40.4179,-3.7140],mission:'Elegir el mejor ángulo para contemplar su fachada'},
+  {name:'Catedral de la Almudena',coords:[40.4154,-3.7145],mission:'Fijarse en un detalle de su fachada que pase desapercibido'},
+  {name:'Parque del Retiro',coords:[40.4153,-3.6830],mission:'Encontrar un rincón tranquilo para descansar juntos'},
+  {name:'Estanque Grande del Retiro',coords:[40.4171,-3.6830],mission:'Hacer una foto reflejando el paisaje en el agua'},
+  {name:'Puerta de Alcalá',coords:[40.4201,-3.6888],mission:'Hacer la última foto madrileña del viaje'}
+ ],
+ santiago:[
+  {name:'Parque da Alameda',coords:[42.8755,-8.5480],mission:'Misión por decidir'},
+  {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],mission:'Misión por decidir'},
+  {name:'Praza das Praterías',coords:[42.8801,-8.5445],mission:'Misión por decidir'},
+  {name:'Praza da Quintana',coords:[42.8804,-8.5440],mission:'Misión por decidir'},
+  {name:'Praza da Inmaculada',coords:[42.8813,-8.5450],mission:'Misión por decidir'},
+  {name:'Iglesia de San Agustín · misa 12:00',coords:[42.8811,-8.5410],mission:'Asistir juntos a misa en Santiago'},
+  {name:'Mercado de Abastos',coords:[42.8794,-8.5430],mission:'Misión por decidir'},
+  {name:'Museo do Pobo Galego',coords:[42.8822,-8.5380],mission:'Misión por decidir · entrada gratuita los domingos de 11:00 a 14:00'},
+  {name:'Centro Galego de Arte Contemporánea',coords:[42.8833,-8.5390],mission:'Misión por decidir · entrada gratuita'},
+  {name:'Parque de Bonaval',coords:[42.8834,-8.5370],mission:'Misión por decidir'},
+  {name:'Barrio de San Pedro',coords:[42.8814,-8.5360],mission:'Misión por decidir'},
+  {name:'Praza de Cervantes',coords:[42.8812,-8.5440],mission:'Misión por decidir'},
+  {name:'Rúa do Vilar y Rúa Nova',coords:[42.8798,-8.5440],mission:'Misión por decidir'},
+  {name:'Parque de Belvís',coords:[42.8777,-8.5390],mission:'Misión por decidir'}
+ ]
+};
+const plannedState={madrid:new Set(),santiago:new Set()},plannedLayers={madrid:[],santiago:[]},plannedRoutes={madrid:null,santiago:null};
+try{['madrid','santiago'].forEach(city=>{const saved=JSON.parse(localStorage.getItem('nuestros-viajes-'+city+'-2026')||'[]');if(Array.isArray(saved))saved.forEach(n=>plannedState[city].add(n));});}catch(e){console.warn('No se pudo recuperar el progreso de los viajes',e);}
+function refreshPlannedCity(city){
+ const items=plannedTrips[city],list=document.getElementById(city+'Stops'),progress=document.getElementById(city+'Progress');if(!list)return;
+ list.innerHTML='';
+ items.forEach((place,index)=>{
+  const label=document.createElement('label');label.className='planned-stop'+(plannedState[city].has(index)?' is-done':'');
+  const input=document.createElement('input');input.type='checkbox';input.checked=plannedState[city].has(index);input.setAttribute('aria-label','Marcar '+place.name+' como visitado');
+  input.addEventListener('change',()=>{if(input.checked)plannedState[city].add(index);else plannedState[city].delete(index);label.classList.toggle('is-done',input.checked);try{localStorage.setItem('nuestros-viajes-'+city+'-2026',JSON.stringify([...plannedState[city]]));}catch(e){}updatePlannedRoute(city);progress.textContent=plannedState[city].size+' de '+items.length+' lugares visitados';});
+  const copy=document.createElement('span'),name=document.createElement('strong'),mission=document.createElement('small');name.textContent=place.name;mission.className='planned-mission';mission.textContent=place.mission;copy.append(name,mission);label.append(input,copy);list.append(label);
+ });
+ progress.textContent=plannedState[city].size+' de '+items.length+' lugares visitados';
+}
+function updatePlannedRoute(city){
+ if(plannedRoutes[city])map.removeLayer(plannedRoutes[city]);
+ const visited=[...plannedState[city]].sort((a,b)=>a-b).map(i=>plannedTrips[city][i].coords);
+ plannedRoutes[city]=visited.length>1?L.polyline(visited,{color:'#E2A36B',weight:3,opacity:.9,dashArray:'5 7',lineCap:'round'}).addTo(map):null;
+}
+function showPlannedCity(city){
+ const items=plannedTrips[city];plannedLayers[city].forEach(m=>map.removeLayer(m));plannedLayers[city]=[];
+ const bounds=L.latLngBounds(items.map(p=>p.coords));
+ items.forEach((place,index)=>{
+  const marker=L.marker(place.coords,{icon:icon(plannedState[city].has(index)?'selected':''),keyboard:true}).addTo(map);
+  marker.bindTooltip(place.name,{direction:'top',offset:[0,-8]});
+  marker.on('click',()=>{const mission=place.mission;marker.bindPopup('<div class="place-popup"><strong>'+place.name+'</strong><br><span>'+mission+'</span></div>',{closeButton:false}).openPopup();});
+  plannedLayers[city].push(marker);
+ });
+ updatePlannedRoute(city);
+ map.fitBounds(bounds,{padding:[45,45],maxZoom:14.5,animate:true});
+}
+document.querySelectorAll('.planned-trip').forEach(card=>{
+ const city=card.dataset.city,button=card.querySelector('.planned-toggle'),body=card.querySelector('.planned-trip-body');
+ button.addEventListener('click',()=>{body.hidden=!body.hidden;button.textContent=body.hidden?'Abrir +':'Cerrar −';button.setAttribute('aria-expanded',String(!body.hidden));});
+});
+['madrid','santiago'].forEach(refreshPlannedCity);
+
 
 function postcardHTML(stop=null){
 const isCity=!stop,title=isCity?'Albacete':stop.name,image=isCity?photo:stop.photo,alt=isCity?'Templete de los Jardinillos de Albacete':stop.name;
