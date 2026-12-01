@@ -857,7 +857,7 @@ const map=L.map('map',{dragging:false,touchZoom:false,doubleClickZoom:false,scro
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
-const styleChoice=new URLSearchParams(location.search).get('estilo');
+const styleChoice=new URLSearchParams(location.search).get('estilo')||'fondo';
 const stylePalettes={
  laguna:{bg:'#75C5C1',water:'#8ED1CC',land:'#B9DED5',boundary:'#79B7AE',accent:'#347F7D',highlight:'#DCEBE0'},
  oceano:{bg:'#5D9FA5',water:'#79B8B8',land:'#C4DCD1',boundary:'#83B8AC',accent:'#285F68',highlight:'#E3EEE4'},
@@ -866,7 +866,7 @@ const stylePalettes={
 };
 const mapParams=new URLSearchParams(location.search);
 const backgroundOnly=styleChoice==='fondo';
-const mapVariant=mapParams.get('mapa');
+const mapVariant=mapParams.get('mapa')||'sin-carreteras';
 const mapPalette=backgroundOnly?null:(stylePalettes[styleChoice]||null);
 if(backgroundOnly){
  document.documentElement.dataset.mapStyle='fondo';
