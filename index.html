@@ -323,7 +323,7 @@ body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-inde
 
 
 /* Criaturas marinas ambientales: siempre visibles dentro del ancho de la página */
-.ambient-creatures{position:absolute!important;inset:0;z-index:2!important;height:100%;overflow:visible;pointer-events:none}
+.ambient-creatures{position:absolute!important;inset:0;z-index:2!important;height:100%;overflow:visible;pointer-events:none;container-type:inline-size}
 /* Criaturas detrás de los módulos: se colocan a la altura de sus separadores */
 .trip-details{position:relative}
 .trip-details>.ambient-creatures{z-index:1!important;height:100%!important;bottom:auto!important}
@@ -336,16 +336,16 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .ambient-fish{width:clamp(54px,7vw,88px)}
 .ambient-ghost{width:clamp(48px,6vw,76px)}
 /* Posiciones distribuidas: ningún sprite abandona los laterales */
-.ambient-fish.swim-a{top:18%;left:8%;animation:creature-glide-right 8s linear -1s infinite}
-.ambient-fish.swim-b{top:57%;left:68%;transform:scaleX(-1);animation:creature-glide-left 8.8s linear -3s infinite}
-.ambient-fish.swim-c{top:82%;left:22%;animation:creature-glide-right 9.2s linear -5s infinite}
-.ambient-fish.swim-d{top:44%;left:82%;transform:scaleX(-1);animation:creature-glide-left 8.4s linear -2s infinite}
-.ambient-ghost.float-a{top:36%;left:42%;animation:creature-glide-right 9s linear -4s infinite,ghost-drift 3.8s ease-in-out -1s infinite}
-.ambient-ghost.float-b{top:68%;left:6%;animation:creature-glide-right 9.8s linear -6s infinite,ghost-drift 4.4s ease-in-out -2s infinite}
-.ambient-ghost.float-c{top:9%;left:74%;transform:scaleX(-1);animation:creature-glide-left 10s linear -3s infinite,ghost-drift 4s ease-in-out -3s infinite}
-.ambient-ghost.float-d{top:93%;left:52%;animation:creature-glide-right 8.6s linear -7s infinite,ghost-drift 4.2s ease-in-out -4s infinite}
-@keyframes creature-glide-right{from{translate:0 0}to{translate:34px 0}}
-@keyframes creature-glide-left{from{translate:0 0}to{translate:-34px 0}}
+.ambient-fish.swim-a{top:18%;left:8%;animation:creature-glide-right 24s linear -1s infinite alternate}
+.ambient-fish.swim-b{top:57%;left:68%;transform:scaleX(-1);animation:creature-glide-left 26s linear -3s infinite alternate}
+.ambient-fish.swim-c{top:82%;left:22%;animation:creature-glide-right 28s linear -5s infinite alternate}
+.ambient-fish.swim-d{top:44%;left:82%;transform:scaleX(-1);animation:creature-glide-left 25s linear -2s infinite alternate}
+.ambient-ghost.float-a{top:36%;left:42%;animation:creature-glide-right 27s linear -4s infinite alternate,ghost-drift 3.8s ease-in-out -1s infinite}
+.ambient-ghost.float-b{top:68%;left:6%;animation:creature-glide-right 29s linear -6s infinite alternate,ghost-drift 4.4s ease-in-out -2s infinite}
+.ambient-ghost.float-c{top:9%;left:74%;transform:scaleX(-1);animation:creature-glide-left 30s linear -3s infinite alternate,ghost-drift 4s ease-in-out -3s infinite}
+.ambient-ghost.float-d{top:93%;left:52%;animation:creature-glide-right 26s linear -7s infinite alternate,ghost-drift 4.2s ease-in-out -4s infinite}
+@keyframes creature-glide-right{from{translate:0 0}to{translate:calc(90cqw - 100%) 0}}
+@keyframes creature-glide-left{from{translate:0 0}to{translate:calc(-90cqw + 100%) 0}}
 @keyframes ghost-drift{0%,100%{margin-top:0}50%{margin-top:-13px}}
 @media(max-width:600px){
  .ambient-fish{width:clamp(40px,12vw,62px)}
