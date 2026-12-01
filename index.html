@@ -1112,7 +1112,10 @@ function applyPlannedCityStyle(){
   }catch(e){console.warn('No se pudieron dibujar las huellas de los edificios:',e);}
  }
 }
-function showPlannedCity(city){\n plannedMode=true;activePlannedCity=city;detailMode=false;\n applyPlannedCityStyle();\n const panel=document.getElementById('plannedTrips');panel.hidden=false;
+function showPlannedCity(city){
+ plannedMode=true;activePlannedCity=city;detailMode=false;
+ applyPlannedCityStyle();
+ const panel=document.getElementById('plannedTrips');panel.hidden=false;
  document.querySelectorAll('.planned-trip').forEach(card=>card.classList.toggle('is-active',card.dataset.city===city));
  document.querySelectorAll('.planned-city-notebook').forEach(book=>book.classList.toggle('is-active',book.dataset.city===city));
  clearPlannedMap();
