@@ -1100,9 +1100,9 @@ function applyPlannedCityStyle(){
   if((id.includes('waterway')||sourceLayer.includes('waterway'))&&layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.water);glMap.setPaintProperty(layer.id,'line-opacity',1);}
   if(isBuilding){
    glMap.setLayoutProperty(layer.id,'visibility','visible');
-   if(layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color',colors.building);glMap.setPaintProperty(layer.id,'fill-outline-color',colors.outline);glMap.setPaintProperty(layer.id,'fill-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
-   if(layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.outline);glMap.setPaintProperty(layer.id,'line-width',1.35);glMap.setPaintProperty(layer.id,'line-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
-   if(layer.type==='fill-extrusion'){glMap.setPaintProperty(layer.id,'fill-extrusion-color',colors.building);glMap.setPaintProperty(layer.id,'fill-extrusion-opacity',1);glMap.setLayerZoomRange(layer.id,13,24);}
+   if(layer.type==='fill'){glMap.setPaintProperty(layer.id,'fill-color',colors.building);glMap.setPaintProperty(layer.id,'fill-outline-color',colors.outline);glMap.setPaintProperty(layer.id,'fill-opacity',1);glMap.setLayerZoomRange(layer.id,11.5,24);}
+   if(layer.type==='line'){glMap.setPaintProperty(layer.id,'line-color',colors.outline);glMap.setPaintProperty(layer.id,'line-width',1.35);glMap.setPaintProperty(layer.id,'line-opacity',1);glMap.setLayerZoomRange(layer.id,11.5,24);}
+   if(layer.type==='fill-extrusion'){glMap.setPaintProperty(layer.id,'fill-extrusion-color',colors.building);glMap.setPaintProperty(layer.id,'fill-extrusion-opacity',1);glMap.setLayerZoomRange(layer.id,11.5,24);}
   }else if(!isWater&&!isRoad&&layer.type==='fill'&&!id.includes('planned-provinces')){
    glMap.setPaintProperty(layer.id,'fill-color',colors.land);glMap.setPaintProperty(layer.id,'fill-opacity',1);
   }
@@ -1113,9 +1113,9 @@ function applyPlannedCityStyle(){
  const sourceId=buildingLayer?.source||vectorIds.find(id=>id.toLowerCase().includes('openmaptiles'))||vectorIds[0];
  if(sourceId){
   try{
-   if(!glMap.getLayer('planned-city-building-footprints'))glMap.addLayer({id:'planned-city-building-footprints',type:'fill',source:sourceId,'source-layer':'building',minzoom:13,paint:{'fill-color':colors.building,'fill-opacity':1,'fill-outline-color':colors.outline}});
-   if(!glMap.getLayer('planned-city-building-footprint-lines'))glMap.addLayer({id:'planned-city-building-footprint-lines',type:'line',source:sourceId,'source-layer':'building',minzoom:13,paint:{'line-color':colors.outline,'line-width':1.35,'line-opacity':1}});
-   if(!glMap.getLayer('planned-city-building-extrusions'))glMap.addLayer({id:'planned-city-building-extrusions',type:'fill-extrusion',source:sourceId,'source-layer':'building',minzoom:14,paint:{'fill-extrusion-color':colors.building,'fill-extrusion-opacity':1,'fill-extrusion-height':['max',['coalesce',['get','render_height'],['get','height'],8],4],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-vertical-gradient':false}});
+   if(!glMap.getLayer('planned-city-building-footprints'))glMap.addLayer({id:'planned-city-building-footprints',type:'fill',source:sourceId,'source-layer':'building',minzoom:11.5,paint:{'fill-color':colors.building,'fill-opacity':1,'fill-outline-color':colors.outline}});
+   if(!glMap.getLayer('planned-city-building-footprint-lines'))glMap.addLayer({id:'planned-city-building-footprint-lines',type:'line',source:sourceId,'source-layer':'building',minzoom:11.5,paint:{'line-color':colors.outline,'line-width':1.35,'line-opacity':1}});
+   if(!glMap.getLayer('planned-city-building-extrusions'))glMap.addLayer({id:'planned-city-building-extrusions',type:'fill-extrusion',source:sourceId,'source-layer':'building',minzoom:12,paint:{'fill-extrusion-color':colors.building,'fill-extrusion-opacity':1,'fill-extrusion-height':['max',['coalesce',['get','render_height'],['get','height'],8],4],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-vertical-gradient':false}});
   }catch(e){console.warn('No se pudieron dibujar las huellas de los edificios:',e);}
  }
 }
