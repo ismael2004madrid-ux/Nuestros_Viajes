@@ -1082,7 +1082,7 @@ function scrollToPlannedMap(){
 }
 const plannedCityMapColors={background:'#352C3B',land:'#493B4C',water:'#536477',building:'#5B4B5D',outline:'#B08FA8'};
 function applyPlannedCityStyle(){
- if(!glMap.isStyleLoaded())return;
+ if(!glMap.isStyleLoaded()){glMap.once('idle',applyPlannedCityStyle);return;}
  const layers=glMap.getStyle().layers||[],colors=plannedCityMapColors;
  layers.forEach(layer=>{
   const id=(layer.id||'').toLowerCase(),sourceLayer=(layer['source-layer']||'').toLowerCase();
