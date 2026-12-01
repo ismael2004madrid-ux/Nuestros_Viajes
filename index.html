@@ -1073,6 +1073,27 @@ function showPlannedCity(city){
  });
  updatePlannedRoute(city);
  map.fitBounds(bounds,{padding:[45,45],maxZoom:14.5,animate:true});
+ showPlannedPostcard(city);
+}
+const plannedPostcards={
+ madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_madrid.jpg',alt:'Palacio Real de Madrid'},
+ santiago:{title:'Santiago de Compostela',date:'6 DICIEMBRE 2026',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_de_Compostela_Cathedral.jpg',alt:'Catedral de Santiago de Compostela'}
+};
+function showPlannedPostcard(city){
+ const data=plannedPostcards[city],panel=document.getElementById('postcardPanel');
+ panel.innerHTML='<button type="button" class="postcard-close" id="closePostcard" aria-label="Cerrar postal y volver al mapa de España">×</button><div class="postcard"><img src="'+data.image+'" alt="'+data.alt+'" loading="lazy"><div class="postcard-overlay"><div class="postcard-caption"><h3>'+data.title+'</h3><p>'+data.date+' · NUESTRO PRÓXIMO VIAJE</p></div><div class="stamp"><small>POSTAL</small><b>♥</b><small>JUNTOS</small></div></div></div>';
+ panel.classList.add('open');
+ document.getElementById('closePostcard').addEventListener('click',()=>{
+  panel.classList.remove('open');panel.innerHTML='';
+  document.getElementById('plannedTrips').hidden=true;
+  document.querySelectorAll('.planned-trip').forEach(card=>card.classList.remove('is-active'));
+  ['madrid','santiago'].forEach(other=>{
+   plannedLayers[other].forEach(m=>map.removeLayer(m));plannedLayers[other]=[];
+   if(plannedRoutes[other]){map.removeLayer(plannedRoutes[other]);plannedRoutes[other]=null;}
+  });
+  map.closePopup();
+  map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});
+ });
 }
 document.querySelectorAll('.planned-trip').forEach(card=>{
  const city=card.dataset.city,button=card.querySelector('.planned-toggle'),body=card.querySelector('.planned-trip-body');
