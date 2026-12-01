@@ -856,7 +856,27 @@ const stylePalettes={
  arena:{bg:'#A9C9BD',water:'#BDD9D0',land:'#E5E2C8',boundary:'#A8C4B2',accent:'#527D75',highlight:'#F1EBD7'},
  tropical:{bg:'#31BFC4',water:'#48D9D0',land:'#A9F0CF',boundary:'#43BBAE',accent:'#126D70',highlight:'#E1FFF0'}
 };
-const mapPalette=stylePalettes[styleChoice]||null;
+const backgroundOnly=styleChoice==='fondo';
+const mapPalette=backgroundOnly?null:(stylePalettes[styleChoice]||null);
+if(backgroundOnly){
+ document.documentElement.dataset.mapStyle='fondo';
+ const previewStyle=document.createElement('style');
+ previewStyle.textContent=`
+ html,body{background:#176B70!important;color:var(--ink)!important}
+ body{background-image:
+ radial-gradient(ellipse at 18% 18%,rgba(73,202,190,.34) 0%,rgba(73,202,190,0) 43%),
+ radial-gradient(ellipse at 84% 38%,rgba(17,91,103,.38) 0%,rgba(17,91,103,0) 48%),
+ radial-gradient(ellipse at 50% 88%,rgba(38,151,145,.32) 0%,rgba(38,151,145,0) 46%),
+ repeating-radial-gradient(ellipse at 30% 45%,rgba(220,255,242,.025) 0 1px,transparent 1px 7px),
+ linear-gradient(135deg,#155C66 0%,#1D8586 48%,#155E69 100%)!important;
+ background-attachment:fixed!important}
+ .layout{background:transparent!important}
+ .map-wrap{background:rgba(22,102,108,.16)!important}
+ #map,.leaflet-container,.maplibregl-canvas-container,.maplibregl-canvas{background:transparent!important}
+ .route-map,#routeMap,#routeMap.leaflet-container,#routeMap .maplibregl-canvas-container,#routeMap .maplibregl-canvas{background:#176B70!important}
+ `;
+ document.head.appendChild(previewStyle);
+}
 if(mapPalette){
  document.documentElement.dataset.mapStyle=styleChoice;
  const previewStyle=document.createElement('style');
