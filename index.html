@@ -324,11 +324,11 @@ body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-inde
 
 /* Criaturas marinas ambientales: siempre visibles dentro del ancho de la página */
 .ambient-creatures{position:absolute!important;inset:0;z-index:2!important;height:100%;overflow:visible;pointer-events:none}
-/* En el detalle, las criaturas se dibujan sobre el fondo translúcido del panel y bajo sus módulos */
+/* En el detalle, las criaturas quedan por delante de los módulos para que no se oculten */
 .trip-details{position:relative}
-.trip-details>.ambient-creatures{z-index:1!important;height:auto!important;bottom:0!important}
+.trip-details>.ambient-creatures{z-index:20!important;height:auto!important;bottom:0!important}
 .trip-details>.modal-body{position:relative;z-index:2;background:transparent}
-.trip-details>.ambient-creatures img{z-index:1}
+.trip-details>.ambient-creatures img{z-index:21!important}
 
 .ambient-creatures img{position:absolute;display:none;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.88;will-change:translate}
 .ambient-fish.swim-a,.ambient-ghost.float-a{display:block!important}
