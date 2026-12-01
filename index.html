@@ -295,6 +295,10 @@
 }
 
 
+/* Las criaturas pueden salir del encuadre sin ensanchar el documento */
+html{max-width:100%;overflow-x:clip}
+body{max-width:100%;overflow-x:clip}
+
 /* Capas: criaturas detrás del contenido, pero por encima del fondo; el mapa queda por delante */
 body{position:relative;isolation:isolate}
 body > :not(.ambient-fireflies):not(.ambient-creatures){position:relative;z-index:3}
