@@ -388,7 +388,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-stop small{display:block;margin-top:4px;color:#39777D;font:10px/1.45 Domine,Georgia,serif}
 .planned-stop.is-done strong{text-decoration:line-through;opacity:.66}
 .planned-mission{display:block;margin-top:5px;color:#24515A;font:italic 10px/1.45 Domine,Georgia,serif}
-.planned-progress{margin-top:12px;text-align:right;color:var(--muted);font:10px Arial,sans-serif}
+.planned-route-control{margin:15px 2px 3px;padding:11px 13px 10px;border-radius:10px;background:rgba(233,255,255,.52)}.planned-route-control label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#24515A;font:italic 11px Domine,Georgia,serif}.planned-route-control output{font:10px Arial,sans-serif;color:#39777D;text-align:right}.planned-route-control input{display:block;width:100%;margin:0;accent-color:#287E8A;cursor:pointer}.planned-progress{margin-top:12px;text-align:right;color:var(--muted);font:10px Arial,sans-serif}
 .planned-map-hint{text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;margin:8px 0 0}
 @media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:20px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
 </style></head>
@@ -400,10 +400,10 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 <section class="planned-trips" id="plannedTrips" aria-label="Próximos viajes" hidden>
  <div class="planned-intro"><h2>Los viajes que nos esperan</h2><p>Marcáis cada parada cuando la hayáis visitado y el recorrido se irá completando en el mapa.</p></div>
  <section class="planned-city-notebook" data-city="madrid"><button type="button" class="planned-notebook-cover"><span><strong>Lo que nos espera en Madrid</strong><small>Abrir nuestro cuaderno ↓</small></span><span class="planned-notebook-stamp">✦</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Madrid</span><p>Hacer una foto al atardecer y otra al amanecer de Madrid.</p></div></section>
- <article class="planned-trip" data-city="madrid" data-plan="madrid-day5"><header class="planned-trip-head"><div><h3>Madrid · primera visita</h3><p>SÁBADO 5 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 16:30 a Estación Sur y salida hacia Santiago a las 00:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay5Stops"></div><div class="planned-progress" id="madridDay5Progress"></div></div></article>
- <article class="planned-trip" data-city="madrid" data-plan="madrid-day7"><header class="planned-trip-head"><div><h3>Madrid · segunda visita</h3><p>LUNES 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 06:30 y salida hacia Cartagena a las 12:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay7Stops"></div><div class="planned-progress" id="madridDay7Progress"></div></div></article>
+ <article class="planned-trip" data-city="madrid" data-plan="madrid-day5"><header class="planned-trip-head"><div><h3>Madrid · primera visita</h3><p>SÁBADO 5 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 16:30 a Estación Sur y salida hacia Santiago a las 00:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay5Stops"></div><div class="planned-route-control"><label for="madridDay5RouteSlider"><span>Recorrer la ruta</span><output id="madridDay5RouteLabel">1 / 13 · Estación Sur · inicio</output></label><input id="madridDay5RouteSlider" type="range" min="0" max="12" step="1" value="0"></div><div class="planned-progress" id="madridDay5Progress"></div></div></article>
+ <article class="planned-trip" data-city="madrid" data-plan="madrid-day7"><header class="planned-trip-head"><div><h3>Madrid · segunda visita</h3><p>LUNES 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 06:30 y salida hacia Cartagena a las 12:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay7Stops"></div><div class="planned-route-control"><label for="madridDay7RouteSlider"><span>Recorrer la ruta</span><output id="madridDay7RouteLabel">1 / 6 · Estación Sur · inicio</output></label><input id="madridDay7RouteSlider" type="range" min="0" max="5" step="1" value="0"></div><div class="planned-progress" id="madridDay7Progress"></div></div></article>
  <section class="planned-city-notebook" data-city="santiago"><button type="button" class="planned-notebook-cover"><span><strong>Lo que nos espera en Santiago</strong><small>Abrir nuestro cuaderno ↓</small></span><span class="planned-notebook-stamp">✦</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Santiago</span><p>Asistir juntos a la misa del peregrino.</p></div></section>
- <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
+ <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-route-control"><label for="santiagoRouteSlider"><span>Recorrer la ruta</span><output id="santiagoRouteLabel">1 / 16 · Estación de autobuses · inicio</output></label><input id="santiagoRouteSlider" type="range" min="0" max="15" step="1" value="0"></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
  <p class="planned-map-hint">Tocad cualquier punto del mapa para ver una fotografía del lugar.</p>
 </section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
@@ -1017,6 +1017,7 @@ const santiagoPlannedMarker=L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndex
 const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=520';
 const plannedTrips={
  'madrid-day5':[
+  {name:'Estación Sur · inicio',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación Sur de Autobuses Madrid.jpg')},
   {name:'Parque Enrique Tierno Galván',coords:[40.3919,-3.6848],photo:commonsPhoto('Parque-tierno-galvan.jpg')},
   {name:'Matadero Madrid',coords:[40.3914,-3.6975],photo:commonsPhoto('Matadero Madrid.jpg')},
   {name:'Madrid Río',coords:[40.4015,-3.7110],photo:commonsPhoto('Madrid Rio.jpg')},
@@ -1027,15 +1028,19 @@ const plannedTrips={
   {name:'Puerta del Sol',coords:[40.4169,-3.7035],photo:commonsPhoto('Madrid Puerta del Sol (49882844202).jpg')},
   {name:'Plaza Mayor',coords:[40.4155,-3.7074],photo:commonsPhoto('Madrid Plaza Mayor (48733706273).jpg')},
   {name:'Palacio Real',coords:[40.4179,-3.7140],photo:commonsPhoto('Palacio_Real_de_madrid.jpg')},
-  {name:'Catedral de la Almudena',coords:[40.4154,-3.7145],photo:commonsPhoto('Catedral de la Almudena en Madrid.jpg')}
+  {name:'Catedral de la Almudena',coords:[40.4154,-3.7145],photo:commonsPhoto('Catedral de la Almudena en Madrid.jpg')},
+  {name:'Estación Sur · final',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación Sur de Autobuses Madrid.jpg')}
  ],
  'madrid-day7':[
+  {name:'Estación Sur · inicio',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación Sur de Autobuses Madrid.jpg')},
   {name:'Parque Enrique Tierno Galván',coords:[40.3919,-3.6848],photo:commonsPhoto('Parque-tierno-galvan.jpg')},
   {name:'Parque del Retiro',coords:[40.4153,-3.6830],photo:commonsPhoto('Madrid Parque del Retiro (48770760707).jpg')},
   {name:'Estanque Grande del Retiro',coords:[40.4171,-3.6830],photo:commonsPhoto('Madrid Parque del Retiro (48770760707).jpg')},
-  {name:'Puerta de Alcalá',coords:[40.4201,-3.6888],photo:commonsPhoto('Madrid- Puerta de Alcalá - 51454836861.jpg')}
+  {name:'Puerta de Alcalá',coords:[40.4201,-3.6888],photo:commonsPhoto('Madrid- Puerta de Alcalá - 51454836861.jpg')},
+  {name:'Estación Sur · final',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación Sur de Autobuses Madrid.jpg')}
  ],
  santiago:[
+  {name:'Estación de autobuses · inicio',coords:[42.8877,-8.5428],photo:commonsPhoto('Estación de autobuses de Santiago de Compostela.jpg')},
   {name:'Parque da Alameda',coords:[42.8755,-8.5480],photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
   {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],photo:commonsPhoto('Obradoiro (53172519389).jpg')},
   {name:'Praza das Praterías',coords:[42.8801,-8.5445],photo:commonsPhoto('Praza de Praterías, Santiago de Compostela.jpg')},
@@ -1049,20 +1054,34 @@ const plannedTrips={
   {name:'Barrio de San Pedro',coords:[42.8814,-8.5360],photo:commonsPhoto('Rúa do Franco, Santiago de Compostela.jpg')},
   {name:'Praza de Cervantes',coords:[42.8812,-8.5440],photo:commonsPhoto('Praza de Cervantes.jpg')},
   {name:'Rúa do Vilar y Rúa Nova',coords:[42.8798,-8.5440],photo:commonsPhoto('Músicos, rúa do Vilar, Santiago de Compostela.jpg')},
-  {name:'Parque de Belvís',coords:[42.8777,-8.5390],photo:commonsPhoto('Belvís (49573473467).jpg')}
+  {name:'Parque de Belvís',coords:[42.8777,-8.5390],photo:commonsPhoto('Belvís (49573473467).jpg')},
+  {name:'Estación de autobuses · final',coords:[42.8877,-8.5428],photo:commonsPhoto('Estación de autobuses de Santiago de Compostela.jpg')}
  ]
 };
 const plannedCityPlans={madrid:['madrid-day5','madrid-day7'],santiago:['santiago']};
 const plannedState={'madrid-day5':new Set(),'madrid-day7':new Set(),santiago:new Set()};
 const plannedLayers={madrid:[],santiago:[]},plannedRoutes={'madrid-day5':[],'madrid-day7':[],santiago:[]},plannedBaseRoutes={'madrid-day5':null,'madrid-day7':null,santiago:null};
+const plannedSliderIds={'madrid-day5':['madridDay5RouteSlider','madridDay5RouteLabel'],'madrid-day7':['madridDay7RouteSlider','madridDay7RouteLabel'],santiago:['santiagoRouteSlider','santiagoRouteLabel']};
 let plannedMode=false,activePlannedCity=null;
 try{
- const oldMadrid=JSON.parse(localStorage.getItem('nuestros-viajes-madrid-2026')||'[]');
- if(Array.isArray(oldMadrid)){oldMadrid.forEach(i=>{if(i>=0&&i<=10)plannedState['madrid-day5'].add(i);if(i>=11&&i<=13)plannedState['madrid-day7'].add(i-10);});}
- ['madrid-day5','madrid-day7','santiago'].forEach(key=>{const saved=JSON.parse(localStorage.getItem('nuestros-viajes-'+key+'-2026')||'[]');if(Array.isArray(saved))saved.forEach(n=>plannedState[key].add(n));});
+ const migrationKey='nuestros-viajes-routes-v2-migrated',keys=['madrid-day5','madrid-day7','santiago'];
+ if(localStorage.getItem(migrationKey)!=='1'){
+  const oldMadrid=JSON.parse(localStorage.getItem('nuestros-viajes-madrid-2026')||'[]');
+  if(Array.isArray(oldMadrid))oldMadrid.forEach(i=>{if(i>=0&&i<=10)plannedState['madrid-day5'].add(i+1);if(i>=11&&i<=13)plannedState['madrid-day7'].add(i-9);});
+  keys.forEach(key=>{const saved=JSON.parse(localStorage.getItem('nuestros-viajes-'+key+'-2026')||'[]');if(Array.isArray(saved))saved.forEach(n=>plannedState[key].add(n+1));});
+  keys.forEach(key=>localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]])));
+  localStorage.setItem(migrationKey,'1');
+ }else{
+  keys.forEach(key=>{const saved=JSON.parse(localStorage.getItem('nuestros-viajes-'+key+'-2026')||'[]');if(Array.isArray(saved))saved.forEach(n=>plannedState[key].add(n));});
+ }
 }catch(e){console.warn('No se pudo recuperar el progreso de los viajes',e);}
+function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
+function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+place.name;if(map)map.flyTo(place.coords,map.getZoom(),{animate:true,duration:.85});}
+function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
 function refreshPlannedTrip(key){
  const ids={'madrid-day5':['madridDay5Stops','madridDay5Progress'],'madrid-day7':['madridDay7Stops','madridDay7Progress'],santiago:['santiagoStops','santiagoProgress']},items=plannedTrips[key],list=document.getElementById(ids[key][0]),progress=document.getElementById(ids[key][1]);if(!list)return;
+ const sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),sliderOutput=document.getElementById(sliderIds[1]),initialIndex=lastVisitedIndex(key);
+ if(slider){slider.max=String(items.length-1);slider.value=String(initialIndex);slider.addEventListener('input',()=>focusPlannedStop(key,Number(slider.value)));if(sliderOutput)sliderOutput.textContent=(initialIndex+1)+' / '+items.length+' · '+items[initialIndex].name;}
  list.innerHTML='';
  items.forEach((place,index)=>{
   const label=document.createElement('label');label.className='planned-stop'+(plannedState[key].has(index)?' is-done':'');
@@ -1110,7 +1129,8 @@ function showPlannedCity(city){
  });
  keys.forEach(updatePlannedRoute);
  const bounds=L.latLngBounds(allItems.map(p=>p.coords));map.invalidateSize();
- requestAnimationFrame(()=>{if(city==='madrid')map.once('moveend',()=>map.setZoom(Math.min(map.getZoom()+1.8,16.8),{animate:true}));map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
+ const focusStop=initialCityFocus(city);
+ requestAnimationFrame(()=>{map.once('moveend',()=>map.setView(focusStop.coords,Math.min(map.getZoom()+1.8,16.8),{animate:true}));map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
 }
 const plannedPostcards={
  madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_madrid.jpg',alt:'Palacio Real de Madrid'},
