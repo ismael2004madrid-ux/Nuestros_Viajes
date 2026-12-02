@@ -1171,15 +1171,15 @@ if(buildingSourceId){
 }const backgroundLayer=layers.find(layer=>layer.type==='background');if(backgroundLayer){glMap.setPaintProperty(backgroundLayer.id,'background-color',mapPalette?.bg||'#A8E7EA');glMap.setPaintProperty(backgroundLayer.id,'background-opacity',backgroundOnly?0:1);}if(mapVariant==='sin-carreteras'){try{glMap.addSource('surrounding-country-borders',{type:'geojson',data:'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson'});glMap.addLayer({id:'surrounding-country-borders-line',type:'line',source:'surrounding-country-borders',filter:['in',['get','ADMIN'],['literal',['France','Portugal','Morocco','Western Sahara','Mauritania','Algeria']]],paint:{'line-color':'#83CFCB','line-width':1.35,'line-opacity':0.78}});}catch(e){console.warn('No se pudieron cargar los contornos de Francia, Portugal y África:',e);}}});
 const attribution=L.control.attribution({prefix:false,position:'bottomright'}).addTo(map);attribution.addAttribution('© OpenFreeMap · © OpenMapTiles · © OpenStreetMap');
 const stops=[
-{name:'Templete de los Jardinillos',coords:[38.9971,-1.8665],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Templete_de_los_jardinillos_Albacete.JPG'},
+{name:'Templete de los Jardinillos',coords:[38.9971,-1.8665],photo:'assets/optimized/2a3ab35cbc149381.webp'},
 {name:'Catedral de Albacete',coords:[38.9943,-1.8558],photo:'assets/optimized/ec1c607c7cad7f99.webp'},
 {name:'Museo de la Cuchillería',coords:[38.9941,-1.8564],photo:'assets/optimized/b17747af8b4c5963.webp'},
-{name:'Casco antiguo',coords:[38.9947,-1.8580],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_del_Altozano_de_Albacete.JPG'},
+{name:'Casco antiguo',coords:[38.9947,-1.8580],photo:'assets/optimized/29198d62cc174c7d.webp'},
 {name:'Bowling Pleno',coords:[38.9956,-1.8553],photo:'assets/optimized/4db2382d8f6e8033.webp'},
-{name:'Parque Abelardo Sánchez',coords:[38.9914,-1.8627],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_Abelardo_S%C3%A1nchez_%2877996%29.jpg'}
+{name:'Parque Abelardo Sánchez',coords:[38.9914,-1.8627],photo:'assets/optimized/10d910e778694aee.webp'}
 ];
 const home=[37.6257,-0.9966], cityCenter=[stops.reduce((a,s)=>a+s.coords[0],0)/stops.length,stops.reduce((a,s)=>a+s.coords[1],0)/stops.length];
-const photo='https://commons.wikimedia.org/wiki/Special:FilePath/Templete_de_los_jardinillos_Albacete.JPG';
+const photo='assets/optimized/2a3ab35cbc149381.webp';
 let routeLayers=[],markers=[],selectedMarker=null,detailMode=false,provinceLayer=null;
 function icon(kind){return L.divIcon({className:'',html:'<div class="pin '+kind+'"></div>',iconSize:kind==='selected'?[17,17]:[11,11],iconAnchor:kind==='selected'?[8,8]:[5,5]})}
 const cityIcon=L.divIcon({className:'',html:'<div class="map-heart-pin" aria-label="Albacete"><svg viewBox="0 0 40 48" role="img" aria-hidden="true"><path d="M20 2.5C10.7 2.5 3.2 9.9 3.2 19.1c0 12.1 16.8 26.4 16.8 26.4s16.8-14.3 16.8-26.4C36.8 9.9 29.3 2.5 20 2.5Z" fill="#287E8A" stroke="#E9FFFF" stroke-width="2"/><path d="M20 31.2 11.6 23c-5.3-5.3 2.4-12.5 8.4-6.5 6-6 13.7 1.2 8.4 6.5L20 31.2Z" fill="#FFFFFF"/></svg></div>',iconSize:[40,48],iconAnchor:[20,47]});
@@ -1414,8 +1414,8 @@ function showPlannedCity(city){
  requestAnimationFrame(()=>{map.once('moveend',()=>{map.setView(focusStop.coords,Math.min(map.getZoom()+1.8,16.8),{animate:true});const focusKey=keys.find(key=>plannedTrips[key].includes(focusStop))||keys[0];openFocusedPlannedPlace(focusKey,plannedTrips[focusKey].indexOf(focusStop),focusStop);});map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);mountPlannedRouteDock(city);setTimeout(scrollToPlannedMap,220);});
 }
 const plannedPostcards={
- madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026 · 2 DÍAS',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_madrid.jpg',alt:'Palacio Real de Madrid'},
- santiago:{title:'Santiago de Compostela',date:'6 DICIEMBRE 2026 · 1 DÍA',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_de_Compostela_Cathedral.jpg',alt:'Catedral de Santiago de Compostela'}
+ madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026 · 2 DÍAS',image:'assets/optimized/bbef5627f2e01226.webp',alt:'Palacio Real de Madrid'},
+ santiago:{title:'Santiago de Compostela',date:'6 DICIEMBRE 2026 · 1 DÍA',image:'assets/optimized/2bfce505d9f083ff.webp',alt:'Catedral de Santiago de Compostela'}
 };
 function showPlannedPostcard(city){
  const data=plannedPostcards[city],panel=document.getElementById('postcardPanel');
