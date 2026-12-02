@@ -83,13 +83,16 @@ for url in sorted(direct_urls):
         html = html.replace(url, local)
 
 # Replace the Commons helper with a local lookup and a safe remote fallback for any skipped file.
-old = "const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960';"
 mapping = "const optimizedCommons=" + json.dumps(commons_map, ensure_ascii=False) + ";"
 new = mapping + "\nconst commonsPhoto=file=>optimizedCommons[file]||('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960');"
+old = "const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960';"
 if old in html:
     html = html.replace(old, new)
 else:
-    raise SystemExit("Could not locate commonsPhoto helper; refusing to rewrite index.html.")
+    pattern = r"const optimizedCommons=\{.*?\};\\nconst commonsPhoto=file=>[^\n]*;"
+    html, count = re.subn(pattern, lambda _: new, html, count=1)
+    if count != 1:
+        raise SystemExit("Could not locate existing Commons image map; refusing to rewrite index.html.")
 
 INDEX.write_text(html, encoding="utf-8")
 print(f"Converted {sum(1 for value in converted.values() if value.startswith('assets/'))} images; {len(failed)} kept external.")
