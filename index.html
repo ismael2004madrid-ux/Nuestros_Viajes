@@ -1356,13 +1356,12 @@ const plannedTrips={
   {name:'Parque Enrique Tierno Galván',coords:[40.3919,-3.6848],time:'17:00–17:50',photo:commonsPhoto('Parque-tierno-galvan.jpg')},
   {name:'Matadero Madrid',coords:[40.3914,-3.6975],time:'17:50–18:20',photo:commonsPhoto('Matadero Madrid.jpg')},
   {name:'Madrid Río',coords:[40.4015,-3.7110],time:'18:20–19:30',photo:commonsPhoto('Madrid Rio.jpg')},
-  {name:'Fuente de Cibeles',coords:[40.4193,-3.6931],time:'19:30–20:10',photo:commonsPhoto('Madrid Palacio de Cibeles (54359974024).jpg')},
-  {name:'Gran Vía',coords:[40.4201,-3.7057],time:'20:10–20:35',photo:commonsPhoto('Madrid Metropolis1.jpg')},
-  {name:'Callao',coords:[40.4202,-3.7058],time:'20:35–21:00',photo:commonsPhoto('Madrid Plaza del Callao (54360007918).jpg')},
-  {name:'Puerta del Sol',coords:[40.4169,-3.7035],time:'21:00–21:20',photo:commonsPhoto('Madrid Puerta del Sol (49882844202).jpg')},
-  {name:'Plaza Mayor',coords:[40.4155,-3.7074],time:'21:20–21:50',photo:commonsPhoto('Madrid Plaza Mayor (48733706273).jpg')},
-  {name:'Palacio Real',coords:[40.4179,-3.7140],time:'21:50–22:20',photo:commonsPhoto('Palacio_Real_de_madrid.jpg')},
-  {name:'Catedral de la Almudena',coords:[40.4154,-3.7145],time:'22:20–00:00',photo:commonsPhoto('Catedral de la Almudena en Madrid.jpg')},
+  {name:'Plaza Mayor',coords:[40.4155,-3.7074],time:'19:30–20:00',photo:commonsPhoto('Madrid Plaza Mayor (48733706273).jpg')},
+  {name:'Puerta del Sol',coords:[40.4169,-3.7035],time:'20:00–20:20',photo:commonsPhoto('Madrid Puerta del Sol (49882844202).jpg')},
+  {name:'Callao',coords:[40.4202,-3.7058],time:'20:20–20:45',photo:commonsPhoto('Madrid Plaza del Callao (54360007918).jpg')},
+  {name:'Gran Vía',coords:[40.4201,-3.7057],time:'20:45–21:20',photo:commonsPhoto('Madrid Metropolis1.jpg')},
+  {name:'Palacio Real',coords:[40.4179,-3.7140],time:'21:20–21:50',photo:commonsPhoto('Palacio_Real_de_madrid.jpg')},
+  {name:'Catedral de la Almudena',coords:[40.4154,-3.7145],time:'21:50–00:00',photo:commonsPhoto('Catedral de la Almudena en Madrid.jpg')},
   {name:'Estación Sur · final',coords:[40.3952,-3.6695],time:'00:00–00:30',photo:commonsPhoto('Estación sur de autobuses Madrid.jpg')}
  ],
  'madrid-day7':[
@@ -1370,8 +1369,9 @@ const plannedTrips={
   {name:'Parque Enrique Tierno Galván',coords:[40.3919,-3.6848],time:'07:00–09:00',photo:commonsPhoto('Parque-tierno-galvan.jpg')},
   {name:'Parque del Retiro',coords:[40.4153,-3.6830],time:'09:00–09:50',photo:commonsPhoto('Madrid Parque del Retiro (48770760707).jpg')},
   {name:'Estanque Grande del Retiro',coords:[40.4171,-3.6830],time:'09:50–10:20',photo:commonsPhoto('Madrid Parque del Retiro (48770760707).jpg')},
-  {name:'Puerta de Alcalá',coords:[40.4201,-3.6888],time:'10:20–11:50',photo:commonsPhoto('Madrid- Puerta de Alcalá - 51454836861.jpg')},
-  {name:'Estación Sur · final',coords:[40.3952,-3.6695],time:'11:50–12:30',photo:commonsPhoto('Estación sur de autobuses Madrid.jpg')}
+  {name:'Puerta de Alcalá',coords:[40.4201,-3.6888],time:'10:20–10:45',photo:commonsPhoto('Madrid- Puerta de Alcalá - 51454836861.jpg')},
+  {name:'Fuente de Cibeles',coords:[40.4193,-3.6931],time:'10:45–11:05',photo:commonsPhoto('Madrid Palacio de Cibeles (54359974024).jpg')},
+  {name:'Estación Sur · final',coords:[40.3952,-3.6695],time:'11:05–12:00',photo:commonsPhoto('Estación sur de autobuses Madrid.jpg')}
  ],
  santiago:[
   {name:'Estación de autobuses · inicio',coords:[42.8877,-8.5428],time:'09:00–09:35',photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')},
@@ -1439,8 +1439,15 @@ try{const migration='nuestros-viajes-santiago-schedule-v1';if(localStorage.getIt
  localStorage.setItem('nuestros-viajes-santiago-2026',JSON.stringify([...plannedState.santiago]));
  localStorage.setItem(migration,'1');
 }}catch(e){console.warn('No se pudo adaptar el progreso de Santiago a la nueva ruta',e);}
+// Reasignar las marcas guardadas de Madrid al nuevo orden y trasladar Cibeles al 7 de diciembre.
+try{const migration='nuestros-viajes-madrid-cibeles-2026-12-v1';if(localStorage.getItem(migration)!=='1'){
+ const remap=(key,map)=>{const next=new Set();plannedState[key].forEach(i=>{if(Object.prototype.hasOwnProperty.call(map,i)&&map[i]!==null)next.add(map[i]);});plannedState[key].clear();next.forEach(i=>plannedState[key].add(i));localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));};
+ remap('madrid-day5',{0:0,1:1,2:2,3:3,4:null,5:7,6:6,7:5,8:4,9:8,10:9,11:10});
+ remap('madrid-day7',{0:0,1:1,2:2,3:3,4:4,5:6});
+ localStorage.setItem(migration,'1');
+}}catch(e){console.warn('No se pudo adaptar el progreso de Madrid a la nueva ruta',e);}
 function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
-const plannedArrivalTimes={'madrid-day5':['16:30','17:00','17:50','18:20','19:30','20:10','20:35','21:00','21:20','21:50','22:20','00:00'],'madrid-day7':['06:30','07:00','09:00','09:50','10:20','11:50'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
+const plannedArrivalTimes={'madrid-day5':['16:30','17:00','17:50','18:20','19:30','20:00','20:20','20:45','21:20','21:50','00:00'],'madrid-day7':['06:30','07:00','09:00','09:50','10:20','10:45','11:05'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
 function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San Martiño Pinario'?'Praza da Inmaculada':place.name;}
 function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta'),place=plannedTrips[key]?.[index];if(eta)eta.textContent=place?.time?'Horario de visita: '+place.time:'Hora estimada de llegada: '+(plannedArrivalTimes[key]?.[index]||'—');}
 function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;let targetZoom=plannedCityZoom||map?.getZoom()||null;if(walkingNav.active&&!walkingSameDestination(place,walkingNav.destination)){targetZoom=walkingNav.cityZoom||targetZoom;stopWalkingNavigation(true,false);}const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,targetZoom||map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
