@@ -89,7 +89,7 @@ old = "const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:File
 if old in html:
     html = html.replace(old, new)
 else:
-    pattern = r"const optimizedCommons=\{.*?\};\\nconst commonsPhoto=file=>[^\n]*;"
+    pattern = r"const optimizedCommons=\{[\s\S]*?\};\s*const commonsPhoto=file=>[^\n]*;"
     html, count = re.subn(pattern, lambda _: new, html, count=1)
     if count != 1:
         raise SystemExit("Could not locate existing Commons image map; refusing to rewrite index.html.")
