@@ -1229,7 +1229,7 @@ async function walkingFetchRoute(origin){
  const data=await response.json();if(!walkingNav.active||!walkingNav.destination)return;if(data.code!=='Ok'||!data.routes?.length)throw new Error('No se ha encontrado un camino peatonal hasta ese lugar.');
  const route=data.routes[0],latlngs=route.geometry.coordinates.map(c=>[c[1],c[0]]);
  if(walkingNav.routeLayer)map.removeLayer(walkingNav.routeLayer);
- walkingNav.routeLayer=L.polyline(latlngs,{color:'#D16B62',weight:5,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(map);
+ walkingNav.routeLayer=L.polyline(latlngs,{color:'#E2A36B',weight:5,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(map);
  walkingNav.steps=route.legs?.[0]?.steps||[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=origin.slice();walkingNav.lastRerouteAt=Date.now();walkingNav.lastSpoken='';walkingNav.routeDuration=route.duration||0;walkingNav.routeDistance=route.distance||0;
  walkingUpdateEta();
  walkingNavEls.google.hidden=false;walkingNavEls.google.onclick=()=>window.open(walkingGoogleUrl(),'_blank','noopener');
