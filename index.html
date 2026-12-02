@@ -900,6 +900,7 @@ function renderMemory(person){
    if(event.key==='Enter'&&event.shiftKey&&area.value.split('\n').length>=2){event.preventDefault();}
   });
   area.addEventListener('input',()=>{const lines=area.value.split('\n');if(lines.length>2){area.value=lines.slice(0,2).join('\n');}});
+  area.addEventListener('blur',()=>{if(area.value.trim()&&area.value.trim()!==reflectionState[question][person].text.trim())saveReflection(question,person,area.value);});
   content.appendChild(area);edit.hidden=true;
   
  }else{content.textContent=state.text;edit.hidden=false;}
@@ -955,6 +956,7 @@ tripNotebookToggle.addEventListener('click',()=>{
  tripNotebookToggle.classList.add('is-open');tripNotebookToggle.setAttribute('aria-expanded','true');
  showNotebookPage(0,false);tripNotebookPages.hidden=false;
  document.getElementById('tripNotebookOpenLabel').textContent='Nuestro cuaderno';
+ loadTripReflections();
 });
 tripNotebookQuestions.forEach(page=>page.addEventListener('click',()=>{if(page.classList.contains('is-turned')&&tripNotebookToggle.getAttribute('aria-expanded')==='true')closeTripNotebook();}));
 document.getElementById('tripNotebookClose').addEventListener('click',closeTripNotebook);
@@ -996,15 +998,18 @@ function renderReflection(question,person){
  }else{content.textContent=state.text;edit.hidden=false;}
 }
 async function saveReflection(question,person,value){
- await ensureCalendarDb();
  const answer=value.trim();if(!answer)return;
- if(answer.length>240||answer.split('\n').length>2)return;
+ if(answer.length>240||answer.split('\\n').length>2)return;
  const article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]');
  const status=row.querySelector('.trip-reflection-status');
  try{
+  if(status)status.textContent='Guardando…';
+  await ensureCalendarDb();
   const {error}=await calendarDb.from('trip_reflections').upsert({trip_id:TRIP_REFLECTION_ID,question_id:question,person_id:person,answer,updated_at:new Date().toISOString()},{onConflict:'trip_id,question_id,person_id'});
   if(error)throw error;
   reflectionState[question][person]={text:answer,editing:false};renderReflection(question,person);
+  const updatedRow=document.querySelector('.trip-reflection-question[data-question="'+question+'"] .trip-reflection-row[data-person="'+person+'"]');
+  const updatedStatus=updatedRow?.querySelector('.trip-reflection-status');if(updatedStatus)updatedStatus.textContent='Guardado';
  }catch(error){console.error('No se pudo guardar la respuesta:',error);if(status)status.textContent='No se pudo guardar. Inténtalo de nuevo.';}
 }
 document.querySelectorAll('.trip-reflection-question').forEach(article=>{
