@@ -1076,7 +1076,7 @@ try{
  }
 }catch(e){console.warn('No se pudo recuperar el progreso de los viajes',e);}
 function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
-function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+place.name;if(map)map.flyTo(place.coords,map.getZoom(),{animate:true,duration:.85});}
+function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+place.name;if(map)map.setView(place.coords,map.getZoom(),{animate:false});}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
 function refreshPlannedTrip(key){
  const ids={'madrid-day5':['madridDay5Stops','madridDay5Progress'],'madrid-day7':['madridDay7Stops','madridDay7Progress'],santiago:['santiagoStops','santiagoProgress']},items=plannedTrips[key],list=document.getElementById(ids[key][0]),progress=document.getElementById(ids[key][1]);if(!list)return;
