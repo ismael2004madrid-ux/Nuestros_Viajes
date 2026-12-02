@@ -537,6 +537,8 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 }
 #plannedTrips .planned-notebook-stamp{top:57%!important}
 
+/* Subir ligeramente el corazón del sobre de misión para centrarlo ópticamente. */
+#plannedTrips .planned-notebook-stamp{top:50%!important}
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt=""><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt=""></div>
@@ -1191,7 +1193,6 @@ const plannedTrips={
   {name:'Praza da Quintana',coords:[42.8804,-8.5440],photo:commonsPhoto('Praza da Quintana.jpg')},
   {name:'Praza da Inmaculada y San Martiño Pinario',coords:[42.8813,-8.5450],photo:commonsPhoto('Fachada del Monasterio de San Martín Pinario, Santiago de Compostela.jpg')},
   {name:'Iglesia de San Agustín',coords:[42.8811,-8.5410],photo:'https://www.turismo.gal/osdam/filestore/9/6/3/8/9_f475325aa450eca/96389scr_31f00e0391c13d8.jpg'},
-  {name:'Mercado de Abastos',coords:[42.8794,-8.5430],photo:commonsPhoto('2026. Mercado de Abastos de Santiago de Compostela. Galiza-2.jpg')},
   {name:'Iglesia de San Fiz de Solovio (exterior)',coords:[42.8794,-8.5417],photo:commonsPhoto('Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg')},
   {name:'Museo do Pobo Galego',coords:[42.8822,-8.5380],photo:commonsPhoto('Museo do Pobo Galego, Santiago de Compostela.jpg')},
   {name:'Centro Galego de Arte Contemporánea',coords:[42.8833,-8.5390],photo:commonsPhoto('CGAC Santiago de Compostela.jpg')},
@@ -1229,8 +1230,15 @@ try{const migration='nuestros-viajes-routes-v3-migrated';if(localStorage.getItem
  ['madrid-day5','madrid-day7','santiago'].forEach(key=>localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]])));
  localStorage.setItem(migration,'1');}}
 catch(e){console.warn('No se pudo migrar el progreso de las rutas',e);}
+// Ajustar el progreso de Santiago al retirar el Mercado de Abastos de la ruta.
+try{const migration='nuestros-viajes-routes-v4-market-removed';if(localStorage.getItem(migration)!=='1'){
+ const shifted=new Set();plannedState.santiago.forEach(i=>{if(i<7)shifted.add(i);else if(i>7)shifted.add(i-1);});
+ plannedState.santiago.clear();shifted.forEach(i=>plannedState.santiago.add(i));
+ localStorage.setItem('nuestros-viajes-santiago-2026',JSON.stringify([...plannedState.santiago]));
+ localStorage.setItem(migration,'1');
+}}catch(e){console.warn('No se pudo ajustar el progreso de Santiago',e);}
 function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
-const plannedArrivalTimes={'madrid-day5':['16:30','17:35','18:20','19:00','20:00','20:35','20:50','21:10','21:25','22:00','22:15','23:50'],'madrid-day7':['06:30','07:15','08:20','09:00','09:40','12:00'],santiago:['09:00','09:40','10:10','10:25','10:40','10:55','11:20','12:45','13:00','13:30','14:15','15:00','15:45','16:30','17:00','17:30','18:30','20:45']};
+const plannedArrivalTimes={'madrid-day5':['16:30','17:10','18:30','19:20','20:35','21:20','21:50','22:10','22:30','23:05','23:25','00:00'],'madrid-day7':['06:30','07:00','09:30','10:10','10:50','11:50'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
 function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San Martiño Pinario'?'Praza da Inmaculada':place.name;}
 function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta');if(eta)eta.textContent=plannedArrivalTimes[key]?.[index]||'—';}
 function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
