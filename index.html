@@ -546,7 +546,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 #plannedTrips .planned-notebook-stamp{top:51%!important}
 
 /* Navegación a pie con ubicación en tiempo real */
-.walking-nav{position:absolute;z-index:920;top:12px;right:12px;width:min(290px,calc(100% - 24px));padding:12px 13px;background:rgba(233,255,255,.96);border:1px solid rgba(22,79,83,.28);border-radius:12px;box-shadow:0 4px 18px rgba(0,40,45,.2);color:#164F53;font:12px/1.45 'Domine',Georgia,serif;backdrop-filter:blur(8px)}
+.walking-nav{display:none!important;position:absolute;z-index:920;top:12px;right:12px;width:min(290px,calc(100% - 24px));padding:12px 13px;background:rgba(233,255,255,.96);border:1px solid rgba(22,79,83,.28);border-radius:12px;box-shadow:0 4px 18px rgba(0,40,45,.2);color:#164F53;font:12px/1.45 'Domine',Georgia,serif;backdrop-filter:blur(8px)}
 .walking-nav[hidden]{display:none!important}.walking-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600}.walking-nav-title span:first-child:before{content:'⌖';font:20px/1 Arial,sans-serif;vertical-align:-2px;margin-right:6px;color:#287E8A}
 .walking-nav-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.walking-nav button{border:1px solid rgba(22,79,83,.28);border-radius:20px;padding:7px 10px;background:#DDFBFC;color:#164F53;font:11px 'Domine',Georgia,serif}.walking-nav button:disabled{opacity:.45;cursor:default}
 .walking-nav-status{margin:8px 0 0;color:#39777D;font:10px/1.4 Arial,sans-serif}.walking-nav-summary{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(22,79,83,.16);font:11px/1.4 Arial,sans-serif}
@@ -1149,6 +1149,8 @@ function walkingNavCurrentStops(){
  return [];
 }
 function configureWalkingNavigation(){walkingNavEls.panel.hidden=true;}
+function walkingSameDestination(a,b){return !!(a&&b&&a.coords&&b.coords&&Math.abs(a.coords[0]-b.coords[0])<0.000001&&Math.abs(a.coords[1]-b.coords[1])<0.000001);}
+function refreshWalkingRouteButtons(){document.querySelectorAll('.planned-stop-directions,.planned-directions').forEach(button=>{const place=button._walkingPlace;if(!place)return;const active=walkingNav.active&&walkingSameDestination(place,walkingNav.destination);button.textContent=active?'Finalizar ruta':'Cómo llegar';button.classList.toggle('is-routing',active);});}
 function walkingDistance(a,b){const rad=v=>v*Math.PI/180,R=6371000,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function walkingFormatDistance(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m';}
 function walkingFormatDuration(seconds){const mins=Math.max(1,Math.round(seconds/60));return mins>=60?Math.floor(mins/60)+' h '+(mins%60?mins%60+' min':''):mins+' min';}
@@ -1193,12 +1195,12 @@ function walkingClearLayers(){
 }
 function stopWalkingNavigation(keepPanel=true){
  if(walkingNav.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(walkingNav.watchId);
- walkingNav.watchId=null;walkingNav.active=false;walkingNav.position=null;walkingNav.steps=[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=null;walkingNav.lastSpoken='';
+ walkingNav.watchId=null;walkingNav.active=false;walkingNav.destination=null;walkingNav.position=null;walkingNav.steps=[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=null;walkingNav.lastSpoken='';
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
  walkingClearLayers();map.dragging.disable();map.touchZoom.disable();map.scrollWheelZoom.disable();map.doubleClickZoom.disable();
  walkingNavEls.stop.hidden=true;walkingNavEls.voice.hidden=true;walkingNavEls.google.hidden=true;walkingNavEls.summary.hidden=true;walkingNavEls.instruction.hidden=true;
  walkingNavEls.status.textContent='Ruta detenida.';
- walkingNavEls.panel.hidden=true;
+ walkingNavEls.panel.hidden=true;refreshWalkingRouteButtons();
 }
 async function walkingFetchRoute(origin){
  if(!walkingNav.destination)return;
@@ -1236,15 +1238,15 @@ async function walkingOnPosition(position){
 }
 function startWalkingNavigationFor(destination){
  if(!destination?.coords){return;}
- if(!navigator.geolocation){walkingNavEls.panel.hidden=false;walkingNavEls.status.textContent='Este navegador no permite obtener tu ubicación.';return;}
- if(!window.isSecureContext){walkingNavEls.panel.hidden=false;walkingNavEls.status.textContent='La ubicación requiere una conexión segura (HTTPS).';return;}
- stopWalkingNavigation(true);walkingNav.destination={name:destination.name,coords:destination.coords};walkingNav.active=true;walkingNavEls.panel.hidden=false;
+ if(walkingNav.active&&walkingSameDestination(destination,walkingNav.destination)){stopWalkingNavigation(true);return;}
+ if(!navigator.geolocation||!window.isSecureContext)return;
+ stopWalkingNavigation(true);walkingNav.destination={name:destination.name,coords:destination.coords};walkingNav.active=true;walkingNavEls.panel.hidden=true;refreshWalkingRouteButtons();
  map.dragging.enable();map.touchZoom.enable();map.doubleClickZoom.enable();
  walkingNavEls.stop.hidden=false;walkingNavEls.voice.hidden=false;walkingNavEls.voice.textContent='Voz: desactivada';
  walkingNavEls.status.textContent='Esperando permiso de ubicación para llegar a '+destination.name+'…';
  walkingNav.watchId=navigator.geolocation.watchPosition(pos=>{walkingOnPosition(pos).catch(error=>{walkingNavEls.status.textContent=error.message;});},error=>{
   const messages={1:'No se ha concedido permiso de ubicación. Actívalo en los permisos del navegador.',2:'No se ha podido determinar tu ubicación. Comprueba el GPS.',3:'La ubicación está tardando demasiado. Inténtalo de nuevo.'};
-  walkingNavEls.status.textContent=messages[error.code]||'No se ha podido obtener tu ubicación.';stopWalkingNavigation(true);walkingNavEls.panel.hidden=false;walkingNavEls.status.textContent=messages[error.code]||'No se ha podido obtener tu ubicación.';
+  stopWalkingNavigation(true);
  },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
 walkingNavEls.stop.addEventListener('click',()=>stopWalkingNavigation(true));
@@ -1449,7 +1451,7 @@ function refreshPlannedTrip(key){
   const input=document.createElement('input');input.type='checkbox';input.checked=plannedState[key].has(index);input.setAttribute('aria-label','Marcar '+place.name+' como visitado');
   input.addEventListener('change',()=>setPlannedVisited(key,index,input.checked));
   const copy=document.createElement('span'),name=document.createElement('strong');name.textContent=place.name;copy.append(name);if(place.time){const time=document.createElement('small');time.className='planned-stop-time';time.textContent=place.time;copy.append(time);}
-  const directions=document.createElement('button');directions.type='button';directions.className='planned-stop-directions';directions.textContent='Cómo llegar';directions.addEventListener('click',()=>startWalkingNavigationFor(place));
+  const directions=document.createElement('button');directions.type='button';directions.className='planned-stop-directions';directions._walkingPlace=place;directions.textContent='Cómo llegar';directions.addEventListener('click',()=>startWalkingNavigationFor(place));
   label.append(input,copy,directions);list.append(label);
  });
  progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
@@ -1475,6 +1477,7 @@ function scrollToPlannedMap(){
 function setPlannedVisited(key,index,visited){
  const items=plannedTrips[key],place=items[index];if(!place)return;
  if(visited)plannedState[key].add(index);else plannedState[key].delete(index);
+ if(visited&&walkingNav.active&&walkingSameDestination(place,walkingNav.destination))stopWalkingNavigation(true);
  try{localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));}catch(e){}
  const listIds={'madrid-day5':'madridDay5Stops','madrid-day7':'madridDay7Stops',santiago:'santiagoStops'};
  const list=document.getElementById(listIds[key]),label=list?.children[index],input=label?.querySelector('input');
@@ -1484,6 +1487,7 @@ function setPlannedVisited(key,index,visited){
  updatePlannedRoute(key);
  const nextIndex=lastVisitedIndex(key),sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),output=document.getElementById(sliderIds[1]);
  if(slider){slider.value=String(nextIndex);updatePlannedSliderDots(key);if(output)output.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}
+ refreshWalkingRouteButtons();
 }
 function openFocusedPlannedPlace(key,index,place){const marker=(plannedLayers[activePlannedCity]||[]).find(m=>{const p=m._plannedPlace?.place;return p&&p.coords[0]===place.coords[0]&&p.coords[1]===place.coords[1];});if(marker)openPlannedPlaceCard(marker,key,index,place);}
 function openPlannedPlaceCard(marker,key,index,place){
@@ -1496,7 +1500,7 @@ function openPlannedPlaceCard(marker,key,index,place){
  const updateAction=()=>{const done=plannedState[key].has(index);action.textContent=done?'✓ Visitado':'Visitado';action.classList.toggle('is-done',done);};
  updateAction();
  action.addEventListener('click',event=>{L.DomEvent.stop(event);setPlannedVisited(key,index,!plannedState[key].has(index));updateAction();});
- const directions=document.createElement('button');directions.type='button';directions.className='planned-directions';directions.textContent='Cómo llegar';
+ const directions=document.createElement('button');directions.type='button';directions.className='planned-directions';directions._walkingPlace=place;directions.textContent='Cómo llegar';
  directions.addEventListener('click',event=>{L.DomEvent.stop(event);startWalkingNavigationFor(place);});
  actions.append(directions,action);card.append(image,title,actions);L.DomEvent.disableClickPropagation(card);
  map.closePopup();
