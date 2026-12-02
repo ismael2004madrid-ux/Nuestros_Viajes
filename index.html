@@ -520,6 +520,23 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 #plannedTrips .planned-city-notebook.is-completed .planned-notebook-stamp{
  background:rgba(226,163,107,.22)!important;color:#C4773D!important;border:1px dashed rgba(196,126,72,.65)!important;
 }
+
+/* Ajuste tipográfico del sobre: título en una sola línea y acción separada abajo. */
+#plannedTrips .planned-notebook-cover{min-height:124px!important;padding:0!important;display:block!important}
+#plannedTrips .planned-notebook-cover>span:first-child{display:block!important;position:static!important;width:100%!important}
+#plannedTrips .planned-notebook-cover strong{
+ position:absolute!important;top:17px!important;left:8px!important;right:8px!important;width:auto!important;
+ display:block!important;padding:0!important;margin:0!important;white-space:nowrap!important;
+ font:italic clamp(15px,4.1vw,19px)/1.25 Domine,Georgia,serif!important;
+ text-align:center!important;letter-spacing:-.025em!important;
+}
+#plannedTrips .planned-notebook-cover small{
+ position:absolute!important;left:0!important;right:0!important;bottom:10px!important;
+ display:block!important;margin:0!important;padding:0!important;white-space:nowrap!important;
+ text-align:center!important;font:10px/1.2 Arial,sans-serif!important;letter-spacing:.07em!important;
+}
+#plannedTrips .planned-notebook-stamp{top:57%!important}
+
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt=""><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt=""></div>
