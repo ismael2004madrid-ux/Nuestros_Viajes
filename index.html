@@ -360,7 +360,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 
 
 /* Planificación de Madrid y Santiago */
-.planned-trips{width:min(920px,calc(100% - 48px));margin:100px auto 30px;color:var(--ink)}
+.planned-trips{width:min(920px,calc(100% - 48px));margin:235px auto 30px;color:var(--ink)}
 .planned-intro{text-align:center;margin:0 auto 20px;max-width:620px}
 .planned-intro h2{font:italic 22px/1.3 Domine,Georgia,serif;margin:0 0 5px}
 .planned-intro p{font:12px/1.55 Domine,Georgia,serif;color:var(--muted);margin:0}
@@ -371,7 +371,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-notebook-stamp{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px dashed rgba(40,126,138,.65);border-radius:50%;font:24px Georgia,serif;color:#287E8A}
 .planned-notebook-page{margin-top:-1px;padding:19px 16px 17px;border:1px solid rgba(40,126,138,.38);border-radius:0 0 9px 9px;background:repeating-linear-gradient(180deg,#C3EBEB 0,#C3EBEB 25px,rgba(55,119,165,.06) 26px,#C3EBEB 27px);text-align:center;color:#24515A}
 .planned-notebook-page[hidden]{display:none!important}.planned-notebook-page-title{display:block;margin-bottom:8px;color:#287E8A;font:italic 12px Domine,Georgia,serif}.planned-notebook-page p{margin:0;font:italic 14px/1.6 Domine,Georgia,serif}
-.planned-postcard{bottom:-76px!important;width:min(330px,calc(100% - 28px))!important}
+.planned-route-dock{position:absolute;z-index:710;top:calc(100% + 90px);left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 28px));display:grid;gap:7px}.planned-route-dock[hidden]{display:none!important}.planned-route-dock .planned-route-control{margin:0;padding:8px 11px;background:rgba(233,255,255,.92);border:1px solid rgba(22,79,83,.22);box-shadow:0 3px 12px rgba(0,40,45,.12)}.planned-route-dock .planned-route-control label{margin-bottom:5px}.planned-place-popup .leaflet-popup-content-wrapper{background:#BDE8E9!important;color:#164F53!important;border:1px solid rgba(22,79,83,.4)!important;border-radius:11px!important;box-shadow:0 7px 22px rgba(0,35,40,.25)!important}.planned-place-popup .leaflet-popup-content{width:auto!important;margin:9px!important}.planned-place-popup .leaflet-popup-tip{background:#BDE8E9!important}.planned-place-card{display:grid;gap:8px;width:190px;color:#164F53}.planned-place-card img{display:block;width:100%;height:112px;object-fit:cover;border-radius:7px;background:#75CDD6}.planned-place-card.no-photo{padding-top:6px}.planned-place-card strong{font:600 13px/1.35 Domine,Georgia,serif}.planned-place-card button{border:1px solid #287E8A;border-radius:18px;background:#DDFBFC;color:#164F53;padding:8px 10px;font:11px Arial,sans-serif}.planned-place-card button.is-done{background:#287E8A;color:#fff}.planned-postcard{bottom:-76px!important;width:min(330px,calc(100% - 28px))!important}
 .planned-postcard .postcard{aspect-ratio:2.9/1}.planned-postcard .postcard-overlay{padding:12px 13px 10px}.planned-postcard .postcard-caption h3{font-size:clamp(20px,5vw,26px)}
 .planned-postcard .stamp{width:58px;height:58px;min-width:58px;flex-basis:58px;padding:6px}.planned-postcard .stamp b{font-size:20px}
 .planned-trip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px}
@@ -390,7 +390,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-mission{display:block;margin-top:5px;color:#24515A;font:italic 10px/1.45 Domine,Georgia,serif}
 .planned-route-control{margin:15px 2px 3px;padding:11px 13px 10px;border-radius:10px;background:rgba(233,255,255,.52)}.planned-route-control label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#24515A;font:italic 11px Domine,Georgia,serif}.planned-route-control output{font:10px Arial,sans-serif;color:#39777D;text-align:right}.planned-route-control input{display:block;width:100%;margin:0;accent-color:#287E8A;cursor:pointer}.planned-progress{margin-top:12px;text-align:right;color:var(--muted);font:10px Arial,sans-serif}
 .planned-map-hint{text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;margin:8px 0 0}
-@media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:100px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
+@media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:235px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt=""><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt=""></div>
@@ -1086,7 +1086,7 @@ function refreshPlannedTrip(key){
  items.forEach((place,index)=>{
   const label=document.createElement('label');label.className='planned-stop'+(plannedState[key].has(index)?' is-done':'');
   const input=document.createElement('input');input.type='checkbox';input.checked=plannedState[key].has(index);input.setAttribute('aria-label','Marcar '+place.name+' como visitado');
-  input.addEventListener('change',()=>{if(input.checked)plannedState[key].add(index);else plannedState[key].delete(index);label.classList.toggle('is-done',input.checked);try{localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));}catch(e){}updatePlannedRoute(key);progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';const nextIndex=lastVisitedIndex(key);if(slider){slider.value=String(nextIndex);if(sliderOutput)sliderOutput.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}});
+  input.addEventListener('change',()=>setPlannedVisited(key,index,input.checked));
   const copy=document.createElement('span'),name=document.createElement('strong');name.textContent=place.name;copy.append(name);label.append(input,copy);list.append(label);
  });
  progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
@@ -1109,6 +1109,41 @@ function scrollToPlannedMap(){
  const gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;
  window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
 }
+function setPlannedVisited(key,index,visited){
+ const items=plannedTrips[key],place=items[index];if(!place)return;
+ if(visited)plannedState[key].add(index);else plannedState[key].delete(index);
+ try{localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));}catch(e){}
+ const listIds={'madrid-day5':'madridDay5Stops','madrid-day7':'madridDay7Stops',santiago:'santiagoStops'};
+ const list=document.getElementById(listIds[key]),label=list?.children[index],input=label?.querySelector('input');
+ if(input)input.checked=visited;if(label)label.classList.toggle('is-done',visited);
+ const progressIds={'madrid-day5':'madridDay5Progress','madrid-day7':'madridDay7Progress',santiago:'santiagoProgress'};
+ const progress=document.getElementById(progressIds[key]);if(progress)progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
+ updatePlannedRoute(key);
+ const nextIndex=lastVisitedIndex(key),sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),output=document.getElementById(sliderIds[1]);
+ if(slider){slider.value=String(nextIndex);if(output)output.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}
+}
+function openPlannedPlaceCard(marker,key,index,place){
+ const card=document.createElement('div');card.className='planned-place-card';
+ const image=document.createElement('img');image.src=place.photo;image.alt=place.name;image.loading='lazy';
+ image.addEventListener('error',()=>{image.remove();card.classList.add('no-photo');});
+ const title=document.createElement('strong');title.textContent=place.name;
+ const action=document.createElement('button');action.type='button';
+ const updateAction=()=>{const done=plannedState[key].has(index);action.textContent=done?'✓ Lugar visitado':'Marcar como visitado';action.classList.toggle('is-done',done);};
+ updateAction();
+ action.addEventListener('click',event=>{L.DomEvent.stop(event);setPlannedVisited(key,index,!plannedState[key].has(index));updateAction();});
+ card.append(image,title,action);L.DomEvent.disableClickPropagation(card);
+ map.closePopup();
+ L.popup({className:'planned-place-popup',closeButton:false,autoPan:true,autoPanPadding:[34,34],maxWidth:220,minWidth:190})
+  .setLatLng(place.coords).setContent(card).openOn(map);
+}
+function mountPlannedRouteDock(city){
+ let dock=document.getElementById('plannedRouteDock');
+ if(!dock){dock=document.createElement('div');dock.id='plannedRouteDock';dock.className='planned-route-dock';document.querySelector('.map-wrap').append(dock);}
+ dock.innerHTML='';
+ const keys=plannedCityPlans[city]||[];
+ keys.forEach(key=>{const ids=plannedSliderIds[key],control=document.getElementById(ids[0])?.closest('.planned-route-control');if(control){dock.append(control);}});
+ dock.hidden=false;
+}
 function showPlannedCity(city){
  plannedMode=true;activePlannedCity=city;detailMode=false;
  try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','visible');});}catch(e){}
@@ -1120,18 +1155,18 @@ function showPlannedCity(city){
  document.querySelectorAll('.planned-city-notebook').forEach(book=>book.classList.toggle('is-active',book.dataset.city===city));
  clearPlannedMap();
  const keys=plannedCityPlans[city],allItems=keys.flatMap(key=>plannedTrips[key]),seen=new Set();
- allItems.forEach(place=>{
+ keys.forEach(key=>plannedTrips[key].forEach((place,index)=>{
   const k=place.coords.join(',');if(seen.has(k))return;seen.add(k);
   const marker=L.marker(place.coords,{icon:icon(''),keyboard:true}).addTo(map);
   marker.bindTooltip(place.name,{direction:'top',offset:[0,-8]});
-  marker.on('click',()=>{const html='<div class="place-popup"><img src="'+place.photo+'" alt="'+place.name+'" loading="lazy" onerror="this.remove()"><strong>'+place.name+'</strong></div>';marker.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:[36,36],maxWidth:150,minWidth:132}).openPopup();});
+  marker.on('click',()=>openPlannedPlaceCard(marker,key,index,place));
   plannedLayers[city].push(marker);
- });
+ }));
  keys.forEach(updatePlannedRoute);
  const boundsItems=city==='santiago'?allItems.slice(1,-1):allItems;
  const bounds=L.latLngBounds(boundsItems.map(p=>p.coords));map.invalidateSize();
  const focusStop=initialCityFocus(city);
- requestAnimationFrame(()=>{map.once('moveend',()=>map.setView(focusStop.coords,city==='madrid'?Math.min(map.getZoom()+1.8,16.8):map.getZoom(),{animate:true}));map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
+ requestAnimationFrame(()=>{map.once('moveend',()=>{map.setView(focusStop.coords,city==='madrid'?Math.min(map.getZoom()+1.8,16.8):map.getZoom(),{animate:true});if(city==='santiago')setTimeout(()=>map.panBy([0,78],{animate:true,duration:.45}),260);});map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);mountPlannedRouteDock(city);setTimeout(scrollToPlannedMap,220);});
 }
 const plannedPostcards={
  madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_madrid.jpg',alt:'Palacio Real de Madrid'},
@@ -1143,6 +1178,7 @@ function showPlannedPostcard(city){
  panel.classList.add('planned-postcard','open');
  document.getElementById('closePostcard').addEventListener('click',()=>{
   panel.classList.remove('open','planned-postcard');panel.innerHTML='';
+  const routeDock=document.getElementById('plannedRouteDock');if(routeDock){routeDock.hidden=true;routeDock.innerHTML='';}
   document.getElementById('plannedTrips').hidden=true;
   document.querySelectorAll('.planned-trip,.planned-city-notebook').forEach(card=>card.classList.remove('is-active'));
   clearPlannedMap();plannedMode=false;activePlannedCity=null;try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','none');});}catch(e){}map.closePopup();
