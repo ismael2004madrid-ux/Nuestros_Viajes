@@ -732,7 +732,6 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 
 </div></section>
 <footer class="footer"><div class="footer-ornament" aria-hidden="true">✧</div><p>Y que sigamos explorando juntos.</p><a class="back-btn" href="https://blancamia.wordpress.com">← Volver</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"leaflet":"https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js","maplibre-gl":"https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs"}}
 </script>
@@ -742,7 +741,18 @@ import { maplibreGL } from 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.
 
 const SUPABASE_URL='https://wpimucwbsjipwowckvpv.supabase.co';
 const SUPABASE_KEY='sb_publishable_xP9Wp_eBQlVaRijr-oZ4Ug_WyFhwoCa';
-const calendarDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let calendarDb=null,calendarDbPromise=null;
+async function ensureCalendarDb(){
+ if(calendarDb)return calendarDb;
+ if(!calendarDbPromise)calendarDbPromise=new Promise((resolve,reject)=>{
+  const createClient=()=>{try{calendarDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);resolve(calendarDb);}catch(error){reject(error);}};
+  if(window.supabase?.createClient){createClient();return;}
+  const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.async=true;
+  script.onload=createClient;script.onerror=()=>reject(new Error('No se pudo cargar Supabase'));
+  document.head.appendChild(script);
+ });
+ return calendarDbPromise;
+}
 const CALENDAR_BUCKET='calendar-photos';
 const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-0.9966],destination:[38.9947,-1.8580]};
 let tripPhotos=[],tripPhotoIndex=0,routeMap=null,routeBase=null;
@@ -783,6 +793,7 @@ document.querySelectorAll('.trip-rating-envelope').forEach(card=>{
  card.querySelector('.trip-rating-edit').addEventListener('click',()=>{ratingState[person].editing=true;ratingEnvelopeOpen[person]=true;renderRating(person);area.focus();area.setSelectionRange(area.value.length,area.value.length);});
 });
 async function loadTripRatings(){
+ await ensureCalendarDb();
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars,reason').eq('trip_id',TRIP_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones:',error);return;}
  ratingState.I={stars:0,reason:'',editing:true};ratingState.B={stars:0,reason:'',editing:true};
@@ -799,6 +810,7 @@ function renderFoodRating(person){
  row.querySelector('.food-rating-edit').hidden=state.editing||!state.saved;
 }
 async function loadFoodRatings(){
+ await ensureCalendarDb();
  const {data,error}=await calendarDb.from('trip_ratings').select('person_id,stars').eq('trip_id',FOOD_RATING_ID);
  if(error){console.error('No se pudieron cargar las valoraciones de la comida:',error);return;}
  const found=new Set();
@@ -806,6 +818,7 @@ async function loadFoodRatings(){
  ['I','B'].forEach(person=>{if(!found.has(person))foodRatingState[person]={value:0,editing:true,saved:false};renderFoodRating(person);});
 }
 async function saveFoodRating(person){
+ await ensureCalendarDb();
  const row=document.querySelector('.food-rating-row[data-person="'+person+'"]'),status=row.querySelector('.food-rating-status'),state=foodRatingState[person];
  status.textContent='Guardando…';
  const {error}=await calendarDb.from('trip_ratings').upsert({trip_id:FOOD_RATING_ID,person_id:person,stars:Number(state.value.toFixed(1)),reason:'',updated_at:new Date().toISOString()},{onConflict:'trip_id,person_id'});
@@ -818,9 +831,8 @@ document.querySelectorAll('.food-rating-row').forEach(row=>{
  slider.addEventListener('change',()=>saveFoodRating(person));
  row.querySelector('.food-rating-edit').addEventListener('click',()=>{foodRatingState[person].editing=true;renderFoodRating(person);row.querySelector('.food-rating-status').textContent='';});
 });
-loadFoodRatings();
-
 async function saveRating(person){
+ await ensureCalendarDb();
  const card=document.querySelector('.trip-rating-envelope[data-person="'+person+'"]');
  const state=ratingState[person],status=card.querySelector('.trip-rating-status');
  const button=card.querySelector('.trip-rating-sign'),area=card.querySelector('.trip-rating-reason');
@@ -857,6 +869,7 @@ function renderMemory(person){
  }else{content.textContent=state.text;edit.hidden=false;}
 }
 async function saveMemory(person,value){
+ await ensureCalendarDb();
  const text=value.trim();
  if(!text)return;
  if(text.split('\n').length>2||text.length>150)return;
@@ -867,12 +880,12 @@ async function saveMemory(person,value){
 function startMemoryEdit(person){memoryState[person].editing=true;renderMemory(person);const area=document.querySelector('.trip-memory-row[data-person="'+person+'"] .trip-memory-editor');if(area){area.focus();area.setSelectionRange(area.value.length,area.value.length);}}
 document.querySelectorAll('.trip-memory-row').forEach(row=>{const person=row.dataset.person;row.querySelector('.trip-memory-edit').addEventListener('click',()=>startMemoryEdit(person));});
 async function loadTripMemories(){
+ await ensureCalendarDb();
  const {data,error}=await calendarDb.from('trip_memories').select('person_id,memory_text').eq('trip_id',TRIP_MEMORY_ID);
  if(error){console.error('No se pudieron cargar los recuerdos:',error);return;}
  (data||[]).forEach(item=>{const person=item.person_id;if(person==='I'||person==='B'){const text=item.memory_text||'';memoryState[person]={text,editing:!text};}});
  renderMemory('I');renderMemory('B');
 }
-loadTripMemories();
 
 const tripNotebookToggle=document.getElementById('tripNotebookToggle');
 const tripNotebookPages=document.getElementById('tripNotebookPages');
@@ -947,6 +960,7 @@ function renderReflection(question,person){
  }else{content.textContent=state.text;edit.hidden=false;}
 }
 async function saveReflection(question,person,value){
+ await ensureCalendarDb();
  const answer=value.trim();if(!answer)return;
  if(answer.length>240||answer.split('\n').length>2)return;
  const article=document.querySelector('.trip-reflection-question[data-question="'+question+'"]'),row=article.querySelector('.trip-reflection-row[data-person="'+person+'"]');
@@ -968,6 +982,7 @@ document.querySelectorAll('.trip-reflection-question').forEach(article=>{
 let tripReflectionsLoaded=false,tripReflectionsLoading=null;
 async function loadTripReflections(){
  if(tripReflectionsLoaded)return;
+ await ensureCalendarDb();
  if(tripReflectionsLoading)return tripReflectionsLoading;
  tripReflectionsLoading=(async()=>{
   const {data,error}=await calendarDb.from('trip_reflections').select('question_id,person_id,answer').eq('trip_id',TRIP_REFLECTION_ID);
@@ -982,6 +997,7 @@ async function loadTripReflections(){
 
 function calendarPhotoUrl(path){return calendarDb.storage.from(CALENDAR_BUCKET).getPublicUrl(path).data.publicUrl;}
 async function loadTripGallery(){
+ await ensureCalendarDb();
  const gallery=document.getElementById('tripGallery'),count=document.getElementById('tripPhotoCount'),villa=document.getElementById('villablancaImage');
  try{
   const {data,error}=await calendarDb.from('calendar_albums').select('album_date,calendar_photos(id,storage_path,alt_text,sort_order)').gte('album_date',currentTrip.startDate).lte('album_date',currentTrip.endDate).order('album_date',{ascending:true});
@@ -1462,7 +1478,7 @@ function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker
 map.on('popupclose',()=>{if(detailMode){markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)});if(!switchingStopPopup&&stopBounds){selectedMarker=null;map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16,animate:true})}}});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
 stops.forEach(s=>{const m=L.marker(s.coords,{icon:icon('')});m.on('click',()=>iconMarkerClick(m,s));markers.push(m)});
-function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');watchCreaturePositions();map.closePopup();loadTripGallery();loadTripRatings();initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const hero=document.querySelector('.hero-gif'),heroRect=hero.getBoundingClientRect(),headerRect=document.querySelector('.top').getBoundingClientRect(),gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'})},180)}
+function openModal(){const details=document.getElementById('tripDetails'),mapWrap=document.querySelector('.map-wrap');details.hidden=false;details.classList.add('open');watchCreaturePositions();map.closePopup();Promise.allSettled([loadTripGallery(),loadTripRatings(),loadFoodRatings(),loadTripMemories()]).then(results=>results.forEach(result=>{if(result.status==='rejected')console.warn('No se pudieron cargar algunos recuerdos de Albacete:',result.reason);}));initRouteMap();setTimeout(()=>{if(routeMap)routeMap.invalidateSize();const hero=document.querySelector('.hero-gif'),heroRect=hero.getBoundingClientRect(),headerRect=document.querySelector('.top').getBoundingClientRect(),gifBottom=Math.min(heroRect.top+heroRect.height*.87,headerRect.bottom),targetTop=gifBottom+window.scrollY;window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'})},180)}
 function closeModal(){const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth',block:'center'})}
 
 
