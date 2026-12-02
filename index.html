@@ -1167,8 +1167,10 @@ function showPlannedCity(city){
  const keys=plannedCityPlans[city],allItems=keys.flatMap(key=>plannedTrips[key]),seen=new Set();
  keys.forEach(key=>plannedTrips[key].forEach((place,index)=>{
   const k=place.coords.join(',');if(seen.has(k))return;seen.add(k);
-  const marker=L.marker(place.coords,{icon:icon(''),keyboard:true}).addTo(map);
-  marker.bindTooltip(place.name,{direction:'top',offset:[0,-8]});
+  // Separar visualmente Gran Vía y Callao para que ambos marcadores se puedan pulsar.
+  const markerCoords=place.name==='Callao'?[place.coords[0]+0.00042,place.coords[1]+0.00042]:place.coords;
+  const marker=L.marker(markerCoords,{icon:icon(''),keyboard:true}).addTo(map);
+  // No mostrar tooltip: la ficha de localización ya contiene el nombre y la imagen.
   marker.on('click',()=>openPlannedPlaceCard(marker,key,index,place));
   plannedLayers[city].push(marker);
  }));
