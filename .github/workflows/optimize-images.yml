@@ -31,10 +31,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets/optimized
+          git add -A index.html assets/optimized
           if git diff --cached --quiet; then
             echo "No optimized image changes."
           else
             git commit -m "Optimize trip photos as responsive WebP"
+            git pull --rebase origin main
             git push
           fi
