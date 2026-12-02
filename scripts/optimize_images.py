@@ -2,6 +2,7 @@
 """Download fixed trip photos, generate compact WebP variants, and localize their URLs."""
 import hashlib
 import io
+import json
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -72,7 +73,7 @@ for url in sorted(direct_urls):
 
 # Replace the Commons helper with a local lookup and a safe remote fallback for any skipped file.
 old = "const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960';"
-mapping = "const optimizedCommons=" + repr(commons_map).replace("'", '"') + ";"
+mapping = "const optimizedCommons=" + json.dumps(commons_map, ensure_ascii=False) + ";"
 new = mapping + "\nconst commonsPhoto=file=>optimizedCommons[file]||('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960');"
 if old in html:
     html = html.replace(old, new)
