@@ -393,6 +393,17 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-map-hint{text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;margin:8px 0 0}
 @media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:235px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
 
+
+/* Ajustes de ruta y carta */
+#plannedTrips .planned-route-control input[type=range]{background-color:transparent;background-image:none!important;position:relative;z-index:1}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track{height:14px;background:transparent;border:0}
+#plannedTrips .planned-route-control input[type=range]::-moz-range-track{height:14px;background:transparent;border:0}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{position:relative;z-index:2}
+#plannedTrips .planned-stop-list,#plannedTrips .planned-progress{display:none!important}
+#plannedTrips .planned-notebook-cover:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent calc(50% - .6px),rgba(40,126,138,.25) 50%,transparent calc(50% + .6px)),linear-gradient(45deg,transparent calc(50% - .6px),rgba(40,126,138,.25) 50%,transparent calc(50% + .6px));clip-path:none;border:0;height:auto;pointer-events:none}
+#plannedTrips .planned-notebook-cover:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.7%,rgba(40,126,138,.12) 50%,transparent 50.3%),linear-gradient(45deg,transparent 49.7%,rgba(40,126,138,.12) 50%,transparent 50.3%);pointer-events:none}
+#plannedTrips .planned-notebook-cover.is-open{border-radius:9px 9px 0 0}
+#plannedTrips .planned-notebook-cover small{position:relative;z-index:3}
 /* Ajustes finales: sliders por parada y misión con aspecto de sobre-carta */
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track{height:14px;background:transparent;border:0}
 #plannedTrips .planned-route-control input[type=range]::-moz-range-track{height:14px;background:transparent;border:0}
@@ -1152,10 +1163,11 @@ catch(e){console.warn('No se pudo migrar el progreso de las rutas',e);}
 function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
 function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+place.name;if(map){map.setView(place.coords,map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
+function updatePlannedSliderDots(key){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),items=plannedTrips[key];if(!slider||items.length<2)return;const ticks=items.map((_,i)=>'radial-gradient(circle at calc(6px + (100% - 12px) * '+(i/(items.length-1))+'), '+(plannedState[key].has(i)?'#E2A36B':'#287E8A')+' 2.5px, transparent 3px)').join(',');slider.style.backgroundImage=ticks+',linear-gradient(to right,#287E8A,#287E8A)';slider.style.backgroundSize=items.map(()=> '100% 14px').join(',')+',calc(100% - 12px) 2px';slider.style.backgroundPosition=items.map(()=> 'center center').join(',')+',center center';slider.style.backgroundRepeat=items.map(()=> 'no-repeat').join(',')+',no-repeat';}
 function refreshPlannedTrip(key){
  const ids={'madrid-day5':['madridDay5Stops','madridDay5Progress'],'madrid-day7':['madridDay7Stops','madridDay7Progress'],santiago:['santiagoStops','santiagoProgress']},items=plannedTrips[key],list=document.getElementById(ids[key][0]),progress=document.getElementById(ids[key][1]);if(!list)return;
  const sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),sliderOutput=document.getElementById(sliderIds[1]),initialIndex=lastVisitedIndex(key);
- if(slider){slider.max=String(items.length-1);slider.value=String(initialIndex);slider.style.setProperty('--tick-count',String(items.length));const tickLayers=items.map((_,i)=>'radial-gradient(circle at '+(i/(items.length-1)*100)+'% 50%,#287E8A 2px,transparent 2.5px)').join(',');slider.style.backgroundImage='linear-gradient(to right,#AFC4C3,#AFC4C3),'+tickLayers;slider.style.backgroundSize='calc(100% - 12px) 2px,'+items.map(()=> 'calc(100% - 12px) 8px').join(',');slider.style.backgroundPosition='center center,'+items.map(()=> 'center center').join(',');slider.style.backgroundRepeat='no-repeat,'+items.map(()=> 'no-repeat').join(',');slider.addEventListener('input',()=>focusPlannedStop(key,Number(slider.value)));if(sliderOutput)sliderOutput.textContent=(initialIndex+1)+' / '+items.length+' · '+items[initialIndex].name;}
+ if(slider){slider.max=String(items.length-1);slider.value=String(initialIndex);slider.style.setProperty('--tick-count',String(items.length));updatePlannedSliderDots(key);slider.addEventListener('input',()=>focusPlannedStop(key,Number(slider.value)));if(sliderOutput)sliderOutput.textContent=(initialIndex+1)+' / '+items.length+' · '+items[initialIndex].name;}
  list.innerHTML='';
  items.forEach((place,index)=>{
   const label=document.createElement('label');label.className='planned-stop'+(plannedState[key].has(index)?' is-done':'');
@@ -1194,7 +1206,7 @@ function setPlannedVisited(key,index,visited){
  const progress=document.getElementById(progressIds[key]);if(progress)progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
  updatePlannedRoute(key);
  const nextIndex=lastVisitedIndex(key),sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),output=document.getElementById(sliderIds[1]);
- if(slider){slider.value=String(nextIndex);if(output)output.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}
+ if(slider){slider.value=String(nextIndex);updatePlannedSliderDots(key);if(output)output.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}
 }
 function openFocusedPlannedPlace(key,index,place){const marker=(plannedLayers[activePlannedCity]||[]).find(m=>{const p=m._plannedPlace?.place;return p&&p.coords[0]===place.coords[0]&&p.coords[1]===place.coords[1];});if(marker)openPlannedPlaceCard(marker,key,index,place);}
 function openPlannedPlaceCard(marker,key,index,place){
@@ -1283,7 +1295,7 @@ document.querySelectorAll('.planned-trip').forEach(card=>{
 });
 document.querySelectorAll('.planned-notebook-cover').forEach(button=>{
  const page=button.nextElementSibling;
- button.addEventListener('click',()=>{page.hidden=!page.hidden;button.querySelector('small').textContent=page.hidden?'Abrir nuestro cuaderno ↓':'Cerrar nuestro cuaderno ↑';});
+ button.addEventListener('click',()=>{page.hidden=!page.hidden;button.classList.toggle('is-open',!page.hidden);button.querySelector('small').textContent=page.hidden?'Abrir la carta ↓':'Cerrar la carta ↑';});
 });
 ['madrid-day5','madrid-day7','santiago'].forEach(refreshPlannedTrip);
 
