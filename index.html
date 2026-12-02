@@ -442,7 +442,9 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:12px;height:12px;margin-top:1px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
 #plannedTrips .planned-route-control input[type=range]::-moz-range-thumb{box-sizing:border-box;width:12px;height:12px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
 #plannedTrips .planned-notebook-cover{position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;padding:12px 8px;border:1px solid rgba(40,126,138,.42);border-radius:9px;background:linear-gradient(180deg,rgba(233,255,255,.32),rgba(101,212,213,.10));color:#24515A;box-shadow:0 2px 7px rgba(22,79,83,.08);text-align:center;overflow:hidden}
-#plannedTrips .planned-notebook-cover:before{content:'';position:absolute;top:0;left:0;right:0;height:54%;background:linear-gradient(180deg,rgba(233,255,255,.5),rgba(101,212,213,.08));clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid rgba(40,126,138,.25)}
+#plannedTrips .planned-notebook-cover{background:linear-gradient(145deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,rgba(40,126,138,.32) 50%,transparent 50.8%),linear-gradient(180deg,rgba(233,255,255,.32),rgba(101,212,213,.10))!important}
+#plannedTrips .planned-notebook-cover:before{content:''!important;position:absolute!important;top:0!important;left:0!important;right:0!important;height:54%!important;inset:0 0 auto!important;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.22))!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;border-bottom:1px solid rgba(255,255,255,.72)!important;z-index:1!important;pointer-events:none!important}
+#plannedTrips .planned-notebook-cover:after{content:none!important}
 #plannedTrips .planned-notebook-cover strong{position:absolute;z-index:2;top:17%;left:0;right:0;display:block;padding:0 12px;color:#287E8A;font:italic 17px/1.35 Domine,Georgia,serif}
 #plannedTrips .planned-notebook-cover small{position:absolute;z-index:2;bottom:10px;left:0;right:0;display:block;margin:0;color:#39777D;font:10px Arial,sans-serif}
 #plannedTrips .planned-notebook-stamp{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border:0;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:14px/1 Georgia,serif}
@@ -460,22 +462,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 }
 #plannedTrips .planned-route-control input[type=range],
 .planned-route-dock .planned-route-control input[type=range]{
-  box-sizing:border-box;
-  width:100%;
-  height:14px;
-  padding:0;
-  background-color:transparent;
-  background-image:
-    linear-gradient(to right,#8AAEAA,#8AAEAA),
-    radial-gradient(circle,#287E8A 2px,transparent 2.5px);
-  background-size:
-    calc(100% - 10px) 1px,
-    calc((100% - 10px) / (var(--tick-count) - 1)) 8px;
-  background-position:
-    center,
-    5px center;
-  background-repeat:no-repeat,repeat-x;
-  accent-color:transparent;
+  box-sizing:border-box;width:100%;height:14px;padding:0;background-color:transparent;accent-color:transparent;
 }
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track,
 .planned-route-dock .planned-route-control input[type=range]::-webkit-slider-runnable-track{
@@ -488,11 +475,11 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb,
 .planned-route-dock .planned-route-control input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:2px;
-  border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none;
+  border-radius:50%;background:var(--route-active-color,#287E8A);border:1.5px solid #164F53;box-shadow:none;
 }
 #plannedTrips .planned-route-control input[type=range]::-moz-range-thumb,
 .planned-route-dock .planned-route-control input[type=range]::-moz-range-thumb{
-  width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none;
+  width:8px;height:8px;border-radius:50%;background:var(--route-active-color,#287E8A);border:1.5px solid #164F53;box-shadow:none;
 }
 </style></head>
 <body>
@@ -506,7 +493,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
  <article class="planned-trip" data-city="madrid" data-plan="madrid-day7"><header class="planned-trip-head"><div><h3>Madrid · segunda visita</h3><p>LUNES 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 06:30 y salida hacia Cartagena a las 12:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay7Stops"></div><div class="planned-route-control"><label for="madridDay7RouteSlider"><span>Recorrer la ruta</span><output id="madridDay7RouteLabel">1 / 6 · Estación Sur · inicio</output></label><input id="madridDay7RouteSlider" type="range" min="0" max="5" step="1" value="0"><small class="planned-route-eta" id="madridDay7Eta">Hora estimada de llegada: 06:30</small></div><div class="planned-progress" id="madridDay7Progress"></div></div></article>
  <section class="planned-city-notebook" data-city="santiago"><button type="button" class="planned-notebook-cover"><span><strong>Misión especial de Santiago</strong><small>Abrir la carta ↓</small></span><span class="planned-notebook-stamp">♥</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Santiago</span><p>Asistir juntos a la misa del peregrino.</p><button type="button" class="planned-mission-complete" data-mission="santiago">Marcar misión como completada</button></div></section>
  <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-route-control"><label for="santiagoRouteSlider"><span>Recorrer la ruta</span><output id="santiagoRouteLabel">1 / 18 · Estación de autobuses · inicio</output></label><input id="santiagoRouteSlider" type="range" min="0" max="17" step="1" value="0"><small class="planned-route-eta" id="santiagoEta">Hora estimada de llegada: 09:00</small></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
- <p class="planned-map-hint">Tocad cualquier punto del mapa para ver una fotografía del lugar.</p>
+ 
 </section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
 <section class="trip-memories" aria-label="Nuestros recuerdos del viaje">
@@ -1192,7 +1179,25 @@ function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San 
 function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta');if(eta)eta.textContent=plannedArrivalTimes[key]?.[index]||'—';}
 function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
-function updatePlannedSliderDots(key){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),items=plannedTrips[key];if(!slider||items.length<2)return;const activeIndex=Number(slider.value),activeDone=plannedState[key].has(activeIndex),activeColor=activeDone?'#E2A36B':'#287E8A',lineWidth=activeDone?'2px':'1px';const ticks=items.map((_,i)=>'radial-gradient(circle at '+(i/(items.length-1)*100)+'% center, '+(plannedState[key].has(i)?'#E2A36B':'#287E8A')+' 2.5px, transparent 3px)').join(',');slider.style.setProperty('--route-active-color',activeColor);slider.style.setProperty('--route-line-width',lineWidth);slider.style.backgroundImage=ticks+',linear-gradient(to right,'+activeColor+','+activeColor+')';slider.style.backgroundSize=items.map(()=> 'calc(100% - 12px) 14px').join(',')+',calc(100% - 12px) '+lineWidth;slider.style.backgroundPosition=items.map(()=> 'center center').join(',')+',center center';slider.style.backgroundRepeat=items.map(()=> 'no-repeat').join(',')+',no-repeat';}
+function updatePlannedSliderDots(key){
+ const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),items=plannedTrips[key];
+ if(!slider||items.length<2)return;
+ const activeIndex=Number(slider.value),activeDone=plannedState[key].has(activeIndex);
+ const activeColor=activeDone?'#E2A36B':'#287E8A';
+ const tickLayers=items.map((_,i)=>'radial-gradient(circle at '+(i/(items.length-1)*100)+'% center, '+(plannedState[key].has(i)?'#E2A36B':'#287E8A')+' 2.5px, transparent 3px)');
+ const segmentLayers=[];
+ for(let i=0;i<items.length-1;i++){
+  if(plannedState[key].has(i)&&plannedState[key].has(i+1)){
+   const a=i/(items.length-1)*100,b=(i+1)/(items.length-1)*100;
+   segmentLayers.push('linear-gradient(to right, transparent 0%, transparent '+a+'%, #E2A36B '+a+'%, #E2A36B '+b+'%, transparent '+b+'%, transparent 100%)');
+  }
+ }
+ slider.style.setProperty('--route-active-color',activeColor);
+ slider.style.backgroundImage=[...tickLayers,...segmentLayers,'linear-gradient(to right,#8AAEAA,#8AAEAA)'].join(',');
+ slider.style.backgroundSize=[...tickLayers.map(()=> 'calc(100% - 10px) 14px'),...segmentLayers.map(()=> 'calc(100% - 10px) 2px'),'calc(100% - 10px) 1px'].join(',');
+ slider.style.backgroundPosition=[...tickLayers.map(()=> 'center center'),...segmentLayers.map(()=> 'center center'),'center center'].join(',');
+ slider.style.backgroundRepeat=[...tickLayers.map(()=> 'no-repeat'),...segmentLayers.map(()=> 'no-repeat'),'no-repeat'].join(',');
+}
 function refreshPlannedTrip(key){
  const ids={'madrid-day5':['madridDay5Stops','madridDay5Progress'],'madrid-day7':['madridDay7Stops','madridDay7Progress'],santiago:['santiagoStops','santiagoProgress']},items=plannedTrips[key],list=document.getElementById(ids[key][0]),progress=document.getElementById(ids[key][1]);if(!list)return;
  const sliderIds=plannedSliderIds[key],slider=document.getElementById(sliderIds[0]),sliderOutput=document.getElementById(sliderIds[1]),initialIndex=lastVisitedIndex(key);
