@@ -1210,6 +1210,8 @@ function stopWalkingNavigation(keepPanel=true,restoreDestination=true){
  walkingNavEls.status.textContent='Ruta detenida.';
  walkingNavEls.panel.hidden=true;refreshWalkingRouteButtons();
  if(restoreDestination&&destination){
+  // Recupera el mismo encuadre de ciudad que tenía la navegación y vuelve
+  // a abrir la tarjeta del punto al que se estaba llegando.
   map.setView(destination.coords,destinationZoom,{animate:false});
   for(const key of Object.keys(plannedTrips)){
    const index=plannedTrips[key].findIndex(place=>walkingSameDestination(place,destination));
@@ -1224,7 +1226,7 @@ async function walkingFetchRoute(origin){
  walkingNavEls.status.textContent='Calculando la ruta a pie…';
  const response=await fetch(url,{headers:{'Accept':'application/json'}});
  if(!response.ok)throw new Error('El servicio de rutas no está disponible ('+response.status+').');
- const data=await response.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('No se ha encontrado un camino peatonal hasta ese lugar.');
+ const data=await response.json();if(!walkingNav.active||!walkingNav.destination)return;if(data.code!=='Ok'||!data.routes?.length)throw new Error('No se ha encontrado un camino peatonal hasta ese lugar.');
  const route=data.routes[0],latlngs=route.geometry.coordinates.map(c=>[c[1],c[0]]);
  if(walkingNav.routeLayer)map.removeLayer(walkingNav.routeLayer);
  walkingNav.routeLayer=L.polyline(latlngs,{color:'#D16B62',weight:5,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(map);
@@ -1236,6 +1238,7 @@ async function walkingFetchRoute(origin){
  // La ruta nunca modifica el encuadre: se conserva el zoom de la vista de ciudad.
 }
 async function walkingOnPosition(position){
+ if(!walkingNav.active||!walkingNav.destination)return;
  const c=position.coords,coords=[c.latitude,c.longitude];walkingNav.position=coords;walkingNav.accuracy=c.accuracy||0;
  if(!walkingNav.positionMarker){
   walkingNav.accuracyLayer=L.circle(coords,{radius:Math.max(8,c.accuracy||20),color:'#087F8C',weight:1,opacity:.35,fillColor:'#20C8CC',fillOpacity:.10,interactive:false}).addTo(map);
@@ -1248,10 +1251,12 @@ async function walkingOnPosition(position){
  const moved=!walkingNav.lastRouteOrigin||walkingDistance(walkingNav.lastRouteOrigin,coords)>35;
  const elapsed=Date.now()-walkingNav.lastRerouteAt;
  if(moved&&elapsed>10000){
-  try{await walkingFetchRoute(coords);}catch(error){walkingNavEls.status.textContent=error.message+' Puedes abrir Google Maps como alternativa.';walkingNavEls.google.hidden=!walkingNav.lastRouteOrigin;}
+  try{await walkingFetchRoute(coords);}catch(error){if(walkingNav.active){walkingNavEls.status.textContent=error.message+' Puedes abrir Google Maps como alternativa.';walkingNavEls.google.hidden=!walkingNav.lastRouteOrigin;}}
  }
+ // Una lectura GPS o un recálculo que termine tarde no debe mover el mapa
+ // después de finalizar la ruta o cambiar el destino con el slider.
+ if(!walkingNav.active||!walkingNav.destination)return;
  walkingUpdateInstruction();
- // La ubicación permanece centrada y el zoom de ciudad no cambia.
  map.setView(coords,walkingNav.cityZoom,{animate:true,duration:.35});
 }
 function startWalkingNavigationFor(destination){
