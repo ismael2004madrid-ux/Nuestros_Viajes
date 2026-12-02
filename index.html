@@ -543,12 +543,37 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 
 /* Corazón de la carta de misión ligeramente elevado */
 #plannedTrips .planned-notebook-stamp{top:51%!important}
+
+/* Navegación a pie con ubicación en tiempo real */
+.walking-nav{position:absolute;z-index:920;top:12px;right:12px;width:min(290px,calc(100% - 24px));padding:12px 13px;background:rgba(233,255,255,.96);border:1px solid rgba(22,79,83,.28);border-radius:12px;box-shadow:0 4px 18px rgba(0,40,45,.2);color:#164F53;font:12px/1.45 'Domine',Georgia,serif;backdrop-filter:blur(8px)}
+.walking-nav[hidden]{display:none!important}.walking-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600}.walking-nav-title span:first-child:before{content:'⌖';font:20px/1 Arial,sans-serif;vertical-align:-2px;margin-right:6px;color:#287E8A}
+.walking-nav select{display:block;width:100%;min-width:0;margin:0 0 8px;padding:8px 9px;border:1px solid rgba(22,79,83,.25);border-radius:7px;background:#fff;color:#164F53;font:12px 'Domine',Georgia,serif}
+.walking-nav-actions{display:flex;gap:7px;flex-wrap:wrap}.walking-nav button{border:1px solid rgba(22,79,83,.28);border-radius:20px;padding:7px 10px;background:#DDFBFC;color:#164F53;font:11px 'Domine',Georgia,serif}.walking-nav button.primary{background:#287E8A;color:#fff;border-color:#287E8A}.walking-nav button:disabled{opacity:.45;cursor:default}
+.walking-nav-status{margin:8px 0 0;color:#39777D;font:10px/1.4 Arial,sans-serif}.walking-nav-summary{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(22,79,83,.16);font:11px/1.4 Arial,sans-serif}
+.walking-nav-instruction{margin:7px 0 0;font:italic 13px/1.45 'Domine',Georgia,serif;color:#164F53}.walking-nav-meta{margin:5px 0 0;color:#39777D;font:9px/1.4 Arial,sans-serif}.walking-nav-links{margin-top:7px;font:9px Arial,sans-serif}.walking-nav-links a{color:#287E8A;text-decoration:underline}
+.walking-location-marker{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#087F8C;box-shadow:0 0 0 3px rgba(8,127,140,.28),0 2px 8px #0006}
+@media(max-width:600px){.walking-nav{top:8px;right:8px;width:min(260px,calc(100% - 16px));padding:10px 11px}.walking-nav select{font-size:11px}}
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt="" loading="lazy" decoding="async"><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt="" loading="lazy" decoding="async"><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt="" loading="lazy" decoding="async"><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt="" loading="lazy" decoding="async"><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt="" loading="lazy" decoding="async"><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt="" loading="lazy" decoding="async"></div>
 <div class="ambient-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div>
 <header class="top"><div class="header-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><img class="hero-gif" src="assets/cabecera_nuestros_viajes.gif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><h1>NUESTROS <span class="suitcase" aria-label="maleta"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M11 9V7.5A3 3 0 0 1 14 4.5h4a3 3 0 0 1 3 3V9h3.5A3.5 3.5 0 0 1 28 12.5v13a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 4 25.5v-13A3.5 3.5 0 0 1 7.5 9H11Zm2.5 0h5V7.5A1.5 1.5 0 0 0 17 6h-2a1.5 1.5 0 0 0-1.5 1.5V9Z"/></svg></span> VIAJES</h1><div class="subtitle">Lugares que se quedan con nosotros.</div></header>
-<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><div class="map-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><div class="postcard-panel" id="postcardPanel"></div></section>
+<main class="layout"><h2 class="map-heading">Mapa de nuestros recuerdos</h2><section class="map-wrap"><div id="map" aria-label="Mapa de España con nuestros viajes"></div><aside class="walking-nav" id="walkingNav" hidden aria-label="Navegación a pie">
+ <div class="walking-nav-title"><span>Ruta a pie</span><button type="button" id="walkingNavClose" aria-label="Ocultar navegación">×</button></div>
+ <label for="walkingDestination" class="walking-nav-meta">Elige a dónde queréis ir</label>
+ <select id="walkingDestination"><option value="">Selecciona un lugar…</option></select>
+ <div class="walking-nav-actions">
+  <button type="button" class="primary" id="walkingStart">⌖ Mi ubicación y ruta</button>
+  <button type="button" id="walkingStop" hidden>Detener</button>
+  <button type="button" id="walkingVoice" hidden>Voz: desactivada</button>
+ </div>
+ <p class="walking-nav-status" id="walkingStatus" aria-live="polite">La ubicación solo se solicita cuando pulsas el botón.</p>
+ <div class="walking-nav-summary" id="walkingSummary" hidden></div>
+ <p class="walking-nav-instruction" id="walkingInstruction" hidden></p>
+ <div class="walking-nav-actions" style="margin-top:7px"><button type="button" id="walkingGoogle" hidden>Abrir en Google Maps ↗</button></div>
+ <p class="walking-nav-meta">Tu posición se envía al servicio de rutas para calcular el camino. Datos: OpenStreetMap · OSRM.</p>
+ <div class="walking-nav-links"><a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">Información y privacidad del servicio de rutas</a></div>
+</aside><div class="map-fireflies" aria-hidden="true"><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span><span class="map-firefly"></span></div><div class="postcard-panel" id="postcardPanel"></div></section>
 <section class="planned-trips" id="plannedTrips" aria-label="Próximos viajes" hidden>
  <section class="planned-city-notebook" data-city="madrid"><button type="button" class="planned-notebook-cover"><span><strong>Misión especial de Madrid</strong><small>Abrir la carta ↓</small></span><span class="planned-notebook-stamp">♥</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Madrid</span><p>Hacer una foto al atardecer y otra al amanecer de Madrid.</p><button type="button" class="planned-mission-complete" data-mission="madrid">Marcar misión como completada</button></div></section>
  <article class="planned-trip" data-city="madrid" data-plan="madrid-day5"><header class="planned-trip-head"><div><h3>Madrid · primera visita</h3><p>SÁBADO 5 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 16:30 a Estación Sur y salida hacia Santiago a las 00:30. Los tramos incluyen las visitas y los desplazamientos a pie; el último reserva media hora para el autobús.</p><div class="planned-stop-list" id="madridDay5Stops"></div><div class="planned-route-control"><label for="madridDay5RouteSlider"><span>Recorrer la ruta</span><output id="madridDay5RouteLabel">1 / 12 · Estación Sur · inicio</output></label><input id="madridDay5RouteSlider" type="range" min="0" max="11" step="1" value="0"><small class="planned-route-eta" id="madridDay5Eta">Hora estimada de llegada: 16:30</small></div><div class="planned-progress" id="madridDay5Progress"></div></div></article>
@@ -1119,6 +1144,127 @@ function initRouteMap(){
 
 const heroImage=document.querySelector('.hero-gif');function updateHeroImageHeight(){if(heroImage.naturalWidth&&heroImage.naturalHeight){document.documentElement.style.setProperty('--hero-image-height',`calc(100vw * ${heroImage.naturalHeight/heroImage.naturalWidth})`);}}heroImage.addEventListener('load',updateHeroImageHeight);if(heroImage.complete)updateHeroImageHeight();function updateGradientStart(){const mapWrap=document.querySelector('.map-wrap');if(!mapWrap)return;const bottom=mapWrap.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--gradient-start',`${Math.round(bottom+18)}px`);}window.addEventListener('load',updateGradientStart);window.addEventListener('resize',updateGradientStart);if('ResizeObserver'in window){new ResizeObserver(updateGradientStart).observe(document.querySelector('.map-wrap'));}requestAnimationFrame(()=>requestAnimationFrame(updateGradientStart));
 const map=L.map('map',{dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:false,minZoom:1,maxBounds: L.latLngBounds([[35.9,-9.35],[43.85,3.35]]),maxBoundsViscosity:1});
+
+const walkingNav={active:false,watchId:null,destination:null,position:null,routeLayer:null,positionMarker:null,accuracyLayer:null,steps:[],activeStepIndex:0,lastRerouteAt:0,lastRouteOrigin:null,voice:false,lastSpoken:'',destinations:[]};
+const walkingNavEls={panel:document.getElementById('walkingNav'),select:document.getElementById('walkingDestination'),start:document.getElementById('walkingStart'),stop:document.getElementById('walkingStop'),voice:document.getElementById('walkingVoice'),status:document.getElementById('walkingStatus'),summary:document.getElementById('walkingSummary'),instruction:document.getElementById('walkingInstruction'),google:document.getElementById('walkingGoogle'),close:document.getElementById('walkingNavClose')};
+function walkingNavCurrentStops(){
+ if(detailMode)return stops;
+ if(plannedMode&&activePlannedCity){const keys=plannedCityPlans[activePlannedCity]||[];return keys.flatMap(key=>plannedTrips[key]||[]);}
+ return [];
+}
+function configureWalkingNavigation(){
+ const items=walkingNavCurrentStops(),unique=[],seen=new Set();
+ items.forEach((place,index)=>{if(!place?.coords)return;const key=place.name+'|'+place.coords.join(',');if(seen.has(key))return;seen.add(key);unique.push({name:place.name,coords:place.coords});});
+ walkingNav.destinations=unique;
+ walkingNavEls.select.innerHTML='<option value="">Selecciona un lugar…</option>';
+ unique.forEach((place,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=place.name;walkingNavEls.select.append(option);});
+ walkingNavEls.panel.hidden=!unique.length;
+ walkingNavEls.status.textContent='La ubicación solo se solicita cuando pulsas el botón.';
+ walkingNavEls.summary.hidden=true;walkingNavEls.instruction.hidden=true;walkingNavEls.google.hidden=true;
+ walkingNavEls.start.hidden=false;walkingNavEls.stop.hidden=true;walkingNavEls.voice.hidden=true;
+}
+function walkingDistance(a,b){const rad=v=>v*Math.PI/180,R=6371000,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function walkingFormatDistance(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m';}
+function walkingFormatDuration(seconds){const mins=Math.max(1,Math.round(seconds/60));return mins>=60?Math.floor(mins/60)+' h '+(mins%60?mins%60+' min':''):mins+' min';}
+function walkingInstruction(step){
+ const m=step?.maneuver||{},name=step?.name?(' por '+step.name):'',modifier=m.modifier||'',type=m.type||'';
+ if(type==='arrive')return 'Has llegado a tu destino.';
+ if(type==='depart')return 'Comienza a caminar'+name+'.';
+ if(type==='roundabout'||type==='rotary')return 'En la rotonda, continúa según la salida indicada'+name+'.';
+ if(type==='turn'||type==='end of road'||type==='fork'){
+  const dirs={'left':'a la izquierda','right':'a la derecha','slight left':'ligeramente a la izquierda','slight right':'ligeramente a la derecha','sharp left':'muy a la izquierda','sharp right':'muy a la derecha','uturn':'y da la vuelta'};
+  return (type==='fork'?'En la bifurcación, toma ':'Gira ')+(dirs[modifier]||'en la dirección indicada')+name+'.';
+ }
+ if(type==='merge')return 'Incorpórate'+name+'.';
+ if(type==='continue'||type==='new name'||type==='notification')return 'Continúa recto'+name+'.';
+ return 'Sigue la ruta indicada'+name+'.';
+}
+function walkingSpeak(text){
+ if(!walkingNav.voice||!('speechSynthesis'in window)||!text||text===walkingNav.lastSpoken)return;
+ walkingNav.lastSpoken=text;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='es-ES';utterance.rate=1;window.speechSynthesis.speak(utterance);
+}
+function walkingUpdateInstruction(){
+ if(!walkingNav.steps.length||!walkingNav.position)return;
+ let best=0,bestDistance=Infinity;
+ walkingNav.steps.forEach((step,index)=>{const loc=step.maneuver?.location;if(!loc)return;const d=walkingDistance(walkingNav.position,[loc[1],loc[0]]);if(d<bestDistance){bestDistance=d;best=index;}});
+ walkingNav.activeStepIndex=Math.max(walkingNav.activeStepIndex,best);
+ const step=walkingNav.steps[Math.min(walkingNav.activeStepIndex,walkingNav.steps.length-1)];
+ const text=walkingInstruction(step);walkingNavEls.instruction.textContent=text;walkingNavEls.instruction.hidden=false;
+ const remaining=step?.distance?(' · '+walkingFormatDistance(step.distance)+' hasta el siguiente cambio'):'';
+ walkingNavEls.summary.dataset.step=String(walkingNav.activeStepIndex);
+ walkingNavEls.instruction.setAttribute('aria-label',text+remaining);walkingSpeak(text);
+}
+function walkingGoogleUrl(){
+ if(!walkingNav.position||!walkingNav.destination)return '';
+ const a=walkingNav.position,b=walkingNav.destination.coords;
+ return 'https://www.google.com/maps/dir/?api=1&origin='+a[0]+','+a[1]+'&destination='+b[0]+','+b[1]+'&travelmode=walking&dir_action=navigate';
+}
+function walkingClearLayers(){
+ [walkingNav.routeLayer,walkingNav.positionMarker,walkingNav.accuracyLayer].forEach(layer=>{if(layer&&map.hasLayer(layer))map.removeLayer(layer);});
+ walkingNav.routeLayer=walkingNav.positionMarker=walkingNav.accuracyLayer=null;
+}
+function stopWalkingNavigation(keepPanel=true){
+ if(walkingNav.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(walkingNav.watchId);
+ walkingNav.watchId=null;walkingNav.active=false;walkingNav.position=null;walkingNav.steps=[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=null;walkingNav.lastSpoken='';
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ walkingClearLayers();map.dragging.disable();map.touchZoom.disable();map.scrollWheelZoom.disable();map.doubleClickZoom.disable();
+ walkingNavEls.stop.hidden=true;walkingNavEls.start.hidden=false;walkingNavEls.voice.hidden=true;walkingNavEls.google.hidden=true;walkingNavEls.summary.hidden=true;walkingNavEls.instruction.hidden=true;
+ walkingNavEls.status.textContent='Navegación detenida. Puedes elegir otro destino.';
+ if(!keepPanel)walkingNavEls.panel.hidden=true;
+}
+async function walkingFetchRoute(origin){
+ if(!walkingNav.destination)return;
+ const dest=walkingNav.destination.coords,coordinates=origin[1]+','+origin[0]+';'+dest[1]+','+dest[0];
+ const url='https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+coordinates+'?steps=true&overview=full&geometries=geojson&alternatives=false';
+ walkingNavEls.status.textContent='Calculando la ruta a pie…';
+ const response=await fetch(url,{headers:{'Accept':'application/json'}});
+ if(!response.ok)throw new Error('El servicio de rutas no está disponible ('+response.status+').');
+ const data=await response.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('No se ha encontrado un camino peatonal hasta ese lugar.');
+ const route=data.routes[0],latlngs=route.geometry.coordinates.map(c=>[c[1],c[0]]);
+ if(walkingNav.routeLayer)map.removeLayer(walkingNav.routeLayer);
+ walkingNav.routeLayer=L.polyline(latlngs,{color:'#D16B62',weight:5,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(map);
+ walkingNav.steps=route.legs?.[0]?.steps||[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=origin.slice();walkingNav.lastRerouteAt=Date.now();walkingNav.lastSpoken='';
+ walkingNavEls.summary.textContent=walkingFormatDistance(route.distance)+' · '+walkingFormatDuration(route.duration)+' a pie hasta '+walkingNav.destination.name;walkingNavEls.summary.hidden=false;
+ walkingNavEls.google.hidden=false;walkingNavEls.google.onclick=()=>window.open(walkingGoogleUrl(),'_blank','noopener');
+ walkingNavEls.status.textContent='GPS activo · precisión aproximada ±'+Math.round(walkingNav.position?.accuracy||0)+' m';
+ walkingUpdateInstruction();
+ const bounds=walkingNav.routeLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{paddingTopLeft:[35,35],paddingBottomRight:[35,75],maxZoom:17,animate:true});
+}
+async function walkingOnPosition(position){
+ const c=position.coords,coords=[c.latitude,c.longitude];walkingNav.position=coords;walkingNav.position.accuracy=c.accuracy||0;
+ if(!walkingNav.positionMarker){
+  walkingNav.accuracyLayer=L.circle(coords,{radius:Math.max(8,c.accuracy||20),color:'#087F8C',weight:1,opacity:.35,fillColor:'#20C8CC',fillOpacity:.10,interactive:false}).addTo(map);
+  walkingNav.positionMarker=L.circleMarker(coords,{radius:8,color:'#fff',weight:3,fillColor:'#087F8C',fillOpacity:1}).addTo(map);
+ }else{walkingNav.positionMarker.setLatLng(coords);walkingNav.accuracyLayer.setLatLng(coords).setRadius(Math.max(8,c.accuracy||20));}
+ walkingNavEls.status.textContent='GPS activo · precisión aproximada ±'+Math.round(c.accuracy||0)+' m';
+ const moved=!walkingNav.lastRouteOrigin||walkingDistance(walkingNav.lastRouteOrigin,coords)>35;
+ const elapsed=Date.now()-walkingNav.lastRerouteAt;
+ if(moved&&elapsed>10000){
+  try{await walkingFetchRoute(coords);}catch(error){walkingNavEls.status.textContent=error.message+' Puedes abrir Google Maps como alternativa.';walkingNavEls.google.hidden=!walkingNav.lastRouteOrigin;}
+ }
+ walkingUpdateInstruction();
+ if(map.getZoom()<15)map.setZoom(16,{animate:true});
+ map.panInside(coords,{paddingTopLeft:[80,80],paddingBottomRight:[80,80],animate:true});
+}
+function startWalkingNavigation(){
+ const selected=walkingNavEls.select.value;
+ if(selected===''){walkingNavEls.status.textContent='Primero elige un destino.';return;}
+ if(!navigator.geolocation){walkingNavEls.status.textContent='Este navegador no permite obtener tu ubicación.';return;}
+ if(!window.isSecureContext){walkingNavEls.status.textContent='La ubicación requiere una conexión segura (HTTPS).';return;}
+ stopWalkingNavigation(true);walkingNav.destination=walkingNav.destinations[Number(selected)];walkingNav.active=true;
+ map.dragging.enable();map.touchZoom.enable();map.doubleClickZoom.enable();
+ walkingNavEls.start.hidden=true;walkingNavEls.stop.hidden=false;walkingNavEls.voice.hidden=false;walkingNavEls.voice.textContent='Voz: desactivada';
+ walkingNavEls.status.textContent='Esperando permiso de ubicación…';
+ walkingNav.watchId=navigator.geolocation.watchPosition(pos=>{walkingOnPosition(pos).catch(error=>{walkingNavEls.status.textContent=error.message;});},error=>{
+  const messages={1:'No se ha concedido permiso de ubicación. Actívalo en los permisos del navegador.',2:'No se ha podido determinar tu ubicación. Comprueba el GPS.',3:'La ubicación está tardando demasiado. Inténtalo de nuevo.'};
+  walkingNavEls.status.textContent=messages[error.code]||'No se ha podido obtener tu ubicación.';stopWalkingNavigation(true);
+ },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+}
+walkingNavEls.start.addEventListener('click',startWalkingNavigation);
+walkingNavEls.stop.addEventListener('click',()=>stopWalkingNavigation(true));
+walkingNavEls.voice.addEventListener('click',()=>{walkingNav.voice=!walkingNav.voice;walkingNavEls.voice.textContent='Voz: '+(walkingNav.voice?'activada':'desactivada');if(walkingNav.voice)walkingSpeak(walkingNavEls.instruction.textContent);else if('speechSynthesis'in window)window.speechSynthesis.cancel();});
+walkingNavEls.close.addEventListener('click',()=>{stopWalkingNavigation(false);});
+
 const countryBounds=L.latLngBounds([[35.9,-9.35],[43.85,3.35]]);
 function showCountryView(){map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});}
 showCountryView();
@@ -1386,7 +1532,7 @@ function mountPlannedRouteDock(city){
  const trips=document.getElementById('plannedTrips');if(trips)trips.style.marginTop=(90+dock.offsetHeight+42)+'px';
 }
 function showPlannedCity(city){
- plannedMode=true;activePlannedCity=city;detailMode=false;
+ plannedMode=true;activePlannedCity=city;detailMode=false;stopWalkingNavigation(false);configureWalkingNavigation();
  // Los pins grandes solo identifican ciudades en el mapa general.
  [madridPlannedMarker,santiagoPlannedMarker].forEach(marker=>{if(map.hasLayer(marker))map.removeLayer(marker);});
  try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','visible');});}catch(e){}
@@ -1422,7 +1568,7 @@ function showPlannedPostcard(city){
  panel.innerHTML='<button type="button" class="postcard-close" id="closePostcard" aria-label="Cerrar postal y volver al mapa de España">×</button><div class="postcard"><img src="'+imageVariant(data.image,960)+'" alt="'+data.alt+'" loading="eager" decoding="async" fetchpriority="high"><div class="postcard-overlay"><div class="postcard-caption"><h3>'+data.title+'</h3><p>'+data.date+'</p></div><div class="stamp"><small>POSTAL</small><b>♥</b><small>JUNTOS</small></div></div></div>';
  panel.classList.add('planned-postcard','open');
  document.getElementById('closePostcard').addEventListener('click',()=>{
-  panel.classList.remove('open','planned-postcard');panel.innerHTML='';
+  stopWalkingNavigation(false);panel.classList.remove('open','planned-postcard');panel.innerHTML='';
   restorePlannedRouteDock();
   document.getElementById('plannedTrips').hidden=true;
   document.querySelectorAll('.planned-trip,.planned-city-notebook').forEach(card=>card.classList.remove('is-active'));
@@ -1497,9 +1643,9 @@ function watchCreaturePositions(){
  if('ResizeObserver'in window){creatureResizeObserver=new ResizeObserver(()=>positionCreatureSprites());creatureResizeObserver.observe(body);}
  requestAnimationFrame(()=>requestAnimationFrame(positionCreatureSprites));
 }
-function showCityDetail(){detailMode=true;const creatureLayer=document.querySelector('body>.ambient-creatures');const tripPanel=document.getElementById('tripDetails');if(creatureLayer&&tripPanel)tripPanel.prepend(creatureLayer);document.body.classList.add("show-expanded-creatures");watchCreaturePositions();if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));stopBounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16.7,animate:true});showPostcard(null);openModal()}
+function showCityDetail(){detailMode=true;stopWalkingNavigation(false);configureWalkingNavigation();const creatureLayer=document.querySelector('body>.ambient-creatures');const tripPanel=document.getElementById('tripDetails');if(creatureLayer&&tripPanel)tripPanel.prepend(creatureLayer);document.body.classList.add("show-expanded-creatures");watchCreaturePositions();if(provinceLayer)map.removeLayer(provinceLayer);cityMarker.setOpacity(0);homeMarker.setOpacity(0);markers.forEach(m=>m.addTo(map));clearRoute();routeLayers.push(L.polyline(stops.map(s=>s.coords),{color:'#E2A36B',weight:1.8,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(map));stopBounds=L.latLngBounds(stops.map(s=>s.coords));map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16.7,animate:true});showPostcard(null);openModal()}
 function showPostcard(stop=null){const panel=document.getElementById('postcardPanel');panel.innerHTML=postcardHTML(stop);panel.classList.add('open');document.getElementById('closePostcard').addEventListener('click',()=>{if(stop){panel.classList.remove('open');panel.innerHTML=''}else{returnToCountry()}})}
-function returnToCountry(){detailMode=false;const creatureLayer=document.querySelector('.trip-details>.ambient-creatures');if(creatureLayer)document.body.prepend(creatureLayer);document.body.classList.remove("show-expanded-creatures");const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
+function returnToCountry(){stopWalkingNavigation(false);detailMode=false;const creatureLayer=document.querySelector('.trip-details>.ambient-creatures');if(creatureLayer)document.body.prepend(creatureLayer);document.body.classList.remove("show-expanded-creatures");const details=document.getElementById('tripDetails');details.classList.remove('open');details.hidden=true;document.getElementById('postcardPanel').classList.remove('open');document.getElementById('postcardPanel').innerHTML='';map.closePopup();clearRoute();markers.forEach(m=>map.removeLayer(m));selectedMarker=null;cityMarker.setOpacity(1);homeMarker.setOpacity(0);if(provinceLayer)provinceLayer.addTo(map).bringToBack();map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:false})}
 function iconMarkerClick(m,stop){if(!map.hasLayer(m))m.addTo(map);selectedMarker=m;markers.forEach(x=>{if(!map.hasLayer(x))x.addTo(map);x.setIcon(icon(x===m?'selected':''))});const html='<div class="place-popup"><img src="'+imageVariant(stop.photo,480)+'" alt="'+stop.name+'" loading="eager" decoding="async" fetchpriority="high"><strong>'+stop.name+'</strong></div>';m.unbindPopup();m.bindPopup(html,{closeButton:false,autoPan:true,autoPanPadding:window.innerWidth<=600?[118,118]:[42,42],autoPanSpeed:12,keepInView:true,maxWidth:140,minWidth:126});switchingStopPopup=true;m.openPopup();switchingStopPopup=false}
 map.on('popupclose',()=>{if(detailMode){markers.forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map)});if(!switchingStopPopup&&stopBounds){selectedMarker=null;map.fitBounds(stopBounds,{paddingTopLeft:[142,42],paddingBottomRight:[82,125],maxZoom:16,animate:true})}}});
 const homeMarker=L.marker(home,{icon:icon(''),opacity:0}).addTo(map);
