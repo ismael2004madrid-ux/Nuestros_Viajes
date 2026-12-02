@@ -394,7 +394,12 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 @media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:235px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
 
 /* Ajustes finales: sliders por parada y misión con aspecto de sobre-carta */
-#plannedTrips .planned-route-control input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:14px;margin:0;padding:0;background-image:linear-gradient(to right,#287E8A,#287E8A),radial-gradient(circle,#287E8A 2px,transparent 2.5px);background-size:100% 1px,calc(100% / (var(--tick-count) - 1)) 8px;background-position:center,left center;background-repeat:no-repeat,repeat-x;outline:none;accent-color:transparent;cursor:pointer}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track{height:14px;background:transparent;border:0}
+#plannedTrips .planned-route-control input[type=range]::-moz-range-track{height:14px;background:transparent;border:0}
+#plannedTrips .planned-route-control{background:rgba(233,255,255,.92)!important}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{margin-top:2px}
+
+#plannedTrips .planned-route-control input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:14px;margin:0;padding:0;background-color:transparent;background-image:linear-gradient(to right,#AFC4C3,#AFC4C3),radial-gradient(circle at 0 center,#287E8A 2px,transparent 2.5px);background-size:calc(100% - 10px) 2px,calc((100% - 10px) / (var(--tick-count) - 1)) 8px;background-position:center center,5px center;background-repeat:no-repeat,repeat-x;outline:none;accent-color:transparent;cursor:pointer}
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track{height:14px;background:transparent}
 #plannedTrips .planned-route-control input[type=range]::-moz-range-track{height:14px;background:transparent}
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:2px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
