@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -30,8 +31,18 @@ def convert(source_url):
     if source_url in converted:
         return converted[source_url]
     key = hashlib.sha256(source_url.encode("utf-8")).hexdigest()[:16]
+    if all((OUT / f"{key}-{width}.webp").exists() for width in SIZES) and (OUT / f"{key}.webp").exists():
+        converted[source_url] = f"assets/optimized/{key}.webp"
+        return converted[source_url]
     try:
-        response = session.get(source_url, timeout=35)
+        response = None
+        for attempt in range(5):
+            response = session.get(source_url, timeout=35)
+            if response.status_code != 429:
+                break
+            wait = 15 * (attempt + 1)
+            print(f"Rate limited by image host; retrying in {wait}s: {source_url}")
+            time.sleep(wait)
         response.raise_for_status()
         image = Image.open(io.BytesIO(response.content))
         image = ImageOps.exif_transpose(image)
@@ -86,3 +97,7 @@ if failed:
     (ROOT / "assets" / "optimized" / "optimization-skipped.txt").write_text(
         "\n".join(f"{url}\t{reason}" for url, reason in failed), encoding="utf-8"
     )
+else:
+    skipped_report = ROOT / "assets" / "optimized" / "optimization-skipped.txt"
+    if skipped_report.exists():
+        skipped_report.unlink()
