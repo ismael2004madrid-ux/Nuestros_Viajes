@@ -385,7 +385,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-stop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .planned-stop{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;align-items:start;padding:10px 11px;background:rgba(233,255,255,.62);border-radius:9px}
 .planned-stop input{accent-color:#287E8A;width:15px;height:15px;margin:3px 0 0}
-.planned-stop strong{display:block;font:12px/1.35 Domine,Georgia,serif;font-weight:400}
+.planned-stop strong{display:block;font:12px/1.35 Domine,Georgia,serif;font-weight:400}.planned-stop .planned-stop-time{margin-top:5px;color:#287E8A;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.035em}
 .planned-stop small{display:block;margin-top:4px;color:#39777D;font:10px/1.45 Domine,Georgia,serif}
 .planned-stop.is-done strong{text-decoration:line-through;opacity:.66}
 .planned-mission{display:block;margin-top:5px;color:#24515A;font:italic 10px/1.45 Domine,Georgia,serif}
@@ -553,7 +553,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
  <article class="planned-trip" data-city="madrid" data-plan="madrid-day5"><header class="planned-trip-head"><div><h3>Madrid · primera visita</h3><p>SÁBADO 5 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 16:30 a Estación Sur y salida hacia Santiago a las 00:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay5Stops"></div><div class="planned-route-control"><label for="madridDay5RouteSlider"><span>Recorrer la ruta</span><output id="madridDay5RouteLabel">1 / 12 · Estación Sur · inicio</output></label><input id="madridDay5RouteSlider" type="range" min="0" max="11" step="1" value="0"><small class="planned-route-eta" id="madridDay5Eta">Hora estimada de llegada: 16:30</small></div><div class="planned-progress" id="madridDay5Progress"></div></div></article>
  <article class="planned-trip" data-city="madrid" data-plan="madrid-day7"><header class="planned-trip-head"><div><h3>Madrid · segunda visita</h3><p>LUNES 7 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 06:30 y salida hacia Cartagena a las 12:30. Recorrido a pie.</p><div class="planned-stop-list" id="madridDay7Stops"></div><div class="planned-route-control"><label for="madridDay7RouteSlider"><span>Recorrer la ruta</span><output id="madridDay7RouteLabel">1 / 6 · Estación Sur · inicio</output></label><input id="madridDay7RouteSlider" type="range" min="0" max="5" step="1" value="0"><small class="planned-route-eta" id="madridDay7Eta">Hora estimada de llegada: 06:30</small></div><div class="planned-progress" id="madridDay7Progress"></div></div></article>
  <section class="planned-city-notebook" data-city="santiago"><button type="button" class="planned-notebook-cover"><span><strong>Misión especial de Santiago</strong><small>Abrir la carta ↓</small></span><span class="planned-notebook-stamp">♥</span></button><div class="planned-notebook-page" hidden><span class="planned-notebook-page-title">Nuestra misión en Santiago</span><p>Asistir juntos a la misa del peregrino.</p><button type="button" class="planned-mission-complete" data-mission="santiago">Marcar misión como completada</button></div></section>
- <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Todo el recorrido por la ciudad está planteado a pie.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-route-control"><label for="santiagoRouteSlider"><span>Recorrer la ruta</span><output id="santiagoRouteLabel">1 / 18 · Estación de autobuses · inicio</output></label><input id="santiagoRouteSlider" type="range" min="0" max="17" step="1" value="0"><small class="planned-route-eta" id="santiagoEta">Hora estimada de llegada: 09:00</small></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
+ <article class="planned-trip" data-city="santiago" data-plan="santiago"><header class="planned-trip-head"><div><h3>Santiago de Compostela</h3><p>DOMINGO 6 DE DICIEMBRE · 2026</p></div><button type="button" class="planned-toggle" aria-expanded="true">Cerrar −</button></header><div class="planned-trip-body"><p class="planned-trip-note">Llegada a las 09:00 y salida a las 21:30. Ruta a pie por el Sarela, Bonaval y el centro histórico, con misa, comida y Jardín Infinito.</p><div class="planned-stop-list" id="santiagoStops"></div><div class="planned-route-control"><label for="santiagoRouteSlider"><span>Recorrer la ruta</span><output id="santiagoRouteLabel">1 / 21 · Estación de autobuses · inicio</output></label><input id="santiagoRouteSlider" type="range" min="0" max="17" step="1" value="0"><small class="planned-route-eta" id="santiagoEta">Horario de visita: 09:00–09:35</small></div><div class="planned-progress" id="santiagoProgress"></div></div></article>
  
 </section></main>
 <section class="trip-details" id="tripDetails" aria-labelledby="modalTitle" hidden><div class="modal-body">
@@ -1214,23 +1214,27 @@ const plannedTrips={
   {name:'Estación Sur · final',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación sur de autobuses Madrid.jpg')}
  ],
  santiago:[
-  {name:'Estación de autobuses · inicio',coords:[42.8877,-8.5428],photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')},
-  {name:'Parque da Alameda',coords:[42.8755,-8.5480],photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
-  {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],photo:commonsPhoto('Obradoiro (53172519389).jpg')},
-  {name:'Praza das Praterías',coords:[42.8801,-8.5445],photo:commonsPhoto('Praza de Praterías, Santiago de Compostela.jpg')},
-  {name:'Praza da Quintana',coords:[42.8804,-8.5440],photo:commonsPhoto('Praza da Quintana.jpg')},
-  {name:'Praza da Inmaculada y San Martiño Pinario',coords:[42.8813,-8.5450],photo:commonsPhoto('Fachada del Monasterio de San Martín Pinario, Santiago de Compostela.jpg')},
-  {name:'Iglesia de San Agustín',coords:[42.8811,-8.5410],photo:'https://www.turismo.gal/osdam/filestore/9/6/3/8/9_f475325aa450eca/96389scr_31f00e0391c13d8.jpg'},
-  {name:'Iglesia de San Fiz de Solovio (exterior)',coords:[42.8794,-8.5417],photo:commonsPhoto('Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg')},
-  {name:'Museo do Pobo Galego',coords:[42.8822,-8.5380],photo:commonsPhoto('Museo do Pobo Galego, Santiago de Compostela.jpg')},
-  {name:'Centro Galego de Arte Contemporánea',coords:[42.8833,-8.5390],photo:commonsPhoto('CGAC Santiago de Compostela.jpg')},
-  {name:'Parque de Bonaval',coords:[42.8834,-8.5370],photo:commonsPhoto('Parque de Bonaval 01.jpg')},
-  {name:'Barrio de San Pedro',coords:[42.8814,-8.5360],photo:commonsPhoto('Rúa do Franco, Santiago de Compostela.jpg')},
-  {name:'Praza de Cervantes',coords:[42.8812,-8.5440],photo:commonsPhoto('Praza de Cervantes.jpg')},
-  {name:'Rúa do Vilar y Rúa Nova',coords:[42.8798,-8.5440],photo:commonsPhoto('Músicos, rúa do Vilar, Santiago de Compostela.jpg')},
-  {name:'Iglesia de Santa María Salomé',coords:[42.8789,-8.5450],photo:commonsPhoto('Iglesia de Santa María Salomé de Santiago de Compostela (3678229129).jpg')},
-  {name:'Parque de Belvís',coords:[42.8777,-8.5390],photo:commonsPhoto('Belvís (49573473467).jpg')},
-  {name:'Estación de autobuses · final',coords:[42.8877,-8.5428],photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')}
+  {name:'Estación de autobuses · inicio',coords:[42.8877,-8.5428],time:'09:00–09:35',photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')},
+  {name:'Parque Fluvial del Sarela',coords:[42.8874,-8.5625],time:'09:35–10:35',photo:commonsPhoto('Sarela Santiago de Compostela.jpg')},
+  {name:'Museo do Pobo Galego',coords:[42.8822,-8.5380],time:'11:00–11:35',photo:commonsPhoto('Museo do Pobo Galego, Santiago de Compostela.jpg')},
+  {name:'Iglesia de San Agustín · misa',coords:[42.8811,-8.5410],time:'12:00–13:00',photo:'https://www.turismo.gal/osdam/filestore/9/6/3/8/9_f475325aa450eca/96389scr_31f00e0391c13d8.jpg'},
+  {name:'San Fiz de Solovio',coords:[42.8794,-8.5417],time:'13:00–13:10',photo:commonsPhoto('Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg')},
+  {name:'Parque de Bonaval',coords:[42.8834,-8.5370],time:'13:30–13:55',photo:commonsPhoto('Parque de Bonaval 01.jpg')},
+  {name:'La Tita · comida',coords:[42.8788,-8.5450],time:'14:15–15:15',photo:commonsPhoto('La Tita Santiago de Compostela.jpg')},
+  {name:'Rúa Nova',coords:[42.8788,-8.5445],time:'15:15–15:30',photo:commonsPhoto('Rua Nova Santiago de Compostela.jpg')},
+  {name:'Rúa do Franco',coords:[42.8785,-8.5462],time:'15:30–15:45',photo:commonsPhoto('Rua do Franco Santiago de Compostela.jpg')},
+  {name:'Rúa do Vilar 15 · la calle de los ángeles',coords:[42.8789,-8.5455],time:'15:45–16:00',photo:commonsPhoto('Rua do Vilar Santiago de Compostela.jpg')},
+  {name:'Rúa da Oliveira · calle estrecha',coords:[42.8796,-8.5430],time:'16:00–16:15',photo:commonsPhoto('Rua da Oliveira Santiago de Compostela.jpg')},
+  {name:'Praza das Praterías · concha y Fuente de los Caballos',coords:[42.8801,-8.5445],time:'16:15–16:35',photo:commonsPhoto('Praza de Praterías, Santiago de Compostela.jpg')},
+  {name:'Catedral · entrada por Praterías',coords:[42.8801,-8.5445],time:'16:35–17:00',photo:commonsPhoto('Catedral de Santiago de Compostela fachada Platerias.jpg')},
+  {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],time:'17:00–17:10',photo:commonsPhoto('Obradoiro (53172519389).jpg')},
+  {name:'Praza da Quintana',coords:[42.8804,-8.5440],time:'17:10–17:20',photo:commonsPhoto('Praza da Quintana.jpg')},
+  {name:'Árbol de la Ciencia',coords:[42.8797,-8.5473],time:'17:20–17:35',photo:commonsPhoto('Arbol de la Ciencia Santiago de Compostela.jpg')},
+  {name:'Parque de Fonseca',coords:[42.8789,-8.5471],time:'17:20–17:35',photo:commonsPhoto('Parque de Fonseca Santiago de Compostela.jpg')},
+  {name:'Parque da Alameda · Herradura · Banco de los Susurros',coords:[42.8755,-8.5480],time:'17:35–18:15',photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
+  {name:'Jardín Infinito · Pazo de San Lourenzo',coords:[42.8751,-8.5569],time:'18:30–19:10',photo:commonsPhoto('Pazo de San Lourenzo Santiago de Compostela.jpg')},
+  {name:'Parque y Laberinto de Belvís',coords:[42.8777,-8.5390],time:'19:40–20:25',photo:commonsPhoto('Belvís (49573473467).jpg')},
+  {name:'Estación de autobuses · regreso',coords:[42.8877,-8.5428],time:'20:25–21:00',photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')}
  ]
 };
 const plannedCityPlans={madrid:['madrid-day5','madrid-day7'],santiago:['santiago']};
@@ -1265,10 +1269,18 @@ try{const migration='nuestros-viajes-routes-v4-market-removed';if(localStorage.g
  localStorage.setItem('nuestros-viajes-santiago-2026',JSON.stringify([...plannedState.santiago]));
  localStorage.setItem(migration,'1');
 }}catch(e){console.warn('No se pudo ajustar el progreso de Santiago',e);}
+// Reordenación de Santiago: conservar las marcas de visita de los lugares que siguen en la ruta.
+try{const migration='nuestros-viajes-santiago-schedule-v1';if(localStorage.getItem(migration)!=='1'){
+ const oldToNew={0:0,1:17,2:13,3:11,4:14,6:3,7:4,8:2,10:5,13:9,15:19,16:20},remapped=new Set();
+ plannedState.santiago.forEach(i=>{if(Object.prototype.hasOwnProperty.call(oldToNew,i))remapped.add(oldToNew[i]);});
+ plannedState.santiago.clear();remapped.forEach(i=>plannedState.santiago.add(i));
+ localStorage.setItem('nuestros-viajes-santiago-2026',JSON.stringify([...plannedState.santiago]));
+ localStorage.setItem(migration,'1');
+}}catch(e){console.warn('No se pudo adaptar el progreso de Santiago a la nueva ruta',e);}
 function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i))return i;return 0;}
 const plannedArrivalTimes={'madrid-day5':['16:30','17:00','17:50','18:20','19:30','20:10','20:35','21:00','21:20','21:50','22:20','00:00'],'madrid-day7':['06:30','07:00','09:00','09:50','10:20','11:50'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
 function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San Martiño Pinario'?'Praza da Inmaculada':place.name;}
-function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta');if(eta)eta.textContent=plannedArrivalTimes[key]?.[index]||'—';}
+function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta'),place=plannedTrips[key]?.[index];if(eta)eta.textContent=place?.time?'Horario de visita: '+place.time:'Hora estimada de llegada: '+(plannedArrivalTimes[key]?.[index]||'—');}
 function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
 function updatePlannedSliderDots(key){
@@ -1299,7 +1311,7 @@ function refreshPlannedTrip(key){
   const label=document.createElement('label');label.className='planned-stop'+(plannedState[key].has(index)?' is-done':'');
   const input=document.createElement('input');input.type='checkbox';input.checked=plannedState[key].has(index);input.setAttribute('aria-label','Marcar '+place.name+' como visitado');
   input.addEventListener('change',()=>setPlannedVisited(key,index,input.checked));
-  const copy=document.createElement('span'),name=document.createElement('strong');name.textContent=place.name;copy.append(name);label.append(input,copy);list.append(label);
+  const copy=document.createElement('span'),name=document.createElement('strong');name.textContent=place.name;copy.append(name);if(place.time){const time=document.createElement('small');time.className='planned-stop-time';time.textContent=place.time;copy.append(time);}label.append(input,copy);list.append(label);
  });
  progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
 }
