@@ -1110,7 +1110,7 @@ function showPlannedCity(city){
  });
  keys.forEach(updatePlannedRoute);
  const bounds=L.latLngBounds(allItems.map(p=>p.coords));map.invalidateSize();
- requestAnimationFrame(()=>{if(city==='madrid')map.once('moveend',()=>{const minBuildingZoom=12.6;if(map.getZoom()<minBuildingZoom)map.setZoom(minBuildingZoom,{animate:true});});map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
+ requestAnimationFrame(()=>{if(city==='madrid')map.once('moveend',()=>map.setZoom(Math.min(map.getZoom()+1.8,16.8),{animate:true}));map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
 }
 const plannedPostcards={
  madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_madrid.jpg',alt:'Palacio Real de Madrid'},
