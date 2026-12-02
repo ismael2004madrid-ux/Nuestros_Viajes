@@ -1272,7 +1272,7 @@ function startWalkingNavigationFor(destination){
   stopWalkingNavigation(true);
  },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
-walkingNavEls.stop.addEventListener('click',()=>stopWalkingNavigation(true));
+walkingNavEls.stop.addEventListener('click',()=>stopWalkingNavigation(true,true));
 walkingNavEls.voice.addEventListener('click',()=>{walkingNav.voice=!walkingNav.voice;walkingNavEls.voice.textContent='Voz: '+(walkingNav.voice?'activada':'desactivada');if(walkingNav.voice)walkingSpeak(walkingNavEls.instruction.textContent);else if('speechSynthesis'in window)window.speechSynthesis.cancel();});
 walkingNavEls.close.addEventListener('click',()=>{stopWalkingNavigation(false);});
 
@@ -1403,7 +1403,7 @@ const plannedCityPlans={madrid:['madrid-day5','madrid-day7'],santiago:['santiago
 const plannedState={'madrid-day5':new Set(),'madrid-day7':new Set(),santiago:new Set()};
 const plannedLayers={madrid:[],santiago:[]},plannedRoutes={'madrid-day5':[],'madrid-day7':[],santiago:[]},plannedBaseRoutes={'madrid-day5':null,'madrid-day7':null,santiago:null};
 const plannedSliderIds={'madrid-day5':['madridDay5RouteSlider','madridDay5RouteLabel'],'madrid-day7':['madridDay7RouteSlider','madridDay7RouteLabel'],santiago:['santiagoRouteSlider','santiagoRouteLabel']};
-let plannedMode=false,activePlannedCity=null;
+let plannedMode=false,activePlannedCity=null,plannedCityZoom=null;
 try{
  const migrationKey='nuestros-viajes-routes-v2-migrated',keys=['madrid-day5','madrid-day7','santiago'];
  if(localStorage.getItem(migrationKey)!=='1'){
@@ -1443,7 +1443,7 @@ function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.len
 const plannedArrivalTimes={'madrid-day5':['16:30','17:00','17:50','18:20','19:30','20:10','20:35','21:00','21:20','21:50','22:20','00:00'],'madrid-day7':['06:30','07:00','09:00','09:50','10:20','11:50'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
 function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San Martiño Pinario'?'Praza da Inmaculada':place.name;}
 function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta'),place=plannedTrips[key]?.[index];if(eta)eta.textContent=place?.time?'Horario de visita: '+place.time:'Hora estimada de llegada: '+(plannedArrivalTimes[key]?.[index]||'—');}
-function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;let targetZoom=map?map.getZoom():null;if(walkingNav.active&&!walkingSameDestination(place,walkingNav.destination)){targetZoom=walkingNav.cityZoom||targetZoom;stopWalkingNavigation(true,false);}const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,targetZoom||map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
+function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;let targetZoom=plannedCityZoom||map?.getZoom()||null;if(walkingNav.active&&!walkingSameDestination(place,walkingNav.destination)){targetZoom=walkingNav.cityZoom||targetZoom;stopWalkingNavigation(true,false);}const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,targetZoom||map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
 function updatePlannedSliderDots(key){
  const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),items=plannedTrips[key];
@@ -1550,7 +1550,7 @@ function mountPlannedRouteDock(city){
  const trips=document.getElementById('plannedTrips');if(trips)trips.style.marginTop=(90+dock.offsetHeight+42)+'px';
 }
 function showPlannedCity(city){
- plannedMode=true;activePlannedCity=city;detailMode=false;stopWalkingNavigation(false);configureWalkingNavigation();
+ plannedMode=true;activePlannedCity=city;plannedCityZoom=null;detailMode=false;stopWalkingNavigation(false);configureWalkingNavigation();
  // Los pins grandes solo identifican ciudades en el mapa general.
  [madridPlannedMarker,santiagoPlannedMarker].forEach(marker=>{if(map.hasLayer(marker))map.removeLayer(marker);});
  try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','visible');});}catch(e){}
@@ -1575,7 +1575,7 @@ function showPlannedCity(city){
  keys.forEach(updatePlannedRoute);
  const bounds=L.latLngBounds(allItems.map(p=>p.coords));map.invalidateSize();
  const focusStop=initialCityFocus(city);
- requestAnimationFrame(()=>{map.once('moveend',()=>{map.setView(focusStop.coords,Math.min(map.getZoom()+1.8,16.8),{animate:true});const focusKey=keys.find(key=>plannedTrips[key].includes(focusStop))||keys[0];openFocusedPlannedPlace(focusKey,plannedTrips[focusKey].indexOf(focusStop),focusStop);});map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);mountPlannedRouteDock(city);setTimeout(scrollToPlannedMap,220);});
+ requestAnimationFrame(()=>{map.once('moveend',()=>{map.setView(focusStop.coords,Math.min(map.getZoom()+1.8,16.8),{animate:true});map.once('moveend',()=>{plannedCityZoom=map.getZoom();});const focusKey=keys.find(key=>plannedTrips[key].includes(focusStop))||keys[0];openFocusedPlannedPlace(focusKey,plannedTrips[focusKey].indexOf(focusStop),focusStop);});map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);mountPlannedRouteDock(city);setTimeout(scrollToPlannedMap,220);});
 }
 const plannedPostcards={
  madrid:{title:'Madrid',date:'5 Y 7 DICIEMBRE 2026 · 2 DÍAS',image:'assets/optimized/bbef5627f2e01226.webp',alt:'Palacio Real de Madrid'},
@@ -1590,7 +1590,7 @@ function showPlannedPostcard(city){
   restorePlannedRouteDock();
   document.getElementById('plannedTrips').hidden=true;
   document.querySelectorAll('.planned-trip,.planned-city-notebook').forEach(card=>card.classList.remove('is-active'));
-  clearPlannedMap();plannedMode=false;activePlannedCity=null;[madridPlannedMarker,santiagoPlannedMarker].forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map);});try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','none');});}catch(e){}map.closePopup();
+  clearPlannedMap();plannedMode=false;activePlannedCity=null;plannedCityZoom=null;[madridPlannedMarker,santiagoPlannedMarker].forEach(marker=>{if(!map.hasLayer(marker))marker.addTo(map);});try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','none');});}catch(e){}map.closePopup();
   try{if(glMap.getLayer('planned-provinces-fill'))glMap.setLayoutProperty('planned-provinces-fill','visibility','visible');}catch(e){}
   if(provinceLayer&&!map.hasLayer(provinceLayer))provinceLayer.addTo(map).bringToBack();
   map.fitBounds(countryBounds,{padding:[18,18],maxZoom:6.2,animate:true});
