@@ -1199,7 +1199,9 @@ function walkingClearLayers(){
  [walkingNav.routeLayer,walkingNav.positionMarker,walkingNav.accuracyLayer].forEach(layer=>{if(layer&&map.hasLayer(layer))map.removeLayer(layer);});
  walkingNav.routeLayer=walkingNav.positionMarker=walkingNav.accuracyLayer=null;
 }
-function stopWalkingNavigation(keepPanel=true){
+function stopWalkingNavigation(keepPanel=true,restoreDestination=true){
+ const destination=walkingNav.destination?{name:walkingNav.destination.name,coords:walkingNav.destination.coords.slice()}:null;
+ const destinationZoom=walkingNav.cityZoom||map.getZoom();
  if(walkingNav.watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(walkingNav.watchId);
  walkingNav.watchId=null;walkingNav.active=false;walkingNav.destination=null;walkingNav.position=null;walkingNav.steps=[];walkingNav.activeStepIndex=0;walkingNav.lastRouteOrigin=null;walkingNav.lastSpoken='';walkingNav.cityZoom=null;walkingNav.routeDuration=0;walkingNav.routeDistance=0;
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
@@ -1207,6 +1209,13 @@ function stopWalkingNavigation(keepPanel=true){
  walkingNavEls.stop.hidden=true;walkingNavEls.voice.hidden=true;walkingNavEls.google.hidden=true;walkingNavEls.summary.hidden=true;walkingNavEls.instruction.hidden=true;
  walkingNavEls.status.textContent='Ruta detenida.';
  walkingNavEls.panel.hidden=true;refreshWalkingRouteButtons();
+ if(restoreDestination&&destination){
+  map.setView(destination.coords,destinationZoom,{animate:false});
+  for(const key of Object.keys(plannedTrips)){
+   const index=plannedTrips[key].findIndex(place=>walkingSameDestination(place,destination));
+   if(index>=0){openFocusedPlannedPlace(key,index,plannedTrips[key][index]);break;}
+  }
+ }
 }
 async function walkingFetchRoute(origin){
  if(!walkingNav.destination)return;
@@ -1429,7 +1438,7 @@ function lastVisitedIndex(key){const items=plannedTrips[key];for(let i=items.len
 const plannedArrivalTimes={'madrid-day5':['16:30','17:00','17:50','18:20','19:30','20:10','20:35','21:00','21:20','21:50','22:20','00:00'],'madrid-day7':['06:30','07:00','09:00','09:50','10:20','11:50'],santiago:['09:00','09:40','10:20','10:40','10:55','11:10','11:25','13:15','13:35','14:15','15:25','16:15','17:05','17:25','18:10','18:45','20:30']};
 function plannedStopLabel(place){return place.name==='Praza da Inmaculada y San Martiño Pinario'?'Praza da Inmaculada':place.name;}
 function updatePlannedEta(key,index){const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),eta=slider?.parentElement.querySelector('.planned-route-eta'),place=plannedTrips[key]?.[index];if(eta)eta.textContent=place?.time?'Horario de visita: '+place.time:'Hora estimada de llegada: '+(plannedArrivalTimes[key]?.[index]||'—');}
-function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;if(walkingNav.active&&!walkingSameDestination(place,walkingNav.destination))stopWalkingNavigation(true);const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
+function focusPlannedStop(key,index){const place=plannedTrips[key][index];if(!place)return;let targetZoom=map?map.getZoom():null;if(walkingNav.active&&!walkingSameDestination(place,walkingNav.destination)){targetZoom=walkingNav.cityZoom||targetZoom;stopWalkingNavigation(true,false);}const slider=plannedSliderIds[key],output=slider&&document.getElementById(slider[1]);if(output)output.textContent=(index+1)+' / '+plannedTrips[key].length+' · '+plannedStopLabel(place);updatePlannedEta(key,index);updatePlannedSliderDots(key);if(map){map.setView(place.coords,targetZoom||map.getZoom(),{animate:false});openFocusedPlannedPlace(key,index,place);}}
 function initialCityFocus(city){const keys=plannedCityPlans[city]||[];let chosen=null;keys.forEach(key=>{const items=plannedTrips[key];for(let i=items.length-1;i>=0;i--)if(plannedState[key].has(i)){chosen=items[i];break;}});return chosen||plannedTrips[keys[0]][0];}
 function updatePlannedSliderDots(key){
  const ids=plannedSliderIds[key],slider=document.getElementById(ids[0]),items=plannedTrips[key];
