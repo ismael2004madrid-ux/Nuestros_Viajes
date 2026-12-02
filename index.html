@@ -392,6 +392,22 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-route-control{margin:15px 2px 3px;padding:11px 13px 10px;border-radius:10px;background:rgba(233,255,255,.52)}.planned-route-control label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#24515A;font:italic 11px Domine,Georgia,serif}.planned-route-control output{font:10px Arial,sans-serif;color:#39777D;text-align:right}.planned-route-control input{display:block;width:100%;margin:0;accent-color:#287E8A;cursor:pointer}.planned-progress{margin-top:12px;text-align:right;color:var(--muted);font:10px Arial,sans-serif}
 .planned-map-hint{text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;margin:8px 0 0}
 @media(max-width:600px){.planned-trips{width:calc(100% - 24px);margin-top:235px}.planned-stop-list{grid-template-columns:1fr}.planned-trip-head{padding:14px}.planned-trip-body{padding:0 12px 13px}}
+
+/* Ajustes finales: sliders por parada y misión con aspecto de sobre-carta */
+#plannedTrips .planned-route-control input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:14px;margin:0;padding:0;background-image:linear-gradient(to right,#287E8A,#287E8A),radial-gradient(circle,#287E8A 2px,transparent 2.5px);background-size:100% 1px,calc(100% / (var(--tick-count) - 1)) 8px;background-position:center,left center;background-repeat:no-repeat,repeat-x;outline:none;accent-color:transparent;cursor:pointer}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-runnable-track{height:14px;background:transparent}
+#plannedTrips .planned-route-control input[type=range]::-moz-range-track{height:14px;background:transparent}
+#plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:2px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
+#plannedTrips .planned-route-control input[type=range]::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#087F8C;border:1.5px solid #164F53;box-shadow:none}
+#plannedTrips .planned-notebook-cover{position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;padding:12px 8px;border:1px solid rgba(40,126,138,.42);border-radius:9px;background:linear-gradient(180deg,rgba(233,255,255,.32),rgba(101,212,213,.10));color:#24515A;box-shadow:0 2px 7px rgba(22,79,83,.08);text-align:center;overflow:hidden}
+#plannedTrips .planned-notebook-cover:before{content:'';position:absolute;top:0;left:0;right:0;height:54%;background:linear-gradient(180deg,rgba(233,255,255,.5),rgba(101,212,213,.08));clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid rgba(40,126,138,.25)}
+#plannedTrips .planned-notebook-cover strong{position:absolute;z-index:2;top:17%;left:0;right:0;display:block;padding:0 12px;color:#287E8A;font:italic 17px/1.35 Domine,Georgia,serif}
+#plannedTrips .planned-notebook-cover small{position:absolute;z-index:2;bottom:10px;left:0;right:0;display:block;margin:0;color:#39777D;font:10px Arial,sans-serif}
+#plannedTrips .planned-notebook-stamp{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border:0;border-radius:50%;background:rgba(40,126,138,.16);color:#287E8A;font:14px/1 Georgia,serif}
+#plannedTrips .planned-notebook-page{margin:0;padding:18px 22px 20px;border:1px solid rgba(40,126,138,.34);border-top:0;border-radius:0 0 9px 9px;background:rgba(201,238,238,.92);color:#24515A;box-shadow:0 2px 7px rgba(22,79,83,.08);text-align:center}
+#plannedTrips .planned-notebook-page:before{content:none!important}
+#plannedTrips .planned-notebook-page-title{color:#287E8A;font:italic 12px Domine,Georgia,serif}
+#plannedTrips .planned-notebook-page p{padding:0;color:#24515A;font:italic 15px/1.6 Domine,Georgia,serif}
 </style></head>
 <body>
 <div class="ambient-creatures" aria-hidden="true"><img class="ambient-fish swim-a" src="assets/pez.gif" alt=""><img class="ambient-ghost float-a" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-b is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-b is-extra" src="assets/fantasma.gif" alt=""><img class="ambient-fish swim-c is-extra" src="assets/pez.gif" alt=""><img class="ambient-ghost float-c is-extra" src="assets/fantasma.gif" alt=""></div>
@@ -1044,7 +1060,7 @@ const plannedTrips={
   {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],photo:commonsPhoto('Obradoiro (53172519389).jpg')},
   {name:'Praza das Praterías',coords:[42.8801,-8.5445],photo:commonsPhoto('Praza de Praterías, Santiago de Compostela.jpg')},
   {name:'Praza da Quintana',coords:[42.8804,-8.5440],photo:commonsPhoto('Praza da Quintana.jpg')},
-  {name:'Praza da Inmaculada y San Martiño Pinario',coords:[42.8813,-8.5450],photo:commonsPhoto('Fachada do Monasterio de San Martín Pinario, Santiago de Compostela.jpg')},
+  {name:'Praza da Inmaculada y San Martiño Pinario',coords:[42.8813,-8.5450],photo:commonsPhoto('Fachada del Monasterio de San Martín Pinario, Santiago de Compostela.jpg')},
   {name:'Iglesia de San Agustín',coords:[42.8811,-8.5410],photo:commonsPhoto('San Agostiño (50855673638).jpg')},
   {name:'Mercado de Abastos',coords:[42.8794,-8.5430],photo:commonsPhoto('2026. Mercado de Abastos de Santiago de Compostela. Galiza-2.jpg')},
   {name:'Iglesia de San Fiz de Solovio (exterior)',coords:[42.8794,-8.5417],photo:commonsPhoto('Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg')},
