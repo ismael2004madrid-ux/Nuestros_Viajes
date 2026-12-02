@@ -1218,7 +1218,7 @@ async function walkingFetchRoute(origin){
  walkingNavEls.google.hidden=false;walkingNavEls.google.onclick=()=>window.open(walkingGoogleUrl(),'_blank','noopener');
  walkingNavEls.status.textContent='GPS activo · precisión aproximada ±'+Math.round(walkingNav.accuracy||0)+' m';
  walkingUpdateInstruction();
- const bounds=walkingNav.routeLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{paddingTopLeft:[35,35],paddingBottomRight:[35,75],maxZoom:17,animate:true});
+ const bounds=walkingNav.routeLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{paddingTopLeft:[55,55],paddingBottomRight:[55,95],maxZoom:15,animate:true});
 }
 async function walkingOnPosition(position){
  const c=position.coords,coords=[c.latitude,c.longitude];walkingNav.position=coords;walkingNav.accuracy=c.accuracy||0;
@@ -1233,7 +1233,6 @@ async function walkingOnPosition(position){
   try{await walkingFetchRoute(coords);}catch(error){walkingNavEls.status.textContent=error.message+' Puedes abrir Google Maps como alternativa.';walkingNavEls.google.hidden=!walkingNav.lastRouteOrigin;}
  }
  walkingUpdateInstruction();
- if(map.getZoom()<15)map.setZoom(16,{animate:true});
  map.panInside(coords,{paddingTopLeft:[80,80],paddingBottomRight:[80,80],animate:true});
 }
 function startWalkingNavigationFor(destination){
