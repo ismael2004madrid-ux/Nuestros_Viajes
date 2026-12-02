@@ -1136,12 +1136,22 @@ function openPlannedPlaceCard(marker,key,index,place){
  L.popup({className:'planned-place-popup',closeButton:false,autoPan:true,autoPanPadding:[34,34],maxWidth:220,minWidth:190})
   .setLatLng(place.coords).setContent(card).openOn(map);
 }
+function restorePlannedRouteDock(){
+ const dock=document.getElementById('plannedRouteDock');if(!dock)return;
+ dock.querySelectorAll('.planned-route-control').forEach(control=>{
+  const slider=control.querySelector('input[type="range"]');if(!slider)return;
+  const key=Object.keys(plannedSliderIds).find(k=>plannedSliderIds[k][0]===slider.id);
+  const card=key&&document.querySelector('.planned-trip[data-plan="'+key+'"] .planned-trip-body');
+  if(card)card.append(control);
+ });
+ dock.hidden=true;
+}
 function mountPlannedRouteDock(city){
  let dock=document.getElementById('plannedRouteDock');
  if(!dock){dock=document.createElement('div');dock.id='plannedRouteDock';dock.className='planned-route-dock';document.querySelector('.map-wrap').append(dock);}
- dock.innerHTML='';
+ restorePlannedRouteDock();
  const keys=plannedCityPlans[city]||[];
- keys.forEach(key=>{const ids=plannedSliderIds[key],control=document.getElementById(ids[0])?.closest('.planned-route-control');if(control){dock.append(control);}});
+ keys.forEach(key=>{const ids=plannedSliderIds[key],control=document.getElementById(ids[0])?.closest('.planned-route-control');if(control)dock.append(control);});
  dock.hidden=false;
 }
 function showPlannedCity(city){
@@ -1178,7 +1188,7 @@ function showPlannedPostcard(city){
  panel.classList.add('planned-postcard','open');
  document.getElementById('closePostcard').addEventListener('click',()=>{
   panel.classList.remove('open','planned-postcard');panel.innerHTML='';
-  const routeDock=document.getElementById('plannedRouteDock');if(routeDock){routeDock.hidden=true;routeDock.innerHTML='';}
+  restorePlannedRouteDock();
   document.getElementById('plannedTrips').hidden=true;
   document.querySelectorAll('.planned-trip,.planned-city-notebook').forEach(card=>card.classList.remove('is-active'));
   clearPlannedMap();plannedMode=false;activePlannedCity=null;try{['planned-city-building-footprints','planned-city-building-outlines'].forEach(id=>{if(glMap.getLayer(id))glMap.setLayoutProperty(id,'visibility','none');});}catch(e){}map.closePopup();
