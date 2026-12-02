@@ -360,7 +360,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 
 
 /* Planificación de Madrid y Santiago */
-.planned-trips{width:min(920px,calc(100% - 48px));margin:28px auto 30px;color:var(--ink)}
+.planned-trips{width:min(920px,calc(100% - 48px));margin:100px auto 30px;color:var(--ink)}
 .planned-intro{text-align:center;margin:0 auto 20px;max-width:620px}
 .planned-intro h2{font:italic 22px/1.3 Domine,Georgia,serif;margin:0 0 5px}
 .planned-intro p{font:12px/1.55 Domine,Georgia,serif;color:var(--muted);margin:0}
@@ -371,7 +371,7 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 .planned-notebook-stamp{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px dashed rgba(40,126,138,.65);border-radius:50%;font:24px Georgia,serif;color:#287E8A}
 .planned-notebook-page{margin-top:-1px;padding:19px 16px 17px;border:1px solid rgba(40,126,138,.38);border-radius:0 0 9px 9px;background:repeating-linear-gradient(180deg,#C3EBEB 0,#C3EBEB 25px,rgba(55,119,165,.06) 26px,#C3EBEB 27px);text-align:center;color:#24515A}
 .planned-notebook-page[hidden]{display:none!important}.planned-notebook-page-title{display:block;margin-bottom:8px;color:#287E8A;font:italic 12px Domine,Georgia,serif}.planned-notebook-page p{margin:0;font:italic 14px/1.6 Domine,Georgia,serif}
-.planned-postcard{bottom:14px!important;width:min(330px,calc(100% - 28px))!important}
+.planned-postcard{bottom:-76px!important;width:min(330px,calc(100% - 28px))!important}
 .planned-postcard .postcard{aspect-ratio:2.9/1}.planned-postcard .postcard-overlay{padding:12px 13px 10px}.planned-postcard .postcard-caption h3{font-size:clamp(20px,5vw,26px)}
 .planned-postcard .stamp{width:58px;height:58px;min-width:58px;flex-basis:58px;padding:6px}.planned-postcard .stamp b{font-size:20px}
 .planned-trip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px}
@@ -1086,7 +1086,7 @@ function refreshPlannedTrip(key){
  items.forEach((place,index)=>{
   const label=document.createElement('label');label.className='planned-stop'+(plannedState[key].has(index)?' is-done':'');
   const input=document.createElement('input');input.type='checkbox';input.checked=plannedState[key].has(index);input.setAttribute('aria-label','Marcar '+place.name+' como visitado');
-  input.addEventListener('change',()=>{if(input.checked)plannedState[key].add(index);else plannedState[key].delete(index);label.classList.toggle('is-done',input.checked);try{localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));}catch(e){}updatePlannedRoute(key);progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';});
+  input.addEventListener('change',()=>{if(input.checked)plannedState[key].add(index);else plannedState[key].delete(index);label.classList.toggle('is-done',input.checked);try{localStorage.setItem('nuestros-viajes-'+key+'-2026',JSON.stringify([...plannedState[key]]));}catch(e){}updatePlannedRoute(key);progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';const nextIndex=lastVisitedIndex(key);if(slider){slider.value=String(nextIndex);if(sliderOutput)sliderOutput.textContent=(nextIndex+1)+' / '+items.length+' · '+items[nextIndex].name;}});
   const copy=document.createElement('span'),name=document.createElement('strong');name.textContent=place.name;copy.append(name);label.append(input,copy);list.append(label);
  });
  progress.textContent=plannedState[key].size+' de '+items.length+' lugares visitados';
@@ -1128,7 +1128,8 @@ function showPlannedCity(city){
   plannedLayers[city].push(marker);
  });
  keys.forEach(updatePlannedRoute);
- const bounds=L.latLngBounds(allItems.map(p=>p.coords));map.invalidateSize();
+ const boundsItems=city==='santiago'?allItems.slice(1,-1):allItems;
+ const bounds=L.latLngBounds(boundsItems.map(p=>p.coords));map.invalidateSize();
  const focusStop=initialCityFocus(city);
  requestAnimationFrame(()=>{map.once('moveend',()=>map.setView(focusStop.coords,city==='madrid'?Math.min(map.getZoom()+1.8,16.8):map.getZoom(),{animate:true}));map.fitBounds(bounds,{paddingTopLeft:[32,32],paddingBottomRight:[32,150],maxZoom:16.8,animate:true});showPlannedPostcard(city);setTimeout(scrollToPlannedMap,220);});
 }
