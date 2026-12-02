@@ -546,7 +546,9 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 #plannedTrips .planned-notebook-stamp{top:51%!important}
 
 /* Navegación a pie con ubicación en tiempo real */
-.walking-nav{display:block;position:absolute;z-index:920;top:12px;right:12px;width:min(290px,calc(100% - 24px));padding:12px 13px;background:rgba(233,255,255,.96);border:1px solid rgba(22,79,83,.28);border-radius:12px;box-shadow:0 4px 18px rgba(0,40,45,.2);color:#164F53;font:12px/1.45 'Domine',Georgia,serif;backdrop-filter:blur(8px)}
+.walking-nav{display:block;position:absolute;z-index:920;top:12px;right:14px;width:auto;max-width:calc(100% - 28px);padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#164F53;font:600 15px/1.3 'Domine',Georgia,serif;backdrop-filter:none;text-shadow:0 1px 3px rgba(255,255,255,.9),0 0 7px rgba(255,255,255,.65)}
+.walking-nav>*:not(.walking-nav-summary){display:none!important}
+.walking-nav-summary{display:block!important;margin:0;padding:0;border:0;font:600 15px/1.3 'Domine',Georgia,serif;color:#164F53;text-align:right}
 .walking-nav[hidden]{display:none!important}.walking-nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600}.walking-nav-title span:first-child:before{content:'⌖';font:20px/1 Arial,sans-serif;vertical-align:-2px;margin-right:6px;color:#287E8A}
 .walking-nav-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.walking-nav button{border:1px solid rgba(22,79,83,.28);border-radius:20px;padding:7px 10px;background:#DDFBFC;color:#164F53;font:11px 'Domine',Georgia,serif}.walking-nav button:disabled{opacity:.45;cursor:default}
 .walking-nav-status{margin:8px 0 0;color:#39777D;font:10px/1.4 Arial,sans-serif}.walking-nav-summary{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(22,79,83,.16);font:11px/1.4 Arial,sans-serif}
@@ -1154,7 +1156,7 @@ function refreshWalkingRouteButtons(){document.querySelectorAll('.planned-stop-d
 function walkingDistance(a,b){const rad=v=>v*Math.PI/180,R=6371000,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function walkingFormatDistance(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m';}
 function walkingFormatDuration(seconds){const mins=Math.max(0,Math.round(seconds/60));if(mins===0)return 'menos de 1 min';return mins>=60?Math.floor(mins/60)+' h '+(mins%60?mins%60+' min':''):mins+' min';}
-function walkingUpdateEta(){if(!walkingNav.destination||!walkingNav.lastRerouteAt)return;const elapsed=(Date.now()-walkingNav.lastRerouteAt)/1000;const remaining=Math.max(0,walkingNav.routeDuration-elapsed);walkingNavEls.summary.textContent='Quedan aprox. '+walkingFormatDuration(remaining)+' · '+walkingFormatDistance(walkingNav.routeDistance)+' hasta '+walkingNav.destination.name;walkingNavEls.summary.hidden=false;}
+function walkingUpdateEta(){if(!walkingNav.destination||!walkingNav.lastRerouteAt)return;const elapsed=(Date.now()-walkingNav.lastRerouteAt)/1000;const remaining=Math.max(0,walkingNav.routeDuration-elapsed);walkingNavEls.summary.textContent='Quedan '+walkingFormatDuration(remaining)+'.';walkingNavEls.summary.hidden=false;}
 function walkingInstruction(step){
  const m=step?.maneuver||{},name=step?.name?(' por '+step.name):'',modifier=m.modifier||'',type=m.type||'';
  if(type==='arrive')return 'Has llegado a tu destino.';
