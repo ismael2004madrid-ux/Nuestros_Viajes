@@ -1172,10 +1172,10 @@ if(buildingSourceId){
 const attribution=L.control.attribution({prefix:false,position:'bottomright'}).addTo(map);attribution.addAttribution('© OpenFreeMap · © OpenMapTiles · © OpenStreetMap');
 const stops=[
 {name:'Templete de los Jardinillos',coords:[38.9971,-1.8665],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Templete_de_los_jardinillos_Albacete.JPG'},
-{name:'Catedral de Albacete',coords:[38.9943,-1.8558],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_San_Juan_de_Albacete.jpg'},
-{name:'Museo de la Cuchillería',coords:[38.9941,-1.8564],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Municipal_de_la_Cuchiller%C3%ADa_de_Albacete.jpg'},
+{name:'Catedral de Albacete',coords:[38.9943,-1.8558],photo:'assets/optimized/ec1c607c7cad7f99.webp'},
+{name:'Museo de la Cuchillería',coords:[38.9941,-1.8564],photo:'assets/optimized/b17747af8b4c5963.webp'},
 {name:'Casco antiguo',coords:[38.9947,-1.8580],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_del_Altozano_de_Albacete.JPG'},
-{name:'Bowling Pleno',coords:[38.9956,-1.8553],photo:'https://bolerapleno.com/wp-content/uploads/2023/08/galeria1-1536x1152.png'},
+{name:'Bowling Pleno',coords:[38.9956,-1.8553],photo:'assets/optimized/4db2382d8f6e8033.webp'},
 {name:'Parque Abelardo Sánchez',coords:[38.9914,-1.8627],photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_Abelardo_S%C3%A1nchez_%2877996%29.jpg'}
 ];
 const home=[37.6257,-0.9966], cityCenter=[stops.reduce((a,s)=>a+s.coords[0],0)/stops.length,stops.reduce((a,s)=>a+s.coords[1],0)/stops.length];
@@ -1191,7 +1191,8 @@ const madridPlannedMarker=L.marker([40.4168,-3.7038],{icon:madridIcon,zIndexOffs
 const santiagoPlannedMarker=L.marker([42.8782,-8.5448],{icon:santiagoIcon,zIndexOffset:550,keyboard:false}).addTo(map).on('click',()=>showPlannedCity('santiago'));
 
 function imageVariant(url,width=520){try{const parsed=new URL(url,location.href);if(parsed.hostname.includes('commons.wikimedia.org')&&parsed.pathname.includes('/Special:FilePath/')){parsed.searchParams.set('width',String(width));return parsed.href;}if(parsed.pathname.includes('/assets/optimized/')&&parsed.pathname.endsWith('.webp'))return parsed.pathname.replace(/\.webp$/,'-'+width+'.webp');return url;}catch(e){return url;}}
-const commonsPhoto=file=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960';
+const optimizedCommons={"Alameda de Santiago de Compostela.jpg": "assets/optimized/f00075b40038679f.webp", "Belvís (49573473467).jpg": "assets/optimized/c655606bf2acbaba.webp", "Calle Nova, Santiago de Compostela.jpg": "assets/optimized/f7da65e1402f5e7d.webp", "Catedral de la Almudena en Madrid.jpg": "assets/optimized/89a97b07a890bcd1.webp", "Estación de autobuses Santiago de Compostela.png": "assets/optimized/0829cce5779e9a6d.webp", "Estación sur de autobuses Madrid.jpg": "assets/optimized/c0cf9b4b36460317.webp", "Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg": "assets/optimized/7ec31564f03ce88c.webp", "Madrid Metropolis1.jpg": "assets/optimized/087947e41ddea1fe.webp", "Madrid Palacio de Cibeles (54359974024).jpg": "assets/optimized/57d47cb10eef181c.webp", "Madrid Parque del Retiro (48770760707).jpg": "assets/optimized/c71e6e6a50fe945c.webp", "Madrid Plaza Mayor (48733706273).jpg": "assets/optimized/2e5a1aae22b9880a.webp", "Madrid Plaza del Callao (54360007918).jpg": "assets/optimized/711e6201dcbe5c17.webp", "Madrid Puerta del Sol (49882844202).jpg": "assets/optimized/78de7a7caf271405.webp", "Madrid Rio.jpg": "assets/optimized/19f1dd28d0266d9f.webp", "Madrid- Puerta de Alcalá - 51454836861.jpg": "assets/optimized/0f3dfa08d18534f6.webp", "Matadero Madrid.jpg": "assets/optimized/c07d6e7def23d61d.webp", "Museo do Pobo Galego, Santiago de Compostela.jpg": "assets/optimized/7e74aae8ec62c1bc.webp", "Obradoiro (53172519389).jpg": "assets/optimized/ff0c5046d612d61b.webp", "Palacio_Real_de_madrid.jpg": "assets/optimized/be10ab5306b7b788.webp", "Parque de Bonaval 01.jpg": "assets/optimized/254283526561c612.webp", "Parque-tierno-galvan.jpg": "assets/optimized/06d1d0b3d95065f7.webp", "Pazo de San Lorenzo - Santiago de Compostela - 01.JPG": "assets/optimized/f2791d948c5661e2.webp", "Praza da Quintana.jpg": "assets/optimized/36852422b7204399.webp", "Praza de Praterías, Santiago de Compostela.jpg": "assets/optimized/c04f4e81893a0dd9.webp", "Rio Sarela, Santiago de Compostela, Galiza.jpg": "assets/optimized/2aff8e32fb1c1b02.webp", "Ruela da Oliveira.001 - Santiago de Compostela.jpg": "assets/optimized/c36654de2244d893.webp", "Rúa do Franco. Santiago de Compostela. Galiza.jpg": "assets/optimized/7665e34e35d6e64b.webp", "Rúa do Vilar, Santiago de Compostela.jpg": "assets/optimized/de9d14ba63998129.webp", "Santiago de Compostela. Catedral Exterieur Fachada de las Platerías, GD008918.jpg": "assets/optimized/48dd42a35af87a1f.webp"};
+const commonsPhoto=file=>optimizedCommons[file]||('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960');
 const plannedTrips={
  'madrid-day5':[
   {name:'Estación Sur · inicio',coords:[40.3952,-3.6695],photo:commonsPhoto('Estación sur de autobuses Madrid.jpg')},
@@ -1219,10 +1220,10 @@ const plannedTrips={
   {name:'Estación de autobuses · inicio',coords:[42.8877,-8.5428],time:'09:00–09:35',photo:commonsPhoto('Estación de autobuses Santiago de Compostela.png')},
   {name:'Parque Fluvial del Sarela',coords:[42.8874,-8.5625],time:'09:35–10:35',photo:commonsPhoto('Rio Sarela, Santiago de Compostela, Galiza.jpg')},
   {name:'Museo do Pobo Galego',coords:[42.8822,-8.5380],time:'11:00–11:35',photo:commonsPhoto('Museo do Pobo Galego, Santiago de Compostela.jpg')},
-  {name:'Iglesia de San Agustín · misa',coords:[42.8811,-8.5410],time:'12:00–13:00',photo:'https://www.turismo.gal/osdam/filestore/9/6/3/8/9_f475325aa450eca/96389scr_31f00e0391c13d8.jpg'},
+  {name:'Iglesia de San Agustín · misa',coords:[42.8811,-8.5410],time:'12:00–13:00',photo:'assets/optimized/a8924b169f254b36.webp'},
   {name:'San Fiz de Solovio',coords:[42.8794,-8.5417],time:'13:00–13:10',photo:commonsPhoto('Igrexa de San Fiz de Solovio, Santiago de Compostela.jpg')},
   {name:'Parque de Bonaval',coords:[42.8834,-8.5370],time:'13:30–13:55',photo:commonsPhoto('Parque de Bonaval 01.jpg')},
-  {name:'La Tita · comida',coords:[42.8788,-8.5450],time:'14:15–15:15',photo:'https://img-us.didaudo.net/us-locations/ES/000/044/44958/0bar-la-tita.jpg?fit=cover&h=600&output=webp&q=70&w=800'},
+  {name:'La Tita · comida',coords:[42.8788,-8.5450],time:'14:15–15:15',photo:'assets/optimized/1c2edbf2b15b90c3.webp'},
   {name:'Rúa Nova',coords:[42.8788,-8.5445],time:'15:15–15:30',photo:commonsPhoto('Calle Nova, Santiago de Compostela.jpg')},
   {name:'Rúa do Franco',coords:[42.8785,-8.5462],time:'15:30–15:45',photo:commonsPhoto('Rúa do Franco. Santiago de Compostela. Galiza.jpg')},
   {name:'Rúa do Vilar 15 · la calle de los ángeles',coords:[42.8789,-8.5455],time:'15:45–16:00',photo:commonsPhoto('Rúa do Vilar, Santiago de Compostela.jpg')},
@@ -1231,8 +1232,8 @@ const plannedTrips={
   {name:'Catedral · entrada por Praterías',coords:[42.8803,-8.5448],time:'16:35–17:00',photo:commonsPhoto('Santiago de Compostela. Catedral Exterieur Fachada de las Platerías, GD008918.jpg')},
   {name:'Praza do Obradoiro',coords:[42.8806,-8.5457],time:'17:00–17:10',photo:commonsPhoto('Obradoiro (53172519389).jpg')},
   {name:'Praza da Quintana',coords:[42.8804,-8.5440],time:'17:10–17:20',photo:commonsPhoto('Praza da Quintana.jpg')},
-  {name:'Árbol de la Ciencia',coords:[42.8797,-8.5473],time:'17:20–17:35',photo:'https://ilovecompostela.com/wp-content/uploads/2024/01/la-tradicion-del-arbol-de-la-ciencia-de-santiago-de-compostela.jpg'},
-  {name:'Parque de Fonseca',coords:[42.8789,-8.5471],time:'17:20–17:35',photo:'https://www.lavozdegalicia.es/default/2018/05/13/00121526238482462424435/Foto/SY14C7F3_3.jpg'},
+  {name:'Árbol de la Ciencia',coords:[42.8797,-8.5473],time:'17:20–17:35',photo:'assets/optimized/1971b2d8326c4b72.webp'},
+  {name:'Parque de Fonseca',coords:[42.8789,-8.5471],time:'17:20–17:35',photo:'assets/optimized/dabe15540530ac90.webp'},
   {name:'Parque da Alameda',coords:[42.8755,-8.5480],time:'17:35–17:50',photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
   {name:'Paseo de la Herradura',coords:[42.8751,-8.5492],time:'17:50–18:00',photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
   {name:'Banco de los Susurros',coords:[42.8758,-8.5474],time:'18:00–18:15',photo:commonsPhoto('Alameda de Santiago de Compostela.jpg')},
