@@ -756,6 +756,15 @@ async function ensureCalendarDb(){
 const CALENDAR_BUCKET='calendar-photos';
 const currentTrip={startDate:'2026-11-14',endDate:'2026-11-14',origin:[37.6257,-0.9966],destination:[38.9947,-1.8580]};
 let tripPhotos=[],tripPhotoIndex=0,routeMap=null,routeBase=null;
+const GEOJSON_URLS={provinces:'https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson',countries:'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson'};
+const geoJSONCache=new Map();
+function getCachedGeoJSON(url){
+ if(!geoJSONCache.has(url)){
+  const request=fetch(url).then(response=>{if(!response.ok)throw new Error('No se pudo cargar el mapa');return response.json();}).catch(error=>{geoJSONCache.delete(url);throw error;});
+  geoJSONCache.set(url,request);
+ }
+ return geoJSONCache.get(url);
+}
 const TRIP_MEMORY_ID='albacete-2026-11-14';
 const TRIP_RATING_ID='albacete-2026-11-14';
 const ratingState={I:{stars:0,reason:'',editing:true},B:{stars:0,reason:'',editing:true}};
@@ -1038,11 +1047,11 @@ function initRouteMap(){
   {name:'Pozo Cañada',coords:[38.8032,-1.7350],kind:'intermediate'},
   {name:'Albacete',coords:[38.9947,-1.8580],kind:'end'}
  ];
- fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson').then(r=>{if(!r.ok)throw Error('GeoJSON no disponible');return r.json();}).then(data=>{
+ getCachedGeoJSON(GEOJSON_URLS.provinces).then(data=>{
   if(!routeMap)return;
   L.geoJSON(data,{style:()=>({color:'#62BAC4',weight:1.2,opacity:1,fillColor:'#62BAC4',fillOpacity:.02})}).addTo(routeMap).bringToBack();
  }).catch(e=>console.warn('No se pudieron cargar las provincias del mapa de recorrido',e));
- fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson').then(r=>{if(!r.ok)throw Error('GeoJSON de países no disponible');return r.json();}).then(data=>{
+ getCachedGeoJSON(GEOJSON_URLS.countries).then(data=>{
   if(!routeMap)return;
   L.geoJSON(data,{filter:f=>['France','Portugal','Morocco','Western Sahara','Mauritania','Algeria'].includes(f.properties?.ADMIN),style:()=>({color:'#83CFCB',weight:1.35,opacity:.78,fillOpacity:0})}).addTo(routeMap).bringToBack();
  }).catch(e=>console.warn('No se pudieron cargar los contornos de países del mapa de recorrido',e));
@@ -1484,6 +1493,6 @@ function closeModal(){const details=document.getElementById('tripDetails');detai
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-async function loadProvinces(){try{const r=await fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson');if(!r.ok)throw Error('GeoJSON no disponible');const data=await r.json();const visitedProvinceColors={murcia:'#369EAA',albacete:'#369EAA'},plannedProvinceColors={'madrid':'#F2A65A','a coruna':'#F2A65A','la coruna':'#F2A65A','coruna':'#F2A65A'};provinceLayer=L.geoJSON(data,{style:f=>{const raw=Object.values(f.properties||{}).join(' ').toLowerCase(),name=raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const visitedColor=Object.entries(visitedProvinceColors).find(([province])=>name.includes(province))?.[1],plannedColor=Object.entries(plannedProvinceColors).find(([province])=>name.includes(province))?.[1];return{color:'#62BAC4',weight:1.2,fillColor:visitedColor||plannedColor||'#62BAC4',fillOpacity:visitedColor?.42:plannedColor?.48:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
+async function loadProvinces(){try{const data=await getCachedGeoJSON(GEOJSON_URLS.provinces);const visitedProvinceColors={murcia:'#369EAA',albacete:'#369EAA'},plannedProvinceColors={'madrid':'#F2A65A','a coruna':'#F2A65A','la coruna':'#F2A65A','coruna':'#F2A65A'};provinceLayer=L.geoJSON(data,{style:f=>{const raw=Object.values(f.properties||{}).join(' ').toLowerCase(),name=raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const visitedColor=Object.entries(visitedProvinceColors).find(([province])=>name.includes(province))?.[1],plannedColor=Object.entries(plannedProvinceColors).find(([province])=>name.includes(province))?.[1];return{color:'#62BAC4',weight:1.2,fillColor:visitedColor||plannedColor||'#62BAC4',fillOpacity:visitedColor?.42:plannedColor?.48:.02}}}).addTo(map).bringToBack()}catch(e){console.warn('No se pudieron cargar las provincias',e)}}
 loadProvinces();setTimeout(()=>{map.invalidateSize();if(!detailMode&&!plannedMode)showCountryView()},250);window.addEventListener('resize',()=>{map.invalidateSize();if(!detailMode&&!plannedMode)showCountryView()});
 </script></body></html>
