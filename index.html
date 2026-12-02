@@ -396,8 +396,8 @@ body.show-expanded-creatures .ambient-creatures img.is-extra{display:block!impor
 
 /* Ajustes de ruta y carta */
 /* Correcciones de misión y ruta */
-#plannedTrips .planned-route-control input[type=range]{background-size:auto!important}
-#plannedTrips .planned-route-control input[type=range]{background-image:none!important}
+#plannedTrips .planned-trip-body > div[id$='Stops'],#plannedTrips .planned-trip-body .planned-stop-list{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
+
 #plannedTrips .planned-route-control input[type=range]::-webkit-slider-thumb{background:var(--route-active-color,#287E8A)!important}
 #plannedTrips .planned-route-control input[type=range]::-moz-range-thumb{background:var(--route-active-color,#287E8A)!important}
 #plannedTrips .planned-stop-list,#plannedTrips .planned-trip .planned-stop-list,#plannedTrips .planned-progress{display:none!important;visibility:hidden!important;height:0!important;margin:0!important;padding:0!important}
